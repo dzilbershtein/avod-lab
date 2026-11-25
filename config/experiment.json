@@ -522,10 +522,28 @@
     "target_per_cell": 32,
     "_target_per_cell_note": "placeholder, not final",
     "products": {
-      "thrill_seeker": "ad_thrill_gravecrest",
-      "intellectual_explorer": "ad_intel_curiosity",
-      "content_chameleon": "ad_chame_stagecraft",
-      "investigative_viewer": "ad_invest_caseroom"
+      "thrill_seeker": [
+        "ad_x2_climbing",
+        "ad_x2_sailing",
+        "ad_x2_sports",
+        "ad_x2_motorbike"
+      ],
+      "intellectual_explorer": [
+        "ad_x2_vr",
+        "ad_x2_console",
+        "ad_x2_animation",
+        "ad_x2_planetarium"
+      ],
+      "content_chameleon": [
+        "ad_x2_resort",
+        "ad_x2_toys",
+        "ad_x2_theatre"
+      ],
+      "investigative_viewer": [
+        "ad_x2_podcast",
+        "ad_x2_classic_car",
+        "ad_x2_newspaper"
+      ]
     },
     "profile": {
       "age": {
@@ -567,6 +585,19 @@
         "elaboration": 0.0,
         "persuasion": 0.0
       }
+    },
+    "selection": {
+      "method": "embedding",
+      "embeddings_file": "config/exp2_embeddings.json",
+      "spaces": {
+        "caption": 0.5,
+        "image": 0.5
+      },
+      "score": "z",
+      "rule": "softmax",
+      "temperature": 0.5,
+      "margin": 0.0,
+      "_note": "When a clip is opened, the server scores each product in the clip's row against the clip's scene before the mid-roll, using vectors precomputed by scripts/exp2_match.py (the similarity itself is computed live). spaces: weight of each embedding space — 'caption' compares a local model's descriptions of what happens in the frames with the product's description and scenes (text to text, so film style does not count); 'image' compares the frames themselves with the product texts (SigLIP 2). score 'z' standardises each product's cosine by its mean and sd over all clips, so a product close to every clip does not win everywhere ('raw' uses the cosine). rule: 'softmax' picks at random with probability proportional to exp(score / temperature) — near-ties split about evenly, clear winners almost always win, and the probabilities are logged; 'best' always takes the top score; 'margin' picks at random among products within margin of the best. If vectors are missing, the row's first product is used and the session is flagged (selection_fallback)."
     }
   },
   "conditions": {

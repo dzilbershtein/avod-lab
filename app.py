@@ -19,6 +19,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
 import os
 import random
 import secrets
@@ -645,6 +646,110 @@ def exp2_assign():
     return jsonify({"cell": _exp2_cell_info(_read_json(CONFIG_PATH), state["cell"])})
 
 
+_EMBEDDINGS_CACHE: dict = {}
+
+
+def _exp2_vectors(path: str) -> dict | None:
+    """Precomputed clip and product vectors, reloaded when the file changes."""
+    full = BASE_DIR / path
+    if not full.exists():
+        return None
+    mtime = full.stat().st_mtime
+    if _EMBEDDINGS_CACHE.get("mtime") != mtime:
+        _EMBEDDINGS_CACHE.update(mtime=mtime, data=_read_json(full))
+    return _EMBEDDINGS_CACHE["data"]
+
+
+def _exp2_spaces(vectors: dict | None) -> dict:
+    """Embedding spaces in the runtime file. Format 2 holds several ("image",
+    "caption"); the older single-space file is read as one space, "image"."""
+    if not vectors:
+        return {}
+    if "spaces" in vectors:
+        return vectors["spaces"]
+    return {"image": {"model": vectors.get("model"), "clips": vectors.get("clips", {}),
+                      "products": vectors.get("products", {})}}
+
+
+def _exp2_space_scores(space: dict, title_id: str, candidates: list, use_z: bool) -> dict | None:
+    """Each candidate's score for this clip in one space (cosine or calibrated
+    z), or None when a vector or calibration is missing."""
+    clip, prods = space.get("clips", {}).get(title_id), space.get("products", {})
+    if clip is None or any(c not in prods for c in candidates):
+        return None
+    scores = {}
+    for c in candidates:
+        cos = sum(a * b for a, b in zip(clip, prods[c]["vector"]))
+        if use_z:
+            cal = prods[c].get("calibration") or {}
+            if not cal.get("sd"):
+                return None
+            cos = (cos - cal["mean"]) / cal["sd"]
+        scores[c] = cos
+    return scores
+
+
+def _exp2_pick_product(exp2: dict, title_id: str, category: str) -> tuple[str | None, dict]:
+    """Product for this clip, chosen live from precomputed vectors.
+
+    In each embedding space, the clip's scene is scored against each product in
+    the clip's row (dot product of unit vectors = cosine). With score "z" each
+    product's cosine is standardised by that product's mean and sd over all
+    clips, so a product that is close to every clip does not win everywhere.
+    Spaces are combined by their configured weights. The rule then picks:
+    "best" (highest score), "margin" (random among those within the margin of
+    the best) or "softmax" (random, with probability ∝ exp(score / temperature)).
+    Returns the product ID and what to log."""
+    candidates = (exp2.get("products") or {}).get(category) or []
+    if isinstance(candidates, str):
+        candidates = [candidates]
+    if not candidates:
+        return None, {"selection_fallback": "no products for this row"}
+    sel = exp2.get("selection") or {}
+    spaces = _exp2_spaces(_exp2_vectors(sel.get("embeddings_file", "config/exp2_embeddings.json")))
+    weights = {s: float(w) for s, w in (sel.get("spaces") or {"image": 1.0}).items() if float(w) > 0}
+    use_z = sel.get("score", "raw") == "z"
+    by_space = {s: _exp2_space_scores(spaces.get(s) or {}, title_id, candidates, use_z) for s in weights}
+    if not weights or any(v is None for v in by_space.values()):
+        return candidates[0], {"selection_fallback": "no vectors; first product in the row",
+                               "selection_candidates": candidates}
+
+    total = sum(weights.values())
+    combined = {c: sum(weights[s] * by_space[s][c] for s in by_space) / total for c in candidates}
+    best = max(combined.values())
+    rule = sel.get("rule", "margin")
+    log = {
+        "selection_method": "embedding",
+        "selection_rule": rule,
+        "selection_score_type": "z" if use_z else "cosine",
+        "selection_scores": {c: round(v, 6) for c, v in combined.items()},
+        "selection_scores_by_space": {s: {c: round(v, 6) for c, v in sc.items()}
+                                      for s, sc in by_space.items()},
+        "selection_weights": weights,
+        "selection_model": {s: (spaces[s].get("model")) for s in by_space},
+    }
+    if rule == "softmax":
+        temp = float(sel.get("temperature", 1.0))
+        expo = {c: math.exp((v - best) / temp) for c, v in combined.items()}
+        norm = sum(expo.values())
+        probs = {c: e / norm for c, e in expo.items()}
+        choice = random.choices(candidates, weights=[probs[c] for c in candidates])[0]
+        log.update(selection_temperature=temp, selection_kept=candidates,
+                   selection_probabilities={c: round(p, 6) for c, p in probs.items()})
+    elif rule == "best":
+        choice = max(candidates, key=lambda c: combined[c])
+        log.update(selection_kept=[choice],
+                   selection_probabilities={c: float(c == choice) for c in candidates})
+    else:
+        margin = float(sel.get("margin", 0.0))
+        keep = [c for c in candidates if combined[c] >= best - margin]
+        choice = keep[0] if len(keep) == 1 else random.choice(keep)
+        log.update(selection_margin=margin, selection_kept=keep,
+                   selection_probabilities={c: (1 / len(keep) if c in keep else 0.0)
+                                            for c in candidates})
+    return choice, log
+
+
 def _exp2_explanation(state: dict, category: str) -> str | None:
     """The exact explanation text for this session, or None for B0."""
     style = state.get("style_shown")
@@ -686,17 +791,19 @@ def exp2_ad():
     state = _exp2_assign(db, sid, now)  # assigns the cell if the browser's call never arrived
     exp2 = cfg.get("exp2", {})
     category = title.get("relevant_ad_category")
-    product = exp2.get("products", {}).get(category)
+    product, selection = _exp2_pick_product(exp2, title_id, category)
     key = f"{state.get('age_band')}_{state.get('day_type')}_{state.get('daypart')}"
     ads = {a["id"]: a for a in _load_ad_library().get("ads", [])}
     ad = ads.get(f"{product}__{key}")
     fallback = ad is None
-    if fallback:
-        ad = ads.get(product)  # profile incomplete: show the product's base version, flagged
+    if fallback:  # profile incomplete: any version of the chosen product, flagged
+        ad = next((a for a in ads.values() if a.get("product_id") == product), None)
 
     state.update({
         "title_id": title_id,
         "genre": category,
+        "product_id": product,
+        **selection,
         "profile_key": key,
         "exp2_ad_id": ad["id"] if ad else None,
         "ad_placeholder": bool(ad and ad.get("placeholder")),
@@ -858,7 +965,9 @@ def admin_export_participants_csv():
         "nfc_mean", "skep_mean", "susc_mean", "elaboration_z", "persuasion_z",
         "elaboration_group", "persuasion_group", "orientation_group",
         "explanation_type", "cell_style", "style_shown", "explanation_layout",
-        "explanation_text", "exp2_ad_id", "ad_placeholder", "ad_fallback",
+        "explanation_text", "product_id", "selection_method", "selection_rule", "selection_score_type",
+        "selection_scores", "selection_scores_by_space", "selection_probabilities", "selection_kept",
+        "exp2_ad_id", "ad_placeholder", "ad_fallback",
         "why_clicks", "why_open_ms",
     ]
     exp2_states = {s["id"]: json.loads(s["exp2_state"]) for s in sessions if s["exp2_state"]}
@@ -884,7 +993,8 @@ def admin_export_participants_csv():
             "n_load_errors": 0,
         })
         if sid in exp2_states:
-            rows[sid].update({k: v for k, v in exp2_states[sid].items() if k in exp2_cols})
+            rows[sid].update({k: json.dumps(v) if isinstance(v, (dict, list)) else v
+                              for k, v in exp2_states[sid].items() if k in exp2_cols})
             rows[sid].update({"why_clicks": 0, "why_open_ms": 0})
         logs[sid] = []
 

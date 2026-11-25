@@ -2,7 +2,8 @@
 """
 scene_embeddings.py — Offline clip–ad fit and scene words for Experiment 2.
 
-Two uses only (nothing here runs in the platform):
+Two uses only (nothing here runs in the platform; the vectors the platform's
+live ad selection reads come from scripts/exp2_match.py):
   1. An objective fit check: cosine similarity between each catalogue clip's
      scene before the mid-roll and each Exp 2 ad version, reported alongside
      the pretest.
@@ -161,17 +162,25 @@ class Embedder:
                 emb = self.model.encode_image(batch)
             else:
                 emb = self.model.get_image_features(**self.processor(images=imgs, return_tensors="pt"))
-        return _unit(emb.float().cpu().numpy())
+        return _unit(_tensor(emb).float().cpu().numpy())
 
-    def texts(self, words: list[str]):
-        prompts = [f"a scene with {w}" for w in words]
+    def texts(self, words: list[str], template: str = "a scene with {}"):
+        prompts = [template.format(w) for w in words]
         with self.torch.no_grad():
             if self.backend == "open_clip":
                 emb = self.model.encode_text(self.tokenizer(prompts))
             else:
-                emb = self.model.get_text_features(
-                    **self.processor(text=prompts, padding="max_length", return_tensors="pt"))
-        return _unit(emb.float().cpu().numpy())
+                emb = self.model.get_text_features(**self.processor(
+                    text=prompts, padding="max_length", max_length=64, truncation=True,
+                    return_tensors="pt"))
+        return _unit(_tensor(emb).float().cpu().numpy())
+
+
+def _tensor(out):
+    """Newer transformers return an output object from get_*_features."""
+    if hasattr(out, "pooler_output") and not hasattr(out, "shape"):
+        return out.pooler_output
+    return out
 
 
 def _unit(m):
@@ -196,6 +205,8 @@ def select_ads(library: dict, which: str) -> list[dict]:
         return [a for a in ads if a.get("source") == "exp2_dual_fit"]
     if which == "exp1":
         return [a for a in ads if a.get("source") == "synthetic_v3"]
+    if which == "none":
+        return []
     return [a for a in ads if a.get("source") in ("exp2_dual_fit", "synthetic_v3")]
 
 
@@ -204,7 +215,11 @@ def run(args, embedder) -> None:
     frac = midroll_frac(cfg)
     titles = {k: v for k, v in cfg["catalog"]["titles"].items() if isinstance(v, dict)}
     ads = select_ads(library, args.ads)
-    words_emb = embedder.texts(VOCABULARY)
+    vocab = VOCABULARY
+    if args.vocab:
+        with open(args.vocab) as f:
+            vocab = [line.strip() for line in f if line.strip() and not line.startswith("#")]
+    words_emb = embedder.texts(vocab, args.prompt)
     os.makedirs(args.out_dir, exist_ok=True)
 
     clip_vec, clip_meta = {}, {}
@@ -263,9 +278,9 @@ def run(args, embedder) -> None:
     descriptions = {
         "model": {"backend": args.backend, "model": args.model, "pretrained": args.pretrained},
         "window_sec": args.window, "every_sec": args.every,
-        "clips": {tid: {**clip_meta[tid], "top_words": top_words(cv, words_emb, VOCABULARY)}
+        "clips": {tid: {**clip_meta[tid], "top_words": top_words(cv, words_emb, vocab)}
                   for tid, cv in clip_vec.items()},
-        "rows": {row: {"clips": len(vs), "top_words": top_words(mean_vector(_stack(vs)), words_emb, VOCABULARY)}
+        "rows": {row: {"clips": len(vs), "top_words": top_words(mean_vector(_stack(vs)), words_emb, vocab)}
                  for row, vs in rows.items()},
         "llm_descriptions": None,  # not implemented: needs Dina's OK before calling any external API
     }
@@ -273,7 +288,7 @@ def run(args, embedder) -> None:
     with open(desc_path, "w") as f:
         json.dump(descriptions, f, indent=2)
     run_dir = save_embeddings(args, clip_vec, clip_meta, ad_vec, ad_file, frames_log,
-                              words_emb, file_hash, frac)
+                              words_emb, file_hash, frac, vocab)
     print(f"\nWrote {fit_path} ({len(clip_vec)} clips × {len(ad_vec)} ads), {desc_path}"
           f" and the embeddings in {run_dir}")
 
@@ -316,7 +331,7 @@ def _git_dirty() -> bool | None:
 
 
 def save_embeddings(args, clip_vec, clip_meta, ad_vec, ad_file, frames_log,
-                    words_emb, file_hash, frac) -> str:
+                    words_emb, file_hash, frac, vocab) -> str:
     """Write the raw embeddings and a manifest to their own run folder."""
     import numpy as np
     now = datetime.now(timezone.utc)
@@ -334,7 +349,7 @@ def save_embeddings(args, clip_vec, clip_meta, ad_vec, ad_file, frames_log,
         frame_owner=np.array([f[1] for f in frames_log]),
         frame_time_sec=np.array([f[2] for f in frames_log], dtype="float64"),
         frame_vectors=np.stack([f[3] for f in frames_log]) if frames_log else np.zeros((0, 0)),
-        words=np.array(VOCABULARY),
+        words=np.array(vocab),
         word_vectors=words_emb,
     )
     manifest = {
@@ -343,7 +358,8 @@ def save_embeddings(args, clip_vec, clip_meta, ad_vec, ad_file, frames_log,
         "git_commit": _git_commit(),
         "git_uncommitted_changes": _git_dirty(),
         "model": {"backend": args.backend, "model": args.model, "pretrained": args.pretrained},
-        "text_prompt": "a scene with {word}",
+        "text_prompt": args.prompt,
+        "vocabulary": args.vocab or "built-in VOCABULARY",
         "vectors": "L2-normalised; clip and ad vectors are the normalised mean of their frame vectors",
         "sampling": {"midroll_start_at_frac": frac, "window_sec": args.window,
                      "clip_every_sec": args.every, "ad_every_sec": 1.0, "ads": args.ads},
@@ -369,8 +385,13 @@ def parse_args(argv=None):
     ap.add_argument("--pretrained", default="openai", help="open_clip pretrained tag (ignored for siglip)")
     ap.add_argument("--window", type=float, default=60.0, help="seconds before the mid-roll to sample")
     ap.add_argument("--every", type=float, default=3.0, help="seconds between clip frames")
-    ap.add_argument("--ads", choices=["exp2", "exp1", "all"], default="exp2")
+    ap.add_argument("--ads", choices=["exp2", "exp1", "all", "none"], default="exp2")
     ap.add_argument("--out-dir", default=OUT_DIR)
+    ap.add_argument("--vocab", default=None,
+                    help="text file with one word or phrase per line, used instead of the built-in "
+                         "VOCABULARY (e.g. candidate products)")
+    ap.add_argument("--prompt", default="a scene with {}",
+                    help="text prompt around each vocabulary entry")
     ap.add_argument("--run-name", default=None,
                     help="folder under <out-dir>/embeddings/ (default: <model>_<UTC date and time>)")
     return ap.parse_args(argv)

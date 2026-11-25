@@ -1,4 +1,6 @@
-# Offline only: scripts/scene_embeddings.py. Not needed by the study server.
+# Offline only: scripts/scene_embeddings.py and scripts/exp2_match.py. Not needed by the study server.
+# exp2_match.py also needs Ollama (https://ollama.com) with its two local models:
+#   ollama pull qwen3-vl:8b-instruct && ollama pull qwen3-embedding:4b
 # ffmpeg and ffprobe must also be on PATH.
 torch
 numpy
@@ -6,3 +8,4 @@ Pillow
 open_clip_torch      # --backend open_clip (default)
 transformers         # --backend siglip
 sentencepiece        # SigLIP tokenizer
+Flask>=3.0           # exp2_match.py previews the selection with the platform's own code
