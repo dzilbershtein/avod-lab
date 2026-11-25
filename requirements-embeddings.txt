@@ -1,0 +1,8 @@
+# Offline only: scripts/scene_embeddings.py. Not needed by the study server.
+# ffmpeg and ffprobe must also be on PATH.
+torch
+numpy
+Pillow
+open_clip_torch      # --backend open_clip (default)
+transformers         # --backend siglip
+sentencepiece        # SigLIP tokenizer
