@@ -157,7 +157,7 @@ If you only want to drop the tagged QA runs and keep real data (i.e. you are tes
 
 Experiment 2 has seven cells (B0, B1m, B1x, B1g, B2m, B2x, B2g), each with one forced mid-roll. In every cell the ad version is chosen from the clip's genre **and** three answers (`age`, `vod_days`, `vod_time`); only the explanation differs. Set `"active_experiment": "exp2"` in `config/experiment.json` to run it. A session is marked as Exp 2 at start but is assigned its cell only when the questionnaire before the video is complete (before the catalogue shows), balanced over the seven cells **within the participant's orientation group**, so every group gets matched, mismatched and generic in equal shares; ties go to the cell with the fewest sessions overall. Sessions abandoned before that get no cell. For testing: `?cond=exp2&test=1` runs that assignment, and `?cond=<cell>&test=1` forces a cell.
 
-Still placeholders (marked in the files): the orientation items (`static/survey.js`), the orientation constants and cut-offs (`exp2.orientation`), all explanation texts (`config/explanations.json`, `"draft": true`), the ad wording (`EXP2_VARIANTS` in `scripts/generate_ads_v3.py`) and the 32 ad videos (`"placeholder": true` in `config/ad_library.json`, which play the product's Exp 1 video until rendered).
+Still placeholders (marked in the files): the orientation items (`static/survey.js`), the orientation constants and cut-offs (`exp2.orientation`), all explanation texts (`config/explanations.json`, `"draft": true`), the ad wording (`EXP2_VARIANTS` in `scripts/generate_ads_exp2.py`) and the 32 ad videos (`"placeholder": true` in `config/ad_library.json`, which play the product's Exp 1 video until rendered).
 
 ### 8. Run each cell with different answers
 
@@ -185,6 +185,10 @@ Run `?cond=exp2&test=1` several times with orientation answers that put sessions
 
 Run A0–A3 as in steps 2–3: pages, events and download columns are the same as before Experiment 2 was added.
 
+### Rendering the Exp 2 ads
+
+`scripts/generate_ads_exp2.py` renders the 32 versions (all by default, or `--only <id> …`; `--list` prints the IDs; `--stills DIR` writes preview frames instead of videos). After rendering, `--update-library` points each version whose video now exists in `static/ads/` at it and clears its `placeholder` flag; versions not rendered yet keep playing the product's Exp 1 video.
+
 ### Offline: scene fit
 
-`scripts/scene_embeddings.py` (dependencies in `requirements-embeddings.txt`) samples each clip's scene before the mid-roll and each Exp 2 ad version, embeds them with an open image–text model (`--backend open_clip|siglip --model …`), and writes `data/scene_fit.csv` (clip–ad cosine similarity) and `data/scene_descriptions.json` (top-matching words per clip and row). It calls no external service.
+`scripts/scene_embeddings.py` (dependencies in `requirements-embeddings.txt`) samples each clip's scene before the mid-roll and each Exp 2 ad version, embeds them with an open image–text model (`--backend open_clip|siglip --model …`), and writes `data/scene_fit.csv` (clip–ad cosine similarity) and `data/scene_descriptions.json` (top-matching words per clip and row). For replication, each run also saves the embeddings themselves in `data/embeddings/<run>/`: `embeddings.npz` (every frame vector with its owner and timestamp, the averaged clip and ad vectors, the vocabulary's text vectors) and `manifest.json` (model and package versions, git commit, command, sampling settings, frame times and a SHA-256 of every video used). It calls no external service.

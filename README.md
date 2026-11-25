@@ -263,11 +263,12 @@ avod-lab/
 │   └── style.css
 ├── templates/                  index.html (participant), admin.html, session.html
 └── scripts/
-    ├── generate_ads_v3.py      Builds the 16 ads (with ad_audio.py)
+    ├── generate_ads_v3.py      Builds the 16 Exp 1 ads (with ad_audio.py)
+    ├── generate_ads_exp2.py    Builds the 32 Exp 2 versions (draft wording); --update-library switches them in
     ├── download_all.py         Downloads content videos
     ├── trim_content.py         Makes the 8-min copies
     ├── download_posters.py     Rebuilds thumbnails
     ├── check_pilot.py          Checks an ad-relevance pilot export against the selection logic
-    ├── scene_embeddings.py     Offline clip–ad fit and scene words for Exp 2 (requirements-embeddings.txt)
+    ├── scene_embeddings.py     Offline clip–ad fit, scene words and saved embeddings for Exp 2 (requirements-embeddings.txt)
     └── purge_sessions.py       Deletes test or all sessions
 ```
