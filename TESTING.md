@@ -157,7 +157,7 @@ If you only want to drop the tagged QA runs and keep real data (i.e. you are tes
 
 Experiment 2 has seven cells (B0, B1m, B1x, B1g, B2m, B2x, B2g), each with one forced mid-roll. In every cell the ad version is chosen from the clip's genre **and** three answers (`age`, `vod_days`, `vod_time`); only the explanation differs. Set `"active_experiment": "exp2"` in `config/experiment.json` to run it. A session is marked as Exp 2 at start but is assigned its cell only when the questionnaire before the video is complete (before the catalogue shows), balanced over the seven cells **within the participant's orientation group**, so every group gets matched, mismatched and generic in equal shares; ties go to the cell with the fewest sessions overall. Sessions abandoned before that get no cell. For testing: `?cond=exp2&test=1` runs that assignment, and `?cond=<cell>&test=1` forces a cell.
 
-Still placeholders (marked in the files): the orientation items (`static/survey.js`), the orientation constants and cut-offs (`exp2.orientation`), all explanation texts (`config/explanations.json`, `"draft": true`), the ad wording (`EXP2_VARIANTS` in `scripts/generate_ads_exp2.py`) and the 32 ad videos (`"placeholder": true` in `config/ad_library.json`, which play the product's Exp 1 video until rendered).
+Still placeholders (marked in the files): the orientation items (`static/survey.js`), the orientation constants and cut-offs (`exp2.orientation`), all explanation texts (`config/explanations.json`, `"draft": true`), the products and their wording, including the scenes used for matching (`PRODUCTS` in `scripts/generate_ads_exp2.py`), and the selection settings (`exp2.selection`).
 
 ### 8. Run each cell with different answers
 
@@ -167,8 +167,8 @@ http://localhost:8000/?cond=B1m&test=1
 
 For each cell, vary age, the two viewing-habit questions and the orientation answers, pick clips from different rows, and check in the session view (`/admin/session/<id>`, event `exp2_ad_resolved`):
 
-1. **Ad version = genre + profile.** `exp2_ad_id` is `<product for the clip's row>__<age_band>_<day_type>_<daypart>`, and `ad_start` plays that ID.
-2. **The explanation cites exactly what chose the ad.** Content-based cells (B1·) name the clip's genre and no answers; user-based cells (B2·) name all three answers and never the genre or gender. B0 shows no explanation and skips the explanation-quality page.
+1. **Ad version = clip match + profile.** `product_id` is one of the products in the clip's row, drawn with the logged `selection_probabilities` (computed from `selection_scores`, the weighted average of `selection_scores_by_space`), and `exp2_ad_id` is `<product_id>__<age_band>_<day_type>_<daypart>`; `ad_start` plays that ID. Opening the same clip in several sessions shows the split: a product with probability 0.9 should appear about 9 times in 10.
+2. **The explanation cites exactly what chose the ad.** Content-based cells (B1·) say the ad matches the video's scenes and name its genre, and no answers; user-based cells (B2·) name all three answers and never the genre or gender. B0 shows no explanation and skips the explanation-quality page.
 3. **Mismatched flips both dimensions.** With the same orientation answers, B·m and B·x give opposite `style_shown` on both parts (e.g. `elab-high_decision-support` vs `elab-low_persuasive`); B·g always shows `generic`.
 
 With the placeholder constants (mean 3, SD 1, cut-off 0 on a 5-point scale), answering 5 to all `nfc_`/`skep_` items and 1 to all `susc_` items gives `elab-high_pers-low`; the reverse gives `elab-low_pers-high`.
@@ -187,7 +187,19 @@ Run A0–A3 as in steps 2–3: pages, events and download columns are the same a
 
 ### Rendering the Exp 2 ads
 
-`scripts/generate_ads_exp2.py` renders the 32 versions (all by default, or `--only <id> …`; `--list` prints the IDs; `--stills DIR` writes preview frames instead of videos). After rendering, `--update-library` points each version whose video now exists in `static/ads/` at it and clears its `placeholder` flag; versions not rendered yet keep playing the product's Exp 1 video.
+`scripts/generate_ads_exp2.py` renders the 112 versions (14 products × 8; all by default, or `--only <id> …`; `--list` prints the IDs; `--stills DIR` writes preview frames instead of videos). After rendering, `--update-library` points each version whose video now exists in `static/ads/` at it and clears its `placeholder` flag; versions not rendered yet play an Exp 1 ad from the same row.
+
+### Updating the selection vectors
+
+After changing clips or a product's `description` or `scenes` (`PRODUCTS` in `scripts/generate_ads_exp2.py`), rebuild the vectors the live selection uses. It needs `.venv-embeddings` (from `requirements-embeddings.txt`) and Ollama with two local models (`ollama pull qwen3-vl:8b-instruct && ollama pull qwen3-embedding:4b`); nothing leaves the machine. Describing the frames takes about half an hour.
+
+```bash
+.venv-embeddings/bin/python scripts/exp2_match.py                    # → config/exp2_embeddings.json + data/embeddings/<run>/
+.venv-embeddings/bin/python scripts/exp2_match.py --reuse-captions data/embeddings/<run>/captions.json   # only product texts changed: reuse the frame descriptions
+.venv-embeddings/bin/python scripts/exp2_match.py --preview-only     # table of pick probabilities under the current exp2.selection settings
+```
+
+The run folder holds the frame descriptions (`captions.json`), all vectors (`embeddings.npz`), clip × product scores per space (`scores.csv`), the pick probabilities per clip (`selection_preview.csv`) and a manifest (models with Ollama digests, prompts, sampling, git commit, video hashes). After changing `exp2.selection` (weights, `temperature`), `--preview-only` shows the effect without recomputing anything.
 
 ### Offline: scene fit
 

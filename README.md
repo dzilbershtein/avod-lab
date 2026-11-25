@@ -1,12 +1,13 @@
 # AVOD-Lab
 
-Browser-based AVOD stimulus platform for a 4 × 2 experiment (ad placement × ad relevance). Runs as a Flask app and logs every behavioural and survey event to SQLite.
+Browser-based AVOD stimulus platform for two experiments: **Experiment 1**, a 4 × 2 of ad placement × ad relevance, and **Experiment 2**, explanations of why an ad was shown. Runs as a Flask app and logs every behavioural and survey event to SQLite.
 
 **Contents**
 
 - [Quick start](#quick-start)
 - [Content and ad videos](#content-and-ad-videos) — [catalogue](#content-catalogue) · [content categories](#content-categories) · [how a creative is chosen](#how-a-creative-is-chosen)
 - [Conditions and assignment](#conditions-and-assignment)
+- [Experiment 2 — ad explanations](#experiment-2--ad-explanations)
 - [Test sessions and launch checklist](#test-sessions-and-launch-checklist)
 - [Questionnaire](#questionnaire)
 - [Configuration](#configuration)
@@ -108,6 +109,33 @@ Each condition is crossed with relevance (relevant / irrelevant): eight cells. E
 **Which sessions count.** Completed sessions (post-survey finished), plus unfinished ones for 30 minutes (`ABANDON_AFTER_MIN` in `app.py`) after the participant opened a video or, before that, after the session started. Older unfinished sessions are treated as abandoned. Test sessions are balanced only against other test sessions.
 
 **Overrides.** `?cond=<code>` forces a condition, e.g. to test or to top up an under-filled cell; such sessions are marked `condition_source = override` and still count toward balance.
+
+---
+
+## Experiment 2 — ad explanations
+
+One forced 15-second mid-roll per session, as in Experiment 1's A2. What varies is an explanation of why the ad was shown:
+
+| Cell | Explanation | Style |
+|---|---|---|
+| B0 | none | — |
+| B1m / B1x / B1g | content-based: cites the video | matched / mismatched / generic |
+| B2m / B2x / B2g | user-based: cites three answers | matched / mismatched / generic |
+
+**Both explanations are true in every cell.** The ad is chosen from the video **and** from three profile answers (age band, mostly weekdays or weekends, daytime or evening), so everyone gets an ad picked both ways and only the explanation differs.
+
+**Flow.** The first questionnaire adds the two viewing-habit questions and a cognitive-orientation page (need for cognition, scepticism, susceptibility to persuasion). When it is complete, before the catalogue opens, the server computes the profile key and the orientation group (elaboration high/low × persuasion high/low, from z-scores against constants in `exp2.orientation`) and assigns the cell by balanced minimisation **within the orientation group**, so every group gets matched, mismatched and generic in equal shares. *Matched* style fits the orientation (high elaboration: long, detailed prose; low: short bullets; high persuasion: persuasive; low: decision support); *mismatched* flips both dimensions; *generic* is a plain middle style. When a clip is opened, the server picks the ad version and builds the explanation text from `config/explanations.json`, and logs everything on the session. The questionnaire after the video adds explanation quality (not B0), fit to "people like me", perceived surveillance and two manipulation checks.
+
+**Ads.** Experiment 2 has its own ads: 14 fictitious products, 2–4 per catalogue row, each laid out like a real video ad (illustrated scene, the row's genre words in the first 2 seconds, product with a headline, end card with logo, price and call to action). Each comes in 8 versions, one per profile key (`ad_x2_<product>__<age>_<day>_<daypart>`): age changes the call to action, weekday/weekend the headline, daytime/evening the whole scene; none names the answer. They are built by `scripts/generate_ads_exp2.py`.
+
+**Which product a clip gets** is decided live when the clip is opened, from how well each product in the clip's row fits the clip's scene (the 60 s before the break), in two ways:
+
+- *caption*: a local vision–language model (Qwen3-VL 8B) describes what happens in frames of the scene, without colours or film style, and those descriptions are compared with the product's description and four example scenes (text embeddings, Qwen3-Embedding). This compares content, so a black-and-white or animated film is not matched on its look.
+- *image*: the frames themselves are compared with the same product texts (image–text embeddings, SigLIP 2).
+
+Each product's similarity is turned into a z-score against its own mean and SD over all clips, so a product that is close to every clip does not win everywhere; the two spaces are averaged (`exp2.selection.spaces`), and the product is drawn with probability ∝ exp(score / `temperature`), so near-ties split about evenly and clear winners almost always win. The vectors and calibration are precomputed in `config/exp2_embeddings.json` by `scripts/exp2_match.py`, so the study server needs no model; every score, per space, and every probability is logged with the session. The models run locally through Ollama; the frame descriptions, embeddings and a manifest for replication are saved per run in `data/embeddings/`.
+
+**Still placeholders:** the orientation items and their constants, all explanation texts (`"draft": true`), the ad wording and products (including the scenes used for matching), the selection weights and temperature, the surveillance scale, and the target per cell (32). Exp 2 test steps are in [TESTING.md](TESTING.md).
 
 ---
 
@@ -214,6 +242,8 @@ Implemented in [`static/survey.js`](static/survey.js); every item requires an an
 | `allow_return_to_catalogue` | `false` | Opening a video is final; `true` restores the *← Browse* button (usable until the ad starts) |
 | `catalog.hero` | `random` | Featured title chosen per participant; a title ID fixes it |
 | `prolific_completion_url` | `""` | Prolific completion link shown on the final screen |
+| `active_experiment` | `exp1` | Which experiment the plain study link assigns; `exp2` for Experiment 2 |
+| `exp2.explanation_layout` | `button` | Exp 2 explanation as a *Why this ad?* button with a popover, or `panel` beside the player |
 
 Each condition's ad slot has `ad_relevance`: `balanced` (the server assigns the arm; used by A0–A3), `relevant` or `irrelevant`. To add a creative, add it to `config/ad_library.json` with one of the four category IDs and generate its MP4 into `static/ads/`.
 
