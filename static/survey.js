@@ -36,6 +36,13 @@
  *   Relevance manipulation check : 1 item (manip_relevance; page 5, all conditions)
  *   Perceived tracking       : 2 items (track_1–track_2; page 5, all conditions) —
  *                              exploratory; the proposed route behind H2b
+ *
+ * Experiment 2 sessions (cfg.experiment === "exp2") additionally get, before
+ * the video: vod_days and vod_time on the background page and a cognitive
+ * orientation page (nfc, skep, susc; PLACEHOLDER wording); after the video:
+ * explanation quality (not B0), ad fit to "people like me", perceived
+ * surveillance (PLACEHOLDER) and two manipulation checks. Experiment 1 pages
+ * are unchanged.
  */
 
 (() => {
@@ -55,6 +62,12 @@
                    "Neither agree nor disagree",
                    "Somewhat agree","Agree","Strongly agree"];
   const LABELS5 = ["Not at all","Slightly","Moderately","Quite a bit","Completely"];
+  const LABELS5_AGREE = ["Strongly disagree","Disagree","Neither agree nor disagree",
+                         "Agree","Strongly agree"];
+  const L5A = (id, label) => ({ id, type: "likert5", label, labels: LABELS5_AGREE });
+
+  const isExp2 = () => (window.experiment.cfg || {}).experiment === "exp2";
+  const exp2Cell = () => (window.experiment.cfg || {}).exp2_cell || {};
 
   // ── Pre-survey pages ────────────────────────────────────────────────────────
 
@@ -131,10 +144,90 @@
     },
   ];
 
+  // ── Experiment 2: extra pre-survey items ────────────────────────────────────
+
+  const EXP2_BACKGROUND_ITEMS = [
+    RDO("vod_days", "When do you mostly watch streaming video?",
+      ["Mostly on weekdays", "Mostly at weekends"]),
+    RDO("vod_time", "At what time of day do you usually watch?",
+      ["Daytime (9am–6pm)", "Evening or night (after 6pm or before 9am)"]),
+  ];
+
+  // ===== PLACEHOLDER ITEMS — cognitive orientation ==========================
+  // Three subscales from Schellingerhout et al. (TORS): need for cognition
+  // (nfc_), scepticism (skep_), susceptibility to persuasion (susc_), 5-point
+  // agreement. Replace this block with the final item list; keep the ID
+  // prefixes, which the server uses to score each subscale. Reverse-scored
+  // items go in exp2.orientation.reverse_items in config/experiment.json.
+  const EXP2_ORIENTATION_ITEMS = [
+    L5A("nfc_1",  "I enjoy thinking things through in detail."),
+    L5A("nfc_2",  "I prefer complex problems to simple ones."),
+    L5A("nfc_3",  "I like tasks that require a lot of thought."),
+    L5A("skep_1", "I often doubt what I am told until I have checked it."),
+    L5A("skep_2", "I question claims before I accept them."),
+    L5A("skep_3", "I like to see evidence before I believe something."),
+    L5A("susc_1", "I am easily persuaded by others."),
+    L5A("susc_2", "When someone recommends something, I tend to go along with it."),
+    L5A("susc_3", "Advertising often changes my mind about products."),
+  ];
+  // ===== END PLACEHOLDER ITEMS ===============================================
+
+  function buildPrePages() {
+    if (!isExp2()) return PRE_PAGES;
+    const pages = PRE_PAGES.map((p) => ({ ...p, items: [...p.items] }));
+    pages.find((p) => p.id === "demographics").items.push(...EXP2_BACKGROUND_ITEMS);
+    const pk = pages.findIndex((p) => p.id === "persuasion_knowledge");
+    pages.splice(pk + 1, 0, {
+      id: "cognitive_orientation",
+      title: "How you think",
+      intro: "Please rate your agreement with each statement.\n(1 = Strongly disagree  ·  5 = Strongly agree)",
+      items: EXP2_ORIENTATION_ITEMS,
+    });
+    return pages;
+  }
+
+  // ── Experiment 2: extra post-survey pages ───────────────────────────────────
+
+  function exp2PostPages() {
+    const pages = [];
+    if (exp2Cell().explanation_type && exp2Cell().explanation_type !== "none") {
+      pages.push({
+        id: "explanation_quality",
+        title: "About the explanation",
+        intro: "The ad came with an explanation of why you saw it. Please rate your agreement.\n(1 = Strongly disagree  ·  7 = Strongly agree)",
+        items: [
+          // PLACEHOLDER wording
+          L7("exq_1", "The explanation of why I saw this ad was useful."),
+          L7("exq_2", "The explanation was transparent about why the ad was chosen."),
+          L7("exq_3", "I trusted the explanation of why I saw this ad."),
+        ],
+      });
+    }
+    pages.push({
+      id: "ad_and_you",
+      title: "The ad and you",
+      intro: "Please rate your agreement.\n(1 = Strongly disagree  ·  7 = Strongly agree)",
+      items: [
+        L7("fit_me_1", "This ad seemed to be meant for people like me."),
+        // PLACEHOLDER: perceived surveillance / creepiness scale still to be chosen
+        L7("surv_1", "I felt the service was watching me."),
+        L7("surv_2", "The way this ad was chosen felt creepy."),
+        L7("surv_3", "I felt my information was used in ways I did not expect."),
+      ],
+    });
+    return pages;
+  }
+
+  const EXP2_MANIP_ITEMS = [
+    RDO("manip_reason", "What reason, if any, were you given for why you saw this ad?",
+      ["No reason was given", "The video I chose", "My answers to the questions at the start"]),
+    L7("manip_answers", "The ad was chosen using my answers to the questions at the start."),
+  ];
+
   // ── Post-survey pages ────────────────────────────────────────────────────────
 
   function buildPostPages() {
-    return [
+    const pages = [
       {
         id: "intrusiveness",
         title: "About the ad",
@@ -197,6 +290,11 @@
         items: buildManipItems(),
       },
     ];
+    if (!isExp2()) return pages;
+    // Exp 2: its own pages before the last one, and its checks on the last page.
+    pages.splice(pages.length - 1, 0, ...exp2PostPages());
+    pages[pages.length - 1].items.push(...EXP2_MANIP_ITEMS);
+    return pages;
   }
 
   function buildManipItems() {
@@ -292,7 +390,7 @@
     wrap.dataset.id = item.id;
 
     if (item.type === "likert7" || item.type === "likert5") {
-      const labels = item.type === "likert7" ? LABELS7 : LABELS5;
+      const labels = item.labels || (item.type === "likert7" ? LABELS7 : LABELS5);
       const n = labels.length;
       const lbl = el("p", "survey-item-label" + (item._attn ? " attn-check" : ""), item.label);
       wrap.appendChild(lbl);
@@ -493,7 +591,7 @@
         backBtn:    document.getElementById("pre-back"),
         nextBtn:    document.getElementById("pre-next"),
         progressEl: document.getElementById("pre-progress"),
-        pages:      PRE_PAGES,
+        pages:      buildPrePages(),
         surveyId:   "pre",
         step:       "Step 1 of 3 · Questions before the video",
         lastLabel:  "last page before the video",
