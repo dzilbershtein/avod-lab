@@ -99,6 +99,24 @@
   };
 
   // --------------------------------------------------------------- helpers
+  // Experiment 2: the cell is assigned once the pre-survey is complete
+  // (balanced within the participant's orientation group), before the
+  // catalogue shows. If this call fails the server assigns it when the clip is
+  // chosen, so the session can still go on.
+  async function assignExp2Cell(responses) {
+    try {
+      const r = await fetch("/api/exp2/assign", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: Session.id, responses }),
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      cfg.exp2_cell = (await r.json()).cell;
+    } catch (err) {
+      Session.log("exp2_assign_failed", { reason: String(err) });
+    }
+  }
+
   function maybeShowProlificLink() {
     const url = cfg.prolific_completion_url;
     if (!url) return;
@@ -125,7 +143,8 @@
     await Session.start();
     // Route to pre-survey first; Survey calls back with onComplete → browse.
     show("pre-survey");
-    window.experiment.Survey.openPre(() => {
+    window.experiment.Survey.openPre(async (responses) => {
+      if (cfg.experiment === "exp2") await assignExp2Cell(responses);
       show("browse");
       window.experiment.Browse.render();
       Session.log("browse_open", {});

@@ -1,5 +1,5 @@
 /*
- * player.js — playback + ad scheduling + banner.
+ * player.js — playback + ad scheduling + banner + Exp 2 explanations.
  * Exposes window.experiment.Player.openTitle(titleId) and teardown(reason).
  *
  * Robustness notes:
@@ -29,8 +29,15 @@
   const timeReadout = $("time-readout");
   const backBtn = $("back-to-browse");
   const nowWatching = $("now-watching");
-  const adPrompt = $("ad-prompt");       // Exp-2 B-series user-initiated CTA
   const timingChoice = $("timing-choice"); // A3 viewer-chosen timing gate
+  // Exp 2 explanation: "button" layout (button + popover on the ad) or
+  // "panel" layout (panel beside the player for the whole ad).
+  const whyBtn = $("why-ad-btn");
+  const whyPopover = $("why-ad-popover");
+  const whyPopoverText = $("why-ad-text");
+  const whyClose = $("why-ad-close");
+  const whyPanel = $("why-ad-panel");
+  const whyPanelText = $("why-ad-panel-text");
 
   // Drawn icons: the ▶ / ▮▮ characters render as emoji or at odd sizes on some systems.
   const ICON_PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
@@ -90,13 +97,10 @@
   let queue = [];          // midrolls; start_at_sec resolved on loadedmetadata
   let preroll = null;
   let postroll = null;     // A0 control: plays after content ends, before "done" view
-  let userInitiated = null; // Exp-2 B-series: clickable prompt
-  let userInitiatedFired = false;
   let userChoice = null;   // A3: gate resolved into a concrete placement on choice
   let adStartedInTitle = false; // reset per title; true once any ad begins playing
-  let userInitiatedPromptShown = false;   // true once prompt is actually visible
-  let userInitiatedPromptStartSec = null; // resolved from prompt_start_at_frac
   let currentAd = null;
+  let whyOpenedAt = null;  // Exp 2 button layout: when the popover was opened
   let adDurationCap = null; // duration_target_sec for the currently playing ad
   let bannerTimers = [];
   let adCountdownInterval = null;
@@ -221,18 +225,7 @@
           reason: reason || "manual",
         });
       }
-      // A3/B-series: if the prompt was shown but the viewer never clicked, log a decline.
-      // This flags participants for the exclusion criteria in the pre-registered protocol.
-      if (userInitiated && userInitiatedPromptShown && !userInitiatedFired) {
-        Session.log("ad_prompt_declined", {
-          ad_id: userInitiated.id || null,
-          title_id: activeTitle ? activeTitle.id : null,
-          t_content: content.currentTime,
-          reason: reason || "manual",
-        });
-      }
       hardStopAd();
-      hideUserInitiatedPrompt();
       content.pause();
       content.removeAttribute("src");
       content.load();
@@ -240,10 +233,6 @@
       queue = [];
       preroll = null;
       postroll = null;
-      userInitiated = null;
-      userInitiatedFired = false;
-      userInitiatedPromptShown = false;
-      userInitiatedPromptStartSec = null;
       userChoice = null;
       adStartedInTitle = false;
       activeTitle = null;
@@ -273,17 +262,20 @@
     // Bucket placements into their respective trigger paths.
     // Resolve ad_relevance slots against this title.
     const ads = cfg.ads || [];
-    const resolveSlot = (slot) => slot ? resolveAdByRelevance(slot, title) : null;
+    // Exp 2 slots (ad_relevance "exp2") get their ad version and explanation
+    // from the server; every other slot is resolved here as before.
+    const resolveSlot = (slot) => {
+      if (!slot) return null;
+      if (slot.ad_relevance === "exp2") return resolveExp2Slot(slot, title);
+      return resolveAdByRelevance(slot, title);
+    };
     preroll = resolveSlot(ads.find((a) => a.placement === "preroll") || null);
     postroll = resolveSlot(ads.find((a) => a.placement === "postroll") || null);
-    userInitiated = resolveSlot(ads.find((a) => a.placement === "user_initiated") || null);
-    userInitiatedFired = false;
     userChoice = resolveSlot(ads.find((a) => a.placement === "user_choice") || null);
     queue = ads
       .filter((a) => a.placement === "midroll")
-      .map((a) => ({ ...resolveSlot(a), fired: false }));
+      .map((a) => Object.assign(resolveSlot(a), { fired: false }));
     resolveQueueTimings(); // best-effort before metadata — re-runs after.
-    setupUserInitiatedPrompt(userInitiated);
 
     if (listenersAttached) return;
     listenersAttached = true;
@@ -346,7 +338,6 @@
       updateReadout();
       setStatus(null);
       resolveQueueTimings();
-      resolveUserInitiatedTiming(userInitiated);
     });
     content.addEventListener("loadstart", () =>
       setStatus(`Loading ${shortUrl(content.currentSrc || content.src)}…`, "info")
@@ -424,23 +415,12 @@
     if (currentAd) return;
     const t = content.currentTime;
     for (const ad of queue) {
-      if (!ad.fired && ad.start_at_sec != null && t >= ad.start_at_sec) {
+      // An Exp 2 ad still waiting for the server plays as soon as it arrives.
+      if (!ad.fired && !ad._pending && ad.start_at_sec != null && t >= ad.start_at_sec) {
         ad.fired = true;
         playAd(ad);
         break;
       }
-    }
-    // Show the user-initiated prompt at the configured start time.
-    if (userInitiated && !userInitiatedFired && !userInitiatedPromptShown &&
-        userInitiatedPromptStartSec != null && t >= userInitiatedPromptStartSec) {
-      userInitiatedPromptShown = true;
-      if (adPrompt) adPrompt.classList.remove("hidden");
-      window.experiment.Session.log("ad_prompt_shown", {
-        ad_id: userInitiated.id || null,
-        prompt_text: adPrompt ? adPrompt.textContent : null,
-        title_id: titleId(),
-        t_content: t,
-      });
     }
   }
 
@@ -524,69 +504,98 @@
     });
   }
 
-  // ------------------------------------------------------ user-initiated (Exp-2 B-series)
-  function setupUserInitiatedPrompt(ad) {
-    if (!adPrompt) return;
-    if (!ad) {
-      hideUserInitiatedPrompt();
-      return;
-    }
-    adPrompt.textContent = ad.prompt_text || "Watch an ad";
-    adPrompt.classList.add("hidden");
-    adPrompt.onclick = () => {
-      if (userInitiatedFired || currentAd) return;
-      userInitiatedFired = true;
-      hideUserInitiatedPrompt();
-      window.experiment.Session.log("ad_prompt_clicked", {
-        ad_id: ad.id || null,
-        title_id: titleId(),
-        t_content: content.currentTime,
-      });
-      playAd({ ...ad, placement: "midroll" });
-    };
-    resolveUserInitiatedTiming(ad);
-    // If timing resolved to immediate (no prompt_start_at_frac configured),
-    // show the button right away rather than waiting for the first timeupdate.
-    if (userInitiatedPromptStartSec === 0) {
-      userInitiatedPromptShown = true;
-      adPrompt.classList.remove("hidden");
-      window.experiment.Session.log("ad_prompt_shown", {
-        ad_id: ad.id || null,
-        prompt_text: adPrompt.textContent,
-        title_id: titleId(),
-        t_content: 0,
-      });
-    }
+  // ------------------------------------------------------ Experiment 2
+  // The server picks the ad version (clip genre + profile answers) and the
+  // explanation text, and logs both. The slot is filled in place when the
+  // answer arrives; the mid-roll waits for it if it is somehow still pending.
+  function resolveExp2Slot(slot, title) {
+    const { cfg, Session } = window.experiment;
+    const resolved = { ...slot, _pending: true, effective_relevance: "exp2" };
+    fetch("/api/exp2/ad", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: Session.id, title_id: title.id }),
+    })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((data) => {
+        Object.assign(resolved, data.ad || {}, { explanation: data.explanation || null });
+        if (data.cell) cfg.exp2_cell = data.cell; // in case the assignment call after the pre-survey failed
+      })
+      .catch((err) => {
+        // Fall back to the product's base video so the session can go on.
+        const product = ((cfg.exp2 || {}).products || {})[title.relevant_ad_category];
+        const base = ((cfg._ad_library || {}).ads || []).find((a) => a.id === product);
+        if (base) Object.assign(resolved, { id: base.id, url: base.video_url, category: base.category, source: base.source });
+        Session.log("exp2_resolve_failed", { title_id: title.id, reason: String(err), fallback_ad: base ? base.id : null });
+      })
+      .finally(() => { resolved._pending = false; });
+    return resolved;
   }
 
-  // Resolve when the user-initiated prompt should first appear.
-  // Priority: explicit prompt_start_at_sec > prompt_start_at_frac × duration > 0 (immediate).
-  // If the fraction is set but duration is not yet known, leaves userInitiatedPromptStartSec
-  // as null so loadedmetadata can retry.
-  function resolveUserInitiatedTiming(ad) {
-    if (!ad) return;
-    if (typeof ad.prompt_start_at_sec === "number") {
-      userInitiatedPromptStartSec = ad.prompt_start_at_sec;
-      return;
-    }
-    const frac = ad.prompt_start_at_frac;
-    const dur = content.duration;
-    if (typeof frac === "number") {
-      if (isFinite(dur) && dur > 0) {
-        userInitiatedPromptStartSec = frac * dur;
+  function renderExplanation(target, text) {
+    target.innerHTML = "";
+    let list = null;
+    for (const line of String(text).split("\n")) {
+      const trimmed = line.trim();
+      if (!trimmed) { list = null; continue; }
+      if (trimmed.startsWith("• ")) {
+        if (!list) { list = document.createElement("ul"); target.appendChild(list); }
+        const li = document.createElement("li");
+        li.textContent = trimmed.slice(2);
+        list.appendChild(li);
+      } else {
+        list = null;
+        const para = document.createElement("p");
+        para.textContent = trimmed;
+        target.appendChild(para);
       }
-      // else: duration unknown yet — stay null, resolved again on loadedmetadata
-    } else {
-      // No timing configured — show immediately (legacy / default behaviour).
-      userInitiatedPromptStartSec = 0;
     }
   }
 
-  function hideUserInitiatedPrompt() {
-    if (!adPrompt) return;
-    adPrompt.classList.add("hidden");
-    adPrompt.onclick = null;
+  function showExplanation(ad) {
+    const ex = ad.explanation;
+    if (!ex || !ex.text) return;
+    const { Session } = window.experiment;
+    const info = { ad_id: ad.id, title_id: titleId(), layout: ex.layout, type: ex.type, style: ex.style, text: ex.text };
+    if (ex.layout === "panel") {
+      renderExplanation(whyPanelText, ex.text);
+      whyPanel.classList.remove("hidden");
+    } else {
+      renderExplanation(whyPopoverText, ex.text);
+      whyBtn.classList.remove("hidden");
+      whyBtn.setAttribute("aria-expanded", "false");
+      whyBtn.onclick = () => (whyOpenedAt === null ? openWhy(info) : closeWhy("toggle"));
+      whyClose.onclick = () => closeWhy("close_button");
+    }
+    Session.log("banner_shown", info);
   }
+
+  function openWhy(info) {
+    whyOpenedAt = performance.now();
+    whyPopover.classList.remove("hidden");
+    whyBtn.setAttribute("aria-expanded", "true");
+    window.experiment.Session.log("banner_click", info);
+  }
+
+  function closeWhy(reason) {
+    if (whyOpenedAt === null) return;
+    const openMs = Math.round(performance.now() - whyOpenedAt);
+    whyOpenedAt = null;
+    whyPopover.classList.add("hidden");
+    whyBtn.setAttribute("aria-expanded", "false");
+    window.experiment.Session.log("banner_closed", { title_id: titleId(), open_ms: openMs, reason });
+  }
+
+  function hideExplanation() {
+    closeWhy("ad_end");
+    whyBtn.classList.add("hidden");
+    whyBtn.onclick = null;
+    whyPanel.classList.add("hidden");
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeWhy("escape");
+  });
 
   // ---------------------------------------------------------------- ads
   function playAd(ad) {
@@ -630,6 +639,7 @@
     adVideo.addEventListener("playing", unmuteOnFirstFrame);
 
     showBannerIfConfigured(ad);
+    showExplanation(ad);
 
     startAdCountdown(ad);
 
@@ -742,6 +752,7 @@
       adCountdownInterval = null;
     }
     clearBanner();
+    hideExplanation();
     adControls.classList.add("hidden");
     adVideo.pause();
     adVideo.removeAttribute("src");

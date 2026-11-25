@@ -47,6 +47,7 @@
     <p class="stage-instructions"><span class="step-pill">Step 2 of 3</span><strong>Watch the video to the end.</strong>
       It includes one short ad. The questions continue automatically when it finishes.</p>
     <div id="now-watching" class="now-watching"></div>
+    <div id="player-area">
     <div id="player-wrap">
       <video id="content" playsinline preload="auto"></video>
 
@@ -68,8 +69,15 @@
         </div>
       </div>
 
-      <!-- Exp-2 B-series user-initiated CTA (not used in Exp-1) -->
-      <button id="ad-prompt" type="button" class="hidden"></button>
+      <!-- Experiment 2, "button" layout: "Why this ad?" on the ad, opening a popover -->
+      <button id="why-ad-btn" type="button" class="hidden" aria-controls="why-ad-popover" aria-expanded="false">Why this ad?</button>
+      <div id="why-ad-popover" class="hidden" role="dialog" aria-labelledby="why-ad-title">
+        <div class="why-ad-head">
+          <strong id="why-ad-title">Why this ad?</strong>
+          <button id="why-ad-close" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div id="why-ad-text" class="why-ad-body"></div>
+      </div>
 
       <!-- Content controls overlay -->
       <div id="player-controls">
@@ -77,6 +85,12 @@
         <progress id="seek-bar" value="0" max="1"></progress>
         <span id="time-readout">0:00 / 0:00</span>
       </div>
+    </div>
+    <!-- Experiment 2, "panel" layout: shown beside the player for the whole ad -->
+    <aside id="why-ad-panel" class="hidden" aria-live="polite">
+      <h3>Why this ad?</h3>
+      <div id="why-ad-panel-text" class="why-ad-body"></div>
+    </aside>
     </div>
   </section>
 
