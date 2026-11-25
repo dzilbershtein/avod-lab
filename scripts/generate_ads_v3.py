@@ -19,10 +19,19 @@ Viewer-profile → relevant ad pool
                          doorbell camera), caseroom (crime-fiction magazine),
                          tribunal (legal-advice app)
 
+Experiment 2 adds 32 "dual-fit" versions of four products (one per genre):
+<product>__<age>_<day>_<daypart>, where age (young/older) sets the call to
+action, day (weekday/weekend) the tagline and daypart (day/night) the scene
+lighting, plus a genre opener in the first 2 seconds. Their wording lives in
+EXP2_VARIANTS below and is a DRAFT. They are rendered only when asked for.
+
 Run:
     pip install Pillow
-    python scripts/generate_ads_v3.py
+    python scripts/generate_ads_v3.py                       # the 16 Exp 1 ads
     python scripts/generate_ads_v3.py --only ad_thrill_ranger ad_intel_horizon
+    python scripts/generate_ads_v3.py --exp2                # all 32 Exp 2 versions
+    python scripts/generate_ads_v3.py --only ad_intel_curiosity__young_weekday_night
+    python scripts/generate_ads_v3.py --only <ids> --stills DIR   # preview PNGs, no video
 """
 
 from __future__ import annotations
@@ -948,6 +957,9 @@ def product_ad(spec):
         bg = gradient_bg(bgs[scene]).convert("RGB")
         d = ImageDraw.Draw(bg, "RGBA")  # blends only onto an RGB canvas
         spec["mood"](d, t, acc)
+        if "scene_light" in spec:  # Exp 2 day/night lighting, under the product and text
+            bg = spec["scene_light"](bg, t).convert("RGB")
+            d = ImageDraw.Draw(bg, "RGBA")
         if scene == 0:
             prog = ease_back(min(t / 2.6, 1.0))
             r = int(size * 0.9 * prog)
@@ -1048,18 +1060,127 @@ ADS = [
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Experiment 2 — dual-fit versions
+# ─────────────────────────────────────────────────────────────────────────────
+
+# DRAFT wording, not approved. One product per genre; the price never varies.
+#   opener  — genre words shown over the first 2 seconds (stronger genre cue)
+#   tagline — weekday (short format) / weekend (leisurely format)
+#   cta     — young (18–34) / older (35+) benefit; same price in both
+#   detail  — neutral design detail used instead of the CTA when
+#             EXP2_AGE_ELEMENT = "detail" (the age CTA may read as stereotyping)
+EXP2_VARIANTS = {
+    "ad_thrill_gravecrest": dict(
+        opener="ACTION · THRILLS",
+        tagline=dict(weekday="Three rides in an hour.", weekend="A whole day of thrills."),
+        cta=dict(young="Bring the crew · from €39", older="Skip the queues · from €39")),
+    "ad_intel_curiosity": dict(
+        opener="SCI-FI · OUTER SPACE",
+        tagline=dict(weekday="Set up in five minutes.", weekend="A whole night under the stars."),
+        cta=dict(young="Share the sky · €149", older="Precision optics · €149")),
+    "ad_chame_stagecraft": dict(
+        opener="COMEDY · BIG LAUGHS",
+        tagline=dict(weekday="Shows under an hour.", weekend="A full night of comedy."),
+        cta=dict(young="Group seats · Book now", older="Best seats in the house · Book now")),
+    "ad_invest_caseroom": dict(
+        opener="CRIME · MYSTERY",
+        tagline=dict(weekday="Cases you can solve in one sitting.", weekend="Long reads for slow days."),
+        cta=dict(young="Join the readers' club · €4.99", older="Collector's print edition · €4.99")),
+}
+EXP2_AGE_ELEMENT = "cta"   # "cta" (age-specific benefit) or "detail" (neutral design detail)
+EXP2_DETAIL = dict(young="rounded", older="square")   # frame style when EXP2_AGE_ELEMENT = "detail"
+
+
+def _scene_light(img, daypart, t, acc):
+    """Whole-scene lighting: bright warm daylight, or a dark blue night with stars."""
+    img = img.convert("RGBA")
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    if daypart == "day":
+        d.rectangle([(0, 0), (W, H)], fill=(255, 236, 190, 46))
+        d.ellipse([(W - 260, -120), (W + 60, 200)], fill=(255, 245, 210, 70))
+    else:
+        d.rectangle([(0, 0), (W, H)], fill=(8, 14, 46, 120))
+        rnd = random.Random(11)
+        for _ in range(60):
+            x, y = rnd.randrange(W), rnd.randrange(0, H // 3)
+            a = int(140 + 90 * math.sin(t * 2 + x))
+            d.ellipse([(x - 1, y - 1), (x + 1, y + 1)], fill=(255, 255, 255, max(0, min(255, a))))
+    return Image.alpha_composite(img, ov)
+
+
+def _detail_frame(img, style, acc):
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    box = [(18, 18), (W - 18, H - 18)]
+    if style == "rounded":
+        d.rounded_rectangle(box, radius=48, outline=(*acc, 200), width=5)
+    else:
+        d.rectangle(box, outline=(*acc, 200), width=5)
+    return Image.alpha_composite(img.convert("RGBA"), ov)
+
+
+def exp2_variant(base_id, age, day, daypart):
+    """Frame function for one Exp 2 version of a product ad."""
+    var = EXP2_VARIANTS[base_id]
+    spec = dict(SPECS[base_id], tagline=var["tagline"][day])
+    spec["scene_light"] = lambda img, t: _scene_light(img, daypart, t, spec["acc"])
+    if EXP2_AGE_ELEMENT == "cta":
+        spec["cta"] = var["cta"][age]
+    base = product_ad(spec)
+    acc = spec["acc"]
+
+    def frame(fi, t):
+        img = base(fi, t)
+        if t < 2.0:  # genre opener: the genre's words over the first two seconds
+            a = int(255 * min(1.0, (2.0 - t) / 0.4))
+            img = glow_text(img, var["opener"], W // 2, H // 2 + 75, try_font(58),
+                            (255, 255, 255, a), glow_color=acc, glow_r=18)
+        if EXP2_AGE_ELEMENT == "detail":
+            img = _detail_frame(img, EXP2_DETAIL[age], acc)
+        return img
+
+    return frame
+
+
+EXP2_ADS = []
+for _base, _fn, _acc, _ch, _cat in [a for a in ADS if a[0] in EXP2_VARIANTS]:
+    for _age in ("young", "older"):
+        for _day in ("weekday", "weekend"):
+            for _part in ("day", "night"):
+                EXP2_ADS.append((f"{_base}__{_age}_{_day}_{_part}",
+                                 exp2_variant(_base, _age, _day, _part), _acc, _ch, _cat))
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Entry point
 # ─────────────────────────────────────────────────────────────────────────────
 
+def write_stills(ad_id, fn, out_dir, times=(1.0, 3.0, 7.5, 12.5)):
+    """Preview frames without encoding a video."""
+    os.makedirs(out_dir, exist_ok=True)
+    for t in times:
+        path = os.path.join(out_dir, f"{ad_id}_t{t:04.1f}.png")
+        fn(int(t * FPS), t).convert("RGB").save(path)
+    print(f"  stills → {out_dir}")
+
+
 def main():
     parser_args = sys.argv[1:]
+    stills_dir = None
+    if "--stills" in parser_args:
+        i = parser_args.index("--stills")
+        stills_dir = parser_args[i + 1]
+        del parser_args[i:i + 2]
     to_render = [ad_id for ad_id, *_ in ADS]
+    if "--exp2" in parser_args:
+        to_render = [ad_id for ad_id, *_ in EXP2_ADS]
     if "--only" in parser_args:
         idx = parser_args.index("--only")
         to_render = parser_args[idx + 1:]
 
     os.makedirs(OUT_DIR, exist_ok=True)
-    targets = {ad_id: (fn, acc, ch, cat) for ad_id, fn, acc, ch, cat in ADS}
+    targets = {ad_id: (fn, acc, ch, cat) for ad_id, fn, acc, ch, cat in ADS + EXP2_ADS}
 
     for ad_id in to_render:
         if ad_id not in targets:
@@ -1067,6 +1188,9 @@ def main():
             continue
         fn, acc, ch, cat = targets[ad_id]
         print(f"\n[{ad_id}]")
+        if stills_dir:
+            write_stills(ad_id, fn, stills_dir)
+            continue
         render_and_encode(
             lambda fi, t, _fn=fn: _fn(fi, t),
             ad_id,
