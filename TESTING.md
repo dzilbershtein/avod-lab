@@ -150,3 +150,41 @@ http://localhost:8000/admin?token=dev-admin-token
 ```
 
 If you only want to drop the tagged QA runs and keep real data (i.e. you are testing *during* a live study), use `--test-only` instead.
+
+---
+
+## Experiment 2 (explanations)
+
+Experiment 2 has seven cells (B0, B1m, B1x, B1g, B2m, B2x, B2g), each with one forced mid-roll. In every cell the ad version is chosen from the clip's genre **and** three answers (`age`, `vod_days`, `vod_time`); only the explanation differs. Set `"active_experiment": "exp2"` in `config/experiment.json` to run it. A session is marked as Exp 2 at start but is assigned its cell only when the questionnaire before the video is complete (before the catalogue shows), balanced over the seven cells **within the participant's orientation group**, so every group gets matched, mismatched and generic in equal shares; ties go to the cell with the fewest sessions overall. Sessions abandoned before that get no cell. For testing: `?cond=exp2&test=1` runs that assignment, and `?cond=<cell>&test=1` forces a cell.
+
+Still placeholders (marked in the files): the orientation items (`static/survey.js`), the orientation constants and cut-offs (`exp2.orientation`), all explanation texts (`config/explanations.json`, `"draft": true`), the ad wording (`EXP2_VARIANTS` in `scripts/generate_ads_v3.py`) and the 32 ad videos (`"placeholder": true` in `config/ad_library.json`, which play the product's Exp 1 video until rendered).
+
+### 8. Run each cell with different answers
+
+```
+http://localhost:8000/?cond=B1m&test=1
+```
+
+For each cell, vary age, the two viewing-habit questions and the orientation answers, pick clips from different rows, and check in the session view (`/admin/session/<id>`, event `exp2_ad_resolved`):
+
+1. **Ad version = genre + profile.** `exp2_ad_id` is `<product for the clip's row>__<age_band>_<day_type>_<daypart>`, and `ad_start` plays that ID.
+2. **The explanation cites exactly what chose the ad.** Content-based cells (B1·) name the clip's genre and no answers; user-based cells (B2·) name all three answers and never the genre or gender. B0 shows no explanation and skips the explanation-quality page.
+3. **Mismatched flips both dimensions.** With the same orientation answers, B·m and B·x give opposite `style_shown` on both parts (e.g. `elab-high_decision-support` vs `elab-low_persuasive`); B·g always shows `generic`.
+
+With the placeholder constants (mean 3, SD 1, cut-off 0 on a 5-point scale), answering 5 to all `nfc_`/`skep_` items and 1 to all `susc_` items gives `elab-high_pers-low`; the reverse gives `elab-low_pers-high`.
+
+### 8b. Assignment within orientation groups
+
+Run `?cond=exp2&test=1` several times with orientation answers that put sessions in different groups (all 5s on `nfc_`/`skep_` and all 1s on `susc_` → `elab-high_pers-low`, the reverse → `elab-low_pers-high`). Each session gets an `exp2_cell_assigned` event before the catalogue opens, and within each group the seven cells fill evenly (7 sessions in a group → one per cell). With `active_experiment` set to `exp2`, the admin page shows the counts by group × cell for real sessions.
+
+### 9. Explanation layout
+
+`exp2.explanation_layout` is `"button"` (a *Why this ad?* button on the ad opens a popover; `banner_click` and `banner_closed` with `open_ms` are logged) or `"panel"` (a panel beside the player for the whole ad). Check both: the explanation appears only during the ad, and in the data download the row has `explanation_text`, `style_shown`, `why_clicks` and `why_open_ms`. The Experiment 2 columns appear only when the download contains Experiment 2 sessions, so an Experiment 1 download keeps its columns.
+
+### 10. Experiment 1 is unaffected
+
+Run A0–A3 as in steps 2–3: pages, events and download columns are the same as before Experiment 2 was added.
+
+### Offline: scene fit
+
+`scripts/scene_embeddings.py` (dependencies in `requirements-embeddings.txt`) samples each clip's scene before the mid-roll and each Exp 2 ad version, embeds them with an open image–text model (`--backend open_clip|siglip --model …`), and writes `data/scene_fit.csv` (clip–ad cosine similarity) and `data/scene_descriptions.json` (top-matching words per clip and row). It calls no external service.

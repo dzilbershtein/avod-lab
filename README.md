@@ -250,8 +250,9 @@ avod-lab/
 ├── requirements-build.txt      Asset-building dependencies (local only)
 ├── pilot/                      Survey-code maps for the ad-relevance pilots
 ├── config/
-│   ├── experiment.json         Conditions, catalogue, study settings
-│   └── ad_library.json         The 16 ads and their categories
+│   ├── experiment.json         Conditions, catalogue, study settings (incl. the exp2 block)
+│   ├── ad_library.json         The 16 Exp 1 ads and the 32 Exp 2 versions
+│   └── explanations.json       Exp 2 explanation texts (drafts)
 ├── static/
 │   ├── app.js                  Session, view routing, surveys around the video
 │   ├── survey.js               Questionnaires
@@ -267,5 +268,6 @@ avod-lab/
     ├── trim_content.py         Makes the 8-min copies
     ├── download_posters.py     Rebuilds thumbnails
     ├── check_pilot.py          Checks an ad-relevance pilot export against the selection logic
+    ├── scene_embeddings.py     Offline clip–ad fit and scene words for Exp 2 (requirements-embeddings.txt)
     └── purge_sessions.py       Deletes test or all sessions
 ```
