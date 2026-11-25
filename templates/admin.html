@@ -124,6 +124,37 @@
         {% endif %}
       </div>
 
+      {% if exp2_pool %}
+      <!-- Cell balance (Experiment 2), shown while active_experiment is "exp2" -->
+      <div class="admin-card">
+        <h2>Experiment 2 — cells by orientation group</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;color:var(--muted);padding:3px 8px 6px 0;">Group</th>
+              {% for code in exp2_pool %}<th style="text-align:right;color:var(--muted);padding:3px 6px 6px;"><span class="cond-code">{{ code }}</span></th>{% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+          {% for group, row in exp2_by_group|dictsort %}
+            <tr style="border-top:1px solid #2a2a31;">
+              <td style="padding:5px 8px 5px 0;">{{ group }}</td>
+              {% for code in exp2_pool %}<td style="text-align:right;padding:5px 6px;">{{ row.get(code, 0) }}</td>{% endfor %}
+            </tr>
+          {% endfor %}
+            <tr style="border-top:1px solid #2a2a31;font-weight:600;">
+              <td style="padding:5px 8px 5px 0;">All</td>
+              {% for code in exp2_pool %}<td style="text-align:right;padding:5px 6px;">{{ exp2_counts.get(code, 0) }}</td>{% endfor %}
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin:10px 0 0;font-size:11px;color:var(--muted);">
+          Cells are assigned when the questionnaire before the video is complete, balanced within each
+          orientation group. Target {{ exp2_target }} per cell (placeholder). Test sessions left out.
+        </p>
+      </div>
+      {% endif %}
+
       <!-- Condition URLs reference -->
       <div class="admin-card">
         <h2>Condition URLs (Experiment 1)</h2>

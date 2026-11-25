@@ -44,6 +44,7 @@ from flask import (
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = BASE_DIR / "config" / "experiment.json"
 AD_LIBRARY_PATH = BASE_DIR / "config" / "ad_library.json"
+EXPLANATIONS_PATH = BASE_DIR / "config" / "explanations.json"
 DB_PATH = BASE_DIR / "data" / "events.sqlite"
 
 app = Flask(__name__, static_folder="static", template_folder="templates")
@@ -99,6 +100,20 @@ def load_config(
     cfg["_ad_library"] = _load_ad_library()  # the player draws creatives from it
 
     conditions = cfg["conditions"]
+    # Experiment 2: the session is marked as Exp 2 here, but its cell is only
+    # assigned once the pre-survey is complete (/api/exp2/assign), balanced
+    # within the participant's orientation group. ?cond=exp2 starts such a
+    # session for testing; ?cond=<cell> still forces a cell.
+    forced = condition_override and isinstance(conditions.get(condition_override), dict)
+    if condition_override == "exp2" or (not forced and cfg.get("active_experiment") == "exp2"):
+        slot = next(c for c in conditions.values()
+                    if isinstance(c, dict) and c.get("experiment") == "exp2")["ads"]
+        cfg["experiment"] = "exp2"
+        cfg["exp2_cell"] = None
+        cfg["active_condition_resolved"] = None
+        cfg["active_condition_source"] = "exp2_pending"
+        cfg["ads"] = [dict(s) for s in slot]
+        return cfg
     chosen, source = _pick_condition(cfg, conditions, condition_override, db=db, is_test=is_test)
     cond_def = conditions.get(chosen, {})
     cfg["active_condition_resolved"] = chosen
@@ -111,6 +126,9 @@ def load_config(
     if not base_label.endswith(f"-{chosen}"):
         cfg["condition_label"] = f"{base_label}-{chosen}"
     cfg["ads"] = [dict(slot) for slot in cond_def.get("ads", [])]
+    if cond_def.get("experiment") == "exp2":  # a cell forced with ?cond=
+        cfg["experiment"] = "exp2"
+        cfg["exp2_cell"] = _exp2_cell_info(cfg, chosen)
 
     # Resolve ad_relevance arm if any ad slot uses "balanced" or "random".
     # Stored in cfg so the client player can use it without re-rolling.
@@ -291,6 +309,9 @@ def init_db() -> None:
         "ALTER TABLE sessions ADD COLUMN is_test INTEGER DEFAULT 0",
         "ALTER TABLE sessions ADD COLUMN completed_at TEXT",
         "ALTER TABLE sessions ADD COLUMN video_opened_at TEXT",
+        "ALTER TABLE sessions ADD COLUMN exp2_state TEXT",
+        "ALTER TABLE sessions ADD COLUMN exp2_group TEXT",
+        "CREATE INDEX IF NOT EXISTS idx_sessions_exp2 ON sessions(exp2_group, condition)",
         "CREATE INDEX IF NOT EXISTS idx_sessions_cond ON sessions(condition)",
         "CREATE INDEX IF NOT EXISTS idx_sessions_rel  ON sessions(condition, ad_relevance_arm)",
     ]:
@@ -407,6 +428,305 @@ def log_event():
 
 
 # --------------------------------------------------------------------------- #
+#  Experiment 2 — profile, orientation, ad version and explanation
+# --------------------------------------------------------------------------- #
+#
+# In every Exp 2 cell the ad version is chosen from the clip's genre AND three
+# profile answers (age, vod_days, vod_time), so both explanation types are
+# true. Only the explanation shown differs between cells. All of it is decided
+# here, on the server, and logged on the session (sessions.exp2_state) and as
+# events (exp2_profile_resolved, exp2_ad_resolved).
+
+
+def _read_json(path: Path) -> dict:
+    with path.open() as f:
+        return json.load(f)
+
+
+def _survey_responses(db: sqlite3.Connection, sid: str, survey: str = "pre") -> dict:
+    """Answers given so far in one questionnaire, merged from its page events."""
+    responses: dict = {}
+    for row in db.execute(
+        "SELECT payload FROM events WHERE session_id = ? AND kind = 'survey_page' ORDER BY id",
+        (sid,),
+    ):
+        try:
+            data = json.loads(row["payload"])
+        except (json.JSONDecodeError, TypeError):
+            continue
+        if isinstance(data, dict) and data.get("survey") == survey:
+            responses.update(data.get("responses") or {})
+    return responses
+
+
+def _exp2_profile(exp2: dict, responses: dict) -> dict:
+    """Profile key from the three answers: age band, day type, daypart."""
+    maps = exp2.get("profile", {})
+    return {
+        "age_band": maps.get("age", {}).get(responses.get("age")),
+        "day_type": maps.get("vod_days", {}).get(responses.get("vod_days")),
+        "daypart": maps.get("vod_time", {}).get(responses.get("vod_time")),
+    }
+
+
+def _exp2_orientation(exp2: dict, responses: dict) -> dict:
+    """Subscale means, z-scores (config constants), and the orientation group.
+
+    elaboration = mean(z(nfc), z(skep)); persuasion = z(susc). Each is "high"
+    when at or above its cut-off. The constants are placeholders until the
+    pretest sets them.
+    """
+    ori = exp2.get("orientation", {})
+    points = ori.get("scale_points", 5)
+    reverse = set(ori.get("reverse_items", []))
+    out: dict = {}
+    z = {}
+    for name, norm in ori.get("subscales", {}).items():
+        vals = []
+        for k, v in responses.items():
+            if k.startswith(f"{name}_") and isinstance(v, (int, float)):
+                vals.append(points + 1 - v if k in reverse else v)
+        mean = sum(vals) / len(vals) if vals else None
+        out[f"{name}_mean"] = mean
+        z[name] = None if mean is None else (mean - norm["mean"]) / norm["sd"]
+    elab = None if z.get("nfc") is None or z.get("skep") is None else (z["nfc"] + z["skep"]) / 2
+    pers = z.get("susc")
+    cut = ori.get("cutoffs", {})
+    out.update({
+        "elaboration_z": elab,
+        "persuasion_z": pers,
+        "elaboration_group": None if elab is None else ("high" if elab >= cut.get("elaboration", 0) else "low"),
+        "persuasion_group": None if pers is None else ("high" if pers >= cut.get("persuasion", 0) else "low"),
+    })
+    out["orientation_group"] = (
+        f"elab-{out['elaboration_group']}_pers-{out['persuasion_group']}"
+        if out["elaboration_group"] and out["persuasion_group"] else None)
+    return out
+
+
+def _exp2_style(cell_style: str | None, orientation: dict) -> str | None:
+    """Explanation style for a cell: matched to the viewer's orientation,
+    mismatched (both dimensions flipped) or generic. None for B0."""
+    if not cell_style:
+        return None
+    if cell_style == "generic":
+        return "generic"
+    elab, pers = orientation.get("elaboration_group"), orientation.get("persuasion_group")
+    if not elab or not pers:
+        return "generic"  # orientation unknown; logged as such on the session
+    if cell_style == "mismatched":
+        elab = "low" if elab == "high" else "high"
+        pers = "low" if pers == "high" else "high"
+    return f"elab-{elab}_{'persuasive' if pers == 'high' else 'decision-support'}"
+
+
+def _session_row(db: sqlite3.Connection, sid: str):
+    return db.execute(
+        "SELECT condition, condition_source, is_test, exp2_state FROM sessions WHERE id = ?", (sid,)
+    ).fetchone()
+
+
+def _exp2_cell(cfg: dict, condition: str | None) -> dict | None:
+    cond = (cfg.get("conditions") or {}).get(condition or "")
+    return cond if isinstance(cond, dict) and cond.get("experiment") == "exp2" else None
+
+
+def _exp2_cell_info(cfg: dict, code: str) -> dict:
+    """What the browser needs to know about a cell (B0 skips the explanation pages)."""
+    cell = _exp2_cell(cfg, code) or {}
+    return {
+        "code": code,
+        "explanation_type": cell.get("explanation_type"),
+        "explanation_style": cell.get("explanation_style"),
+        "explanation_layout": (cfg.get("exp2") or {}).get("explanation_layout", "button"),
+    }
+
+
+def _is_exp2_session(cfg: dict, row) -> bool:
+    return row["condition_source"] == "exp2_pending" or _exp2_cell(cfg, row["condition"]) is not None
+
+
+def _pick_exp2_cell(db: sqlite3.Connection, pool: list, group: str, is_test: int) -> str:
+    """Balanced minimisation over the 7 cells within one orientation group.
+
+    Fixed cut-offs make the groups unequal in size, so balancing works inside
+    each group: every group gets matched, mismatched and generic in equal
+    shares. Ties are broken by the fewest sessions in that cell overall, so the
+    cells also stay even across groups, then at random. Counting follows the
+    same rule as Experiment 1 (completed or in progress; abandoned sessions
+    stop counting) and keeps real and test sessions apart.
+    """
+    counted, params = _counted_sql()
+    placeholders = ",".join("?" * len(pool))
+
+    def counts(extra_sql: str, extra: list) -> dict:
+        c = {code: 0 for code in pool}
+        for r in db.execute(
+            f"SELECT condition, COUNT(*) AS n FROM sessions WHERE condition IN ({placeholders}) "
+            f"AND COALESCE(is_test, 0) = ? AND {counted} {extra_sql} GROUP BY condition",
+            [*pool, is_test, *params, *extra],
+        ):
+            c[r["condition"]] = r["n"]
+        return c
+
+    in_group = counts("AND exp2_group = ?", [group])
+    overall = counts("", [])
+    low = min(in_group.values())
+    tied = [c for c in pool if in_group[c] == low]
+    low_overall = min(overall[c] for c in tied)
+    return random.choice([c for c in tied if overall[c] == low_overall])
+
+
+def _exp2_assign(db: sqlite3.Connection, sid: str, now: datetime,
+                 responses: dict | None = None) -> dict | None:
+    """Profile, orientation, cell and style for an Exp 2 session.
+
+    Called when the pre-survey is complete, before the catalogue shows. The
+    cell is assigned the first time (unless forced with ?cond=); later calls
+    only refresh the profile. Answers come from the logged survey pages, with
+    the browser's copy of the pre-survey filling any page not yet logged.
+    """
+    row = _session_row(db, sid)
+    if row is None:
+        return None
+    cfg = _read_json(CONFIG_PATH)
+    if not _is_exp2_session(cfg, row):
+        return None
+    exp2 = cfg.get("exp2", {})
+    answers = dict(responses or {})
+    answers.update(_survey_responses(db, sid, "pre"))
+    state = json.loads(row["exp2_state"]) if row["exp2_state"] else {}
+    state.update(_exp2_profile(exp2, answers))
+    state.update(_exp2_orientation(exp2, answers))
+    group = state.get("orientation_group") or "unknown"
+
+    cell_code = row["condition"] if _exp2_cell(cfg, row["condition"]) else None
+    newly_assigned = cell_code is None
+    if newly_assigned:
+        cell_code = _pick_exp2_cell(db, exp2["random_pool"], group, row["is_test"] or 0)
+        base_label = cfg.get("condition_label", "phase2b")
+        db.execute(
+            "UPDATE sessions SET condition = ?, condition_source = ?, condition_label = ? WHERE id = ?",
+            (cell_code, "balanced_by_orientation", f"{base_label}-{cell_code}", sid),
+        )
+    cell = _exp2_cell(cfg, cell_code)
+    state.update({
+        "cell": cell_code,
+        "explanation_type": cell.get("explanation_type"),
+        "cell_style": cell.get("explanation_style"),
+        "style_shown": _exp2_style(cell.get("explanation_style"), state),
+        "explanation_layout": exp2.get("explanation_layout", "button"),
+        "orientation_placeholder": bool(exp2.get("orientation", {}).get("placeholder")),
+    })
+    db.execute("UPDATE sessions SET exp2_state = ?, exp2_group = ? WHERE id = ?",
+               (json.dumps(state), group, sid))
+    db.execute(
+        "INSERT INTO events (session_id, ts_server, ts_client, kind, payload) VALUES (?, ?, ?, ?, ?)",
+        (sid, now.isoformat(timespec="milliseconds"), time.time() * 1000,
+         "exp2_cell_assigned" if newly_assigned else "exp2_profile_resolved",
+         json.dumps(state, separators=(",", ":"))),
+    )
+    return state
+
+
+@app.post("/api/exp2/assign")
+def exp2_assign():
+    """Assign the cell when the pre-survey is complete; the browser waits for
+    this before showing the catalogue."""
+    data = request.get_json(silent=True) or {}
+    sid = data.get("session_id")
+    db = get_db()
+    if not sid or _session_row(db, sid) is None:
+        abort(404, "unknown session")
+    state = _exp2_assign(db, sid, datetime.now(timezone.utc), data.get("responses"))
+    if state is None:
+        abort(400, "not an Experiment 2 session")
+    db.commit()
+    return jsonify({"cell": _exp2_cell_info(_read_json(CONFIG_PATH), state["cell"])})
+
+
+def _exp2_explanation(state: dict, category: str) -> str | None:
+    """The exact explanation text for this session, or None for B0."""
+    style = state.get("style_shown")
+    kind = state.get("explanation_type")
+    if not style or kind not in ("content", "user"):
+        return None
+    texts = _read_json(EXPLANATIONS_PATH)
+    if kind == "content":
+        return texts["content"][category][style]["text"]
+    if not all(state.get(k) for k in ("age_band", "day_type", "daypart")):
+        return None  # cannot cite answers that are missing; the session is flagged ad_fallback
+    slots = {
+        "age_text": state.get("age_band"), "age_short": state.get("age_band"),
+        "days_text": state.get("day_type"), "days_short": state.get("day_type"),
+        "daypart_text": state.get("daypart"), "daypart_short": state.get("daypart"),
+    }
+    fill = {k: texts["profile_text"][k].get(v, "") for k, v in slots.items()}
+    return texts["user"][style]["text"].format_map(fill)
+
+
+@app.post("/api/exp2/ad")
+def exp2_ad():
+    """Choose the ad version (clip genre + profile key) and the explanation for
+    an Exp 2 session when the participant opens a clip."""
+    data = request.get_json(silent=True) or {}
+    sid, title_id = data.get("session_id"), data.get("title_id")
+    db = get_db()
+    row = _session_row(db, sid) if sid else None
+    if row is None:
+        abort(404, "unknown session")
+    cfg = _read_json(CONFIG_PATH)
+    if not _is_exp2_session(cfg, row):
+        abort(400, "not an Experiment 2 session")
+    title = cfg["catalog"]["titles"].get(title_id)
+    if not isinstance(title, dict):
+        abort(400, "unknown title")
+
+    now = datetime.now(timezone.utc)
+    state = _exp2_assign(db, sid, now)  # assigns the cell if the browser's call never arrived
+    exp2 = cfg.get("exp2", {})
+    category = title.get("relevant_ad_category")
+    product = exp2.get("products", {}).get(category)
+    key = f"{state.get('age_band')}_{state.get('day_type')}_{state.get('daypart')}"
+    ads = {a["id"]: a for a in _load_ad_library().get("ads", [])}
+    ad = ads.get(f"{product}__{key}")
+    fallback = ad is None
+    if fallback:
+        ad = ads.get(product)  # profile incomplete: show the product's base version, flagged
+
+    state.update({
+        "title_id": title_id,
+        "genre": category,
+        "profile_key": key,
+        "exp2_ad_id": ad["id"] if ad else None,
+        "ad_placeholder": bool(ad and ad.get("placeholder")),
+        "ad_fallback": fallback,
+        "explanation_text": _exp2_explanation(state, category),
+    })
+    db.execute("UPDATE sessions SET exp2_state = ? WHERE id = ?", (json.dumps(state), sid))
+    db.execute(
+        "INSERT INTO events (session_id, ts_server, ts_client, kind, payload) VALUES (?, ?, ?, ?, ?)",
+        (sid, now.isoformat(timespec="milliseconds"), time.time() * 1000,
+         "exp2_ad_resolved", json.dumps(state, separators=(",", ":"))),
+    )
+    db.commit()
+    return jsonify({
+        "ad": {
+            "id": ad["id"], "url": ad["video_url"], "fallback_urls": ad.get("fallback_urls", []),
+            "duration_sec": ad.get("duration_sec"), "category": ad.get("category"),
+            "source": ad.get("source"), "click_url": ad.get("click_url", ""),
+        } if ad else None,
+        "cell": _exp2_cell_info(cfg, state["cell"]),
+        "explanation": None if not state["explanation_text"] else {
+            "type": state["explanation_type"],
+            "style": state["style_shown"],
+            "layout": state["explanation_layout"],
+            "text": state["explanation_text"],
+        },
+    })
+
+
+# --------------------------------------------------------------------------- #
 #  Routes — admin / data export
 # --------------------------------------------------------------------------- #
 
@@ -448,6 +768,22 @@ def admin():
         ).fetchall():
             cell8_counts[(row["condition"], row["ad_relevance_arm"])] = row["n"]
 
+    exp2 = cfg.get("exp2") or {}
+    exp2_pool = exp2.get("random_pool", []) if cfg.get("active_experiment") == "exp2" else []
+    exp2_counts = _count_condition_assignments(exp2_pool, db) if exp2_pool else {}
+    # Orientation group × cell, the strata that Exp 2 balancing works within.
+    exp2_by_group: dict[str, dict] = {}
+    if exp2_pool:
+        counted, params = _counted_sql()
+        placeholders = ",".join("?" * len(exp2_pool))
+        for r in db.execute(
+            f"SELECT exp2_group, condition, COUNT(*) AS n FROM sessions "
+            f"WHERE condition IN ({placeholders}) AND COALESCE(is_test, 0) = 0 AND {counted} "
+            f"GROUP BY exp2_group, condition",
+            [*exp2_pool, *params],
+        ):
+            exp2_by_group.setdefault(r["exp2_group"] or "unknown", {})[r["condition"]] = r["n"]
+
     n_test_sessions = db.execute(
         "SELECT COUNT(*) AS n FROM sessions WHERE is_test = 1"
     ).fetchone()["n"]
@@ -462,6 +798,10 @@ def admin():
         cell8_counts=cell8_counts,
         n_test_sessions=n_test_sessions,
         abandon_after_min=ABANDON_AFTER_MIN,
+        exp2_pool=exp2_pool,
+        exp2_counts=exp2_counts,
+        exp2_by_group=exp2_by_group,
+        exp2_target=exp2.get("target_per_cell"),
     )
 
 
@@ -495,7 +835,7 @@ def admin_export_participants_csv():
     db = get_db()
     include_test = request.args.get("include_test") == "1"
     query = ("SELECT id, condition, condition_source, ad_relevance_arm, condition_label, "
-             "created_at, video_opened_at, completed_at, is_test FROM sessions")
+             "created_at, video_opened_at, completed_at, is_test, exp2_state FROM sessions")
     if not include_test:
         query += " WHERE (is_test IS NULL OR is_test = 0)"
     query += " ORDER BY created_at ASC"
@@ -511,6 +851,19 @@ def admin_export_participants_csv():
         "attn_pre_pass", "attn_post_pass", "n_back_blocked", "n_load_errors",
         "debrief_comment",
     ]
+    # Experiment 2 columns, added only when the export contains Exp 2 sessions,
+    # so an Experiment 1 export keeps exactly its columns.
+    exp2_cols = [
+        "cell", "age_band", "day_type", "daypart", "profile_key",
+        "nfc_mean", "skep_mean", "susc_mean", "elaboration_z", "persuasion_z",
+        "elaboration_group", "persuasion_group", "orientation_group",
+        "explanation_type", "cell_style", "style_shown", "explanation_layout",
+        "explanation_text", "exp2_ad_id", "ad_placeholder", "ad_fallback",
+        "why_clicks", "why_open_ms",
+    ]
+    exp2_states = {s["id"]: json.loads(s["exp2_state"]) for s in sessions if s["exp2_state"]}
+    if exp2_states:
+        meta_cols = meta_cols + exp2_cols
     rows: dict[str, dict] = {}
     logs: dict[str, list] = {}
     for s in sessions:
@@ -530,6 +883,9 @@ def admin_export_participants_csv():
             "n_back_blocked": 0,
             "n_load_errors": 0,
         })
+        if sid in exp2_states:
+            rows[sid].update({k: v for k, v in exp2_states[sid].items() if k in exp2_cols})
+            rows[sid].update({"why_clicks": 0, "why_open_ms": 0})
         logs[sid] = []
 
     events = db.execute(
@@ -577,6 +933,10 @@ def admin_export_participants_csv():
             row["n_back_blocked"] += 1
         elif kind in ("video_source_error", "ad_source_error"):
             row["n_load_errors"] += 1
+        elif kind == "banner_click" and sid in exp2_states:
+            row["why_clicks"] += 1
+        elif kind == "banner_closed" and sid in exp2_states:
+            row["why_open_ms"] += data.get("open_ms") or 0
         elif kind == "survey_page":
             for k, v in (data.get("responses") or {}).items():
                 if k in ("attn_pre_pass", "attn_post_pass"):
