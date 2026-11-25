@@ -1,0 +1,174 @@
+{
+  "_note": "Explanation texts for Experiment 2. The structure is final; every text is a DRAFT (draft: true) for Dina to rewrite or approve. Content-based texts cite only the clip's genre; user-based texts cite only the three profile answers. Because the ad is chosen from both, neither text may say the other was not used. Lines starting with '• ' render as bullets. The player shows the title 'Why this ad?' itself, so texts carry no heading.",
+  "styles": {
+    "elab-high_persuasive": {
+      "elaboration": "high",
+      "persuasion": "persuasive",
+      "description": "long, detailed, running prose, formal; persuasive"
+    },
+    "elab-high_decision-support": {
+      "elaboration": "high",
+      "persuasion": "decision-support",
+      "description": "long, detailed, running prose, formal; decision-support"
+    },
+    "elab-low_persuasive": {
+      "elaboration": "low",
+      "persuasion": "persuasive",
+      "description": "short, aggregated, bulleted, informal; persuasive"
+    },
+    "elab-low_decision-support": {
+      "elaboration": "low",
+      "persuasion": "decision-support",
+      "description": "short, aggregated, bulleted, informal; decision-support"
+    },
+    "generic": {
+      "elaboration": "middle",
+      "persuasion": "neutral",
+      "description": "about 40 words, plain, neither persuasive nor decision-support"
+    }
+  },
+  "genre_text": {
+    "thrill_seeker": "action and thrills",
+    "intellectual_explorer": "sci-fi and fantasy",
+    "content_chameleon": "comedy and family",
+    "investigative_viewer": "crime and drama"
+  },
+  "profile_text": {
+    "age_text": {
+      "young": "you're between 18 and 34",
+      "older": "you're 35 or older"
+    },
+    "days_text": {
+      "weekday": "you mostly watch on weekdays",
+      "weekend": "you mostly watch at weekends"
+    },
+    "daypart_text": {
+      "day": "you usually watch during the day",
+      "night": "you usually watch in the evening or at night"
+    },
+    "age_short": {
+      "young": "age 18–34",
+      "older": "age 35+"
+    },
+    "days_short": {
+      "weekday": "weekdays",
+      "weekend": "weekends"
+    },
+    "daypart_short": {
+      "day": "daytime",
+      "night": "evenings"
+    }
+  },
+  "content": {
+    "thrill_seeker": {
+      "elab-high_persuasive": {
+        "text": "This advertisement was selected because of the video you chose to watch. The film you are watching belongs to our action and thrills collection, and our system matched it with a product that viewers of action and thrills titles tend to find appealing. Rather than interrupting you with a random advertisement, we chose one that fits the kind of entertainment you have just selected, so that the break feels like a natural part of your viewing. Viewers who enjoy action and thrills have responded particularly well to this offer, and we believe it is a strong match for the experience you are already enjoying. If it appeals to you, this is a good moment to take a closer look.",
+        "draft": true
+      },
+      "elab-high_decision-support": {
+        "text": "This advertisement was selected on the basis of the video you chose to watch. The film belongs to our action and thrills collection. Our system assigns each film in the catalogue to a genre and, for each genre, selects an advertisement whose product is related to that type of content. The product is shown because of its connection to action and thrills titles, not because it has been judged to be right for you. You can use this information to decide for yourself whether the offer is relevant to you.",
+        "draft": true
+      },
+      "elab-low_persuasive": {
+        "text": "• You're watching action and thrills\n• Action and thrills fans love this one\n• Picked to match your film. Check it out!",
+        "draft": true
+      },
+      "elab-low_decision-support": {
+        "text": "• Based on: the video you chose (action and thrills)\n• Ads are matched to the type of film\n• Your call whether it's for you",
+        "draft": true
+      },
+      "generic": {
+        "text": "This ad was selected based on the video you are watching, which is part of our action and thrills collection. Each video in the catalogue is matched with ads for products related to its type of content.",
+        "draft": true
+      }
+    },
+    "intellectual_explorer": {
+      "elab-high_persuasive": {
+        "text": "This advertisement was selected because of the video you chose to watch. The film you are watching belongs to our sci-fi and fantasy collection, and our system matched it with a product that viewers of sci-fi and fantasy titles tend to find appealing. Rather than interrupting you with a random advertisement, we chose one that fits the kind of entertainment you have just selected, so that the break feels like a natural part of your viewing. Viewers who enjoy sci-fi and fantasy have responded particularly well to this offer, and we believe it is a strong match for the experience you are already enjoying. If it appeals to you, this is a good moment to take a closer look.",
+        "draft": true
+      },
+      "elab-high_decision-support": {
+        "text": "This advertisement was selected on the basis of the video you chose to watch. The film belongs to our sci-fi and fantasy collection. Our system assigns each film in the catalogue to a genre and, for each genre, selects an advertisement whose product is related to that type of content. The product is shown because of its connection to sci-fi and fantasy titles, not because it has been judged to be right for you. You can use this information to decide for yourself whether the offer is relevant to you.",
+        "draft": true
+      },
+      "elab-low_persuasive": {
+        "text": "• You're watching sci-fi and fantasy\n• Sci-fi and fantasy fans love this one\n• Picked to match your film. Check it out!",
+        "draft": true
+      },
+      "elab-low_decision-support": {
+        "text": "• Based on: the video you chose (sci-fi and fantasy)\n• Ads are matched to the type of film\n• Your call whether it's for you",
+        "draft": true
+      },
+      "generic": {
+        "text": "This ad was selected based on the video you are watching, which is part of our sci-fi and fantasy collection. Each video in the catalogue is matched with ads for products related to its type of content.",
+        "draft": true
+      }
+    },
+    "content_chameleon": {
+      "elab-high_persuasive": {
+        "text": "This advertisement was selected because of the video you chose to watch. The film you are watching belongs to our comedy and family collection, and our system matched it with a product that viewers of comedy and family titles tend to find appealing. Rather than interrupting you with a random advertisement, we chose one that fits the kind of entertainment you have just selected, so that the break feels like a natural part of your viewing. Viewers who enjoy comedy and family have responded particularly well to this offer, and we believe it is a strong match for the experience you are already enjoying. If it appeals to you, this is a good moment to take a closer look.",
+        "draft": true
+      },
+      "elab-high_decision-support": {
+        "text": "This advertisement was selected on the basis of the video you chose to watch. The film belongs to our comedy and family collection. Our system assigns each film in the catalogue to a genre and, for each genre, selects an advertisement whose product is related to that type of content. The product is shown because of its connection to comedy and family titles, not because it has been judged to be right for you. You can use this information to decide for yourself whether the offer is relevant to you.",
+        "draft": true
+      },
+      "elab-low_persuasive": {
+        "text": "• You're watching comedy and family\n• Comedy and family fans love this one\n• Picked to match your film. Check it out!",
+        "draft": true
+      },
+      "elab-low_decision-support": {
+        "text": "• Based on: the video you chose (comedy and family)\n• Ads are matched to the type of film\n• Your call whether it's for you",
+        "draft": true
+      },
+      "generic": {
+        "text": "This ad was selected based on the video you are watching, which is part of our comedy and family collection. Each video in the catalogue is matched with ads for products related to its type of content.",
+        "draft": true
+      }
+    },
+    "investigative_viewer": {
+      "elab-high_persuasive": {
+        "text": "This advertisement was selected because of the video you chose to watch. The film you are watching belongs to our crime and drama collection, and our system matched it with a product that viewers of crime and drama titles tend to find appealing. Rather than interrupting you with a random advertisement, we chose one that fits the kind of entertainment you have just selected, so that the break feels like a natural part of your viewing. Viewers who enjoy crime and drama have responded particularly well to this offer, and we believe it is a strong match for the experience you are already enjoying. If it appeals to you, this is a good moment to take a closer look.",
+        "draft": true
+      },
+      "elab-high_decision-support": {
+        "text": "This advertisement was selected on the basis of the video you chose to watch. The film belongs to our crime and drama collection. Our system assigns each film in the catalogue to a genre and, for each genre, selects an advertisement whose product is related to that type of content. The product is shown because of its connection to crime and drama titles, not because it has been judged to be right for you. You can use this information to decide for yourself whether the offer is relevant to you.",
+        "draft": true
+      },
+      "elab-low_persuasive": {
+        "text": "• You're watching crime and drama\n• Crime and drama fans love this one\n• Picked to match your film. Check it out!",
+        "draft": true
+      },
+      "elab-low_decision-support": {
+        "text": "• Based on: the video you chose (crime and drama)\n• Ads are matched to the type of film\n• Your call whether it's for you",
+        "draft": true
+      },
+      "generic": {
+        "text": "This ad was selected based on the video you are watching, which is part of our crime and drama collection. Each video in the catalogue is matched with ads for products related to its type of content.",
+        "draft": true
+      }
+    }
+  },
+  "user": {
+    "elab-high_persuasive": {
+      "text": "This advertisement was selected using three of the answers you gave at the start of this study. You told us that {age_text}, that {days_text}, and that {daypart_text}. Our system used these answers to choose the version of this advertisement that suits people with your viewing habits best. Viewers who share these habits have found this offer especially worthwhile, which is why we believe it is a strong match for you. If it appeals to you, this is a good moment to take a closer look.",
+      "draft": true
+    },
+    "elab-high_decision-support": {
+      "text": "This version of the advertisement was chosen using three of the answers you gave at the start of this study: that {age_text}, that {days_text}, and that {daypart_text}. Our system prepares several versions of each advertisement and shows the one that corresponds to these answers. It does not use your name or any information from outside this study. The choice reflects these answers, not a judgement that the product is right for you, so you can decide for yourself whether the offer is relevant.",
+      "draft": true
+    },
+    "elab-low_persuasive": {
+      "text": "• Your answers: {age_short} · {days_short} · {daypart_short}\n• People like you love this one\n• Have a look!",
+      "draft": true
+    },
+    "elab-low_decision-support": {
+      "text": "• Based on your answers: {age_short} · {days_short} · {daypart_short}\n• Several versions exist; this one matches those answers\n• Your call whether it fits",
+      "draft": true
+    },
+    "generic": {
+      "text": "This ad was selected using three of your answers from the start of the study: that {age_text}, that {days_text}, and that {daypart_text}. Each ad comes in several versions, and you are seeing the one that matches these answers.",
+      "draft": true
+    }
+  }
+}
