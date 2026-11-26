@@ -15,7 +15,7 @@ versions, one per profile key:
 No version names age, days or time. The price never varies.
 
 Each 15-second spot is laid out like a real video ad: an illustrated scene
-with slow camera motion, the row's genre words over the first 2 seconds, the
+with slow camera motion (the scene alone for the first second), then the
 product with a headline card, and an end card with logo, price and call to
 action. Version IDs are ad_x2_<product>__<age>_<day>_<daypart>, the IDs in
 config/ad_library.json.
@@ -55,13 +55,8 @@ AGES = ("young", "older")
 DAYS = ("weekday", "weekend")
 DAYPARTS = ("day", "night")
 
-# Genre words shown over the first 2 seconds of every ad in a row (DRAFT).
-ROW_OPENER = {
-    "thrill_seeker": "ACTION · ADVENTURE",
-    "intellectual_explorer": "SCI-FI · FANTASY",
-    "content_chameleon": "COMEDY · FAMILY FUN",
-    "investigative_viewer": "CRIME · MYSTERY",
-}
+# Seconds of scene alone before the product and headline come in.
+INTRO_SEC = 1.0
 
 # ─────────────────────────────────────────────────────────────────────────────
 # DRAFT products — wording not approved. One block per product:
@@ -910,7 +905,6 @@ def version_frames(key, age, day, daypart):
     hero_end = product_sprite(p["art"], acc, 340)
     headline = p["headline"][day]
     cta = f"{p['cta'][age]} · {p['price']}"
-    opener = ROW_OPENER[p["row"]]
 
     def frame(fi, t):
         # 0–10 s: the scene with a slow push-in; 10–15 s: the end card
@@ -919,19 +913,12 @@ def version_frames(key, age, day, daypart):
             cw, ch = int(bw * z), int(bh * z)
             x0, y0 = (bw - cw) // 2, int((bh - ch) * 0.4)
             img = scene.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR)
-            if t < 2.2:  # genre words over the first two seconds
-                a = int(255 * min(1.0, t / 0.3) * min(1.0, (2.2 - t) / 0.4))
-                ov = Image.new("RGBA", (W, H), (0, 0, 0, int(a * 0.45))); img.alpha_composite(ov)
-                ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                ImageDraw.Draw(ov).text((W // 2, H // 2), opener, font=font(76, "heavy"),
-                                         fill=(255, 255, 255, a), anchor="mm")
-                img.alpha_composite(ov)
-            else:
-                k = ease((t - 2.2) / 0.8)
+            if t >= INTRO_SEC:  # before that, the scene alone
+                k = ease((t - INTRO_SEC) / 0.8)
                 hx = int(W * 0.68 - hero.width / 2 + (1 - k) * 300)
                 hy = int(H * 0.56 - hero.height / 2)
                 img.alpha_composite(hero, (hx, hy))
-                ta = int(255 * ease((t - 2.6) / 0.6))
+                ta = int(255 * ease((t - INTRO_SEC - 0.4) / 0.6))
                 card = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
                 box_w = int(30 * 1.1) + 14 + text_w(p["brand"], font(30, "heavy")) + 28
                 cd.rounded_rectangle([(56, 56), (56 + box_w, 56 + 56)], 12, fill=(0, 0, 0, int(ta * 0.55)))

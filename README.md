@@ -128,7 +128,7 @@ One forced 15-second mid-roll per session, as in Experiment 1's A2. What varies 
 
 **Flow.** The first questionnaire adds the two viewing-habit questions and a cognitive-orientation page (need for cognition, scepticism, susceptibility to persuasion). When it is complete, before the catalogue opens, the server computes the profile key and the orientation group (elaboration high/low × persuasion high/low, from z-scores against constants in `exp2.orientation`) and assigns the cell by balanced minimisation **within the orientation group**, so every group gets matched, mismatched and generic in equal shares. *Matched* style fits the orientation (high elaboration: long, detailed prose; low: short bullets; high persuasion: persuasive; low: decision support); *mismatched* flips both dimensions; *generic* is a plain middle style. When a clip is opened, the server picks the ad version and builds the explanation text from `config/explanations.json`, and logs everything on the session. The questionnaire after the video adds explanation quality (not B0), fit to "people like me", perceived surveillance and two manipulation checks.
 
-**Ads.** Experiment 2 has its own ads: 14 fictitious products, 3–4 per catalogue row, each laid out like a real video ad (illustrated scene, the row's genre words in the first 2 seconds, product with a headline, end card with logo, price and call to action).
+**Ads.** Experiment 2 has its own ads: 14 fictitious products, 3–4 per catalogue row, each laid out like a real video ad (illustrated scene, then the product with a headline, end card with logo, price and call to action).
 
 | Row | Products (brand — product) |
 |---|---|
