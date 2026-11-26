@@ -1,0 +1,352 @@
+{
+  "created_utc": "2026-11-25T17:55:59+00:00",
+  "command": "exp2_match.py --transcribe --reuse-captions data/embeddings/exp2_match_v2/captions.json --run-name exp2_match_v3 --out data/embeddings/exp2_match_v3/exp2_embeddings.json",
+  "git_commit": "8c7e87b2c582a486e2e1993747fa319b0021f41e",
+  "git_uncommitted_changes": true,
+  "runtime_file": "data/embeddings/exp2_match_v3/exp2_embeddings.json",
+  "spaces": {
+    "image": {
+      "model": {
+        "backend": "siglip",
+        "model": "google/siglip2-so400m-patch14-384"
+      },
+      "prompts": {
+        "description": "a film scene that suits an advertisement for {}",
+        "scene": "a film scene of {}"
+      },
+      "sampling": {
+        "window_sec": 60.0,
+        "every_sec": 3.0
+      }
+    },
+    "caption": {
+      "model": {
+        "captioner": {
+          "backend": "ollama",
+          "model": "qwen3-vl:8b-instruct",
+          "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+          "details": {
+            "parent_model": "dhiltgen/qwen3-vl:8b-instruct-q4_K_M-llamacpp",
+            "format": "gguf",
+            "family": "qwen3vl",
+            "families": [
+              "qwen3vl",
+              "clip"
+            ],
+            "parameter_size": "8.2B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 262144,
+            "embedding_length": 4096,
+            "runner": "llamacpp"
+          }
+        },
+        "text_embedding": {
+          "backend": "ollama",
+          "model": "qwen3-embedding:4b",
+          "digest": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
+          "details": {
+            "parent_model": "/Users/ollama/.ollama/models/blobs/sha256-2b0cf8f17b4c723c27303015383c27ec4bf2d8314bb677d05e920dd70bb0f16b",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 40960,
+            "embedding_length": 2560,
+            "runner": "ggml"
+          }
+        }
+      },
+      "caption_prompt": "This is one frame from a film. In one sentence, describe the main action: who is there, what they are doing and where, and name the situation in plain words (for example a police interrogation, a baseball practice, a family meal). Leave out background details. Do not mention colours, whether the image is black-and-white, animated or computer-generated, the camera or the image quality, and do not guess the film's title. If the frame is blank or shows only text, a title card, a calendar page or credits, answer exactly: NONE",
+      "scene_prompt": "These {n} frames come from one film, in order, and cover the minute before an advertising break.{dialogue} Describe the scene as a whole in two or three sentences: what situation it is, what the people or characters are doing, and where. Then write one line starting with 'Themes:' that lists up to six activities, objects or topics the scene is about, in plain words. Describe the content only: do not mention colours, black-and-white, animation, the camera, the image quality or the film's title.",
+      "clip_text": "both",
+      "dialogue": {
+        "whisper_model": "small.en"
+      },
+      "sampling": {
+        "window_sec": 60.0,
+        "every_sec": 6.0
+      }
+    }
+  },
+  "products": {
+    "ad_x2_animation": {
+      "description": "3D animation software for creating animated films, dragons and fantasy worlds",
+      "scenes": [
+        "an artist drawing characters and creatures",
+        "a dragon flying over a fantasy landscape",
+        "a team making a film in a creative studio",
+        "a magical world full of imaginary creatures"
+      ]
+    },
+    "ad_x2_classic_car": {
+      "description": "classic car rental for vintage cars on long roads and city drives",
+      "scenes": [
+        "a vintage car driving along a long road",
+        "an elegant old car parked on a city street",
+        "a road trip in an open-top car",
+        "a car chase through town"
+      ]
+    },
+    "ad_x2_climbing": {
+      "description": "outdoor and climbing gear for mountains, forests and camping trips",
+      "scenes": [
+        "people hiking through mountains and forests",
+        "a climber scaling a steep rock face",
+        "a camp in the wilderness with tents and a fire",
+        "explorers crossing rough, wild terrain"
+      ]
+    },
+    "ad_x2_console": {
+      "description": "a video game console for fantasy adventures and space battles",
+      "scenes": [
+        "a battle with spaceships and laser fire",
+        "a hero fighting monsters on a quest",
+        "friends playing video games together on a sofa",
+        "robots and soldiers fighting in a futuristic arena"
+      ]
+    },
+    "ad_x2_motorbike": {
+      "description": "motorbikes for fast rides on open roads and city streets",
+      "scenes": [
+        "a rider speeding down an open road on a motorbike",
+        "a fast chase through city streets",
+        "a long road trip along a highway",
+        "a motorcycle weaving through traffic"
+      ]
+    },
+    "ad_x2_newspaper": {
+      "description": "a newspaper subscription with investigative journalism, headlines and crime reporting",
+      "scenes": [
+        "a reporter chasing a big story in a newsroom",
+        "a headline on the front page of a newspaper",
+        "journalists exposing a crime",
+        "people reading the news over breakfast"
+      ]
+    },
+    "ad_x2_planetarium": {
+      "description": "planetarium shows about space, planets, weather and science",
+      "scenes": [
+        "stars, planets and galaxies seen from space",
+        "astronauts and a spacecraft in orbit",
+        "scientists studying the sky through a telescope",
+        "a lesson about the solar system and the weather"
+      ]
+    },
+    "ad_x2_podcast": {
+      "description": "a true-crime podcast about detectives, unsolved cases and mysteries",
+      "scenes": [
+        "detectives investigating a murder",
+        "a mysterious unsolved crime",
+        "police questioning a suspect",
+        "someone listening to a gripping story late at night"
+      ]
+    },
+    "ad_x2_resort": {
+      "description": "a family holiday resort with beaches, pools, games and fun for children",
+      "scenes": [
+        "a family relaxing on a sunny beach",
+        "children playing in a swimming pool",
+        "a holiday hotel with games and entertainment",
+        "parents and kids having fun on vacation"
+      ]
+    },
+    "ad_x2_sailing": {
+      "description": "sailing adventure trips on the open sea, ships, waves and islands",
+      "scenes": [
+        "a sailing ship on the open sea",
+        "pirates and sailors on the deck of a ship",
+        "waves crashing against a boat in a storm",
+        "a crew landing on a tropical island"
+      ]
+    },
+    "ad_x2_sports": {
+      "description": "sports equipment for baseball, martial arts and athletic training",
+      "scenes": [
+        "athletes training hard in a gym",
+        "a baseball game in a crowded stadium",
+        "two fighters in a martial arts duel",
+        "a team celebrating a win on the field"
+      ]
+    },
+    "ad_x2_theatre": {
+      "description": "theatre and comedy show tickets for musicals and laugh-out-loud stage comedy",
+      "scenes": [
+        "actors performing on a stage in front of an audience",
+        "a comedy scene that makes the audience laugh",
+        "singers and dancers in a musical",
+        "a fast-talking duo trading jokes and wisecracks"
+      ]
+    },
+    "ad_x2_toys": {
+      "description": "playful children's toys, plush animals and games for family fun",
+      "scenes": [
+        "children playing with toys at home",
+        "a cuddly animal and its friends having fun",
+        "a family playing games together",
+        "kids laughing in a playroom"
+      ]
+    },
+    "ad_x2_vr": {
+      "description": "a virtual reality headset for exploring fantasy and science fiction worlds",
+      "scenes": [
+        "a person exploring an imaginary virtual world",
+        "a futuristic city full of advanced technology",
+        "a hero stepping into a strange fantasy realm",
+        "people wearing headsets in a high-tech lab"
+      ]
+    }
+  },
+  "vectors": "L2-normalised; in the image space a clip vector is the normalised mean of its frame vectors; in the caption space it is the normalised mean of (a) the mean of its frame-description vectors and (b) the vector of its whole-scene description, per clip_text; a product vector is the normalised mean of its description and scene text vectors",
+  "calibration": "per space and product: mean and sample sd of the cosine over all clips",
+  "midroll_start_at_frac": 0.5,
+  "caption_seed": 7,
+  "clips": {
+    "big_buck_bunny": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "video": "static/content_short/big_buck_bunny.mp4",
+      "break_sec": 240.02
+    },
+    "blood_on_sun": {
+      "row": "Action & Thrills",
+      "category": "thrill_seeker",
+      "video": "static/content_short/blood_on_sun.mp4",
+      "break_sec": 240.01
+    },
+    "captain_kidd": {
+      "row": "Action & Thrills",
+      "category": "thrill_seeker",
+      "video": "static/content_short/captain_kidd.mp4",
+      "break_sec": 240.02
+    },
+    "detour_1945": {
+      "row": "Crime & Drama",
+      "category": "investigative_viewer",
+      "video": "static/content_short/detour_1945.mp4",
+      "break_sec": 240.05
+    },
+    "doa_1950": {
+      "row": "Crime & Drama",
+      "category": "investigative_viewer",
+      "video": "static/content_short/doa_1950.mp4",
+      "break_sec": 240.01
+    },
+    "elephant_dream": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "video": "static/content_short/elephant_dream.mp4",
+      "break_sec": 240.02
+    },
+    "hemo_magnificent": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "video": "static/content_short/hemo_magnificent.mp4",
+      "break_sec": 240.02
+    },
+    "his_girl_friday": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "video": "static/content_short/his_girl_friday.mp4",
+      "break_sec": 240.05
+    },
+    "inspector_general": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "video": "static/content_short/inspector_general.mp4",
+      "break_sec": 240.02
+    },
+    "jack_beanstalk": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "video": "static/content_short/jack_beanstalk.mp4",
+      "break_sec": 240.03
+    },
+    "jackie_robinson": {
+      "row": "Action & Thrills",
+      "category": "thrill_seeker",
+      "video": "static/content_short/jackie_robinson.mp4",
+      "break_sec": 240.01
+    },
+    "jigsaw_1949": {
+      "row": "Crime & Drama",
+      "category": "investigative_viewer",
+      "video": "static/content_short/jigsaw_1949.mp4",
+      "break_sec": 240.02
+    },
+    "pied_piper": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "video": "static/content_short/pied_piper.mp4",
+      "break_sec": 240.01
+    },
+    "pioneer_one": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "video": "static/content_short/pioneer_one.mp4",
+      "break_sec": 240.01
+    },
+    "sintel": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "video": "static/content_short/sintel.mp4",
+      "break_sec": 240.02
+    },
+    "sprite_fright": {
+      "row": "Action & Thrills",
+      "category": "thrill_seeker",
+      "video": "static/content_short/sprite_fright.mp4",
+      "break_sec": 240.0
+    },
+    "suddenly_1954": {
+      "row": "Crime & Drama",
+      "category": "investigative_viewer",
+      "video": "static/content_short/suddenly_1954.mp4",
+      "break_sec": 240.01
+    },
+    "tears_of_steel": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "video": "static/content_short/tears_of_steel.mp4",
+      "break_sec": 240.02
+    },
+    "unchained_goddess": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "video": "static/content_short/unchained_goddess.mp4",
+      "break_sec": 240.01
+    }
+  },
+  "video_sha256": {
+    "static/content_short/big_buck_bunny.mp4": "810ab89bafadf5709c5b0318a87c52a0cc79b06aa5cedeaa07d2391fe672c863",
+    "static/content_short/blood_on_sun.mp4": "53350d63315e69afa02dd489ef5b8582726f095293c57c7f9e01d606e2895951",
+    "static/content_short/captain_kidd.mp4": "7759665046fb93f403a16377f8a7ebf7001eab867ff3aa614cce2e6fe0618d74",
+    "static/content_short/detour_1945.mp4": "8c59e7e6aa6dda323cd8c567526d3f903eefc7983b7c70c09ca8e9d4eab96f10",
+    "static/content_short/doa_1950.mp4": "3a0f4d23437f0f8e3db5bb61c5b011fc0194c8f9b21a59329e715850f54c87fd",
+    "static/content_short/elephant_dream.mp4": "1e803c24c7e03897021f937dfe2f762d6d60218773141a1fd2236dd7de1de0cd",
+    "static/content_short/hemo_magnificent.mp4": "9759649ac0b6cbf81e94dc979316524144a1cc8c9edd5c8beb19bb08606febc2",
+    "static/content_short/his_girl_friday.mp4": "3f8f89dcf21a51907259c38944df8a658d5bed8cb9b3234ce1c88c27a3291577",
+    "static/content_short/inspector_general.mp4": "8c4e263f7b3c66972c3746dd55f371c33d4521f92dffd913b6df8c93fa453184",
+    "static/content_short/jack_beanstalk.mp4": "f64c7368e0d47445de5c637301719126c40157cb7823ec9e743a833d89c8ecfe",
+    "static/content_short/jackie_robinson.mp4": "690a5156c89b2193185f00c4437252f57c57251461b5390b8cc7fc13ba298e8b",
+    "static/content_short/jigsaw_1949.mp4": "7b421d64c0a4358d12ca0927351e500d53e90154d846dc858de9a5a1159912e8",
+    "static/content_short/pied_piper.mp4": "d031e9293aa0ec6a9d6cd2c754ddcc79b80ab767abdbcb1c13c32c36c6a7a29e",
+    "static/content_short/pioneer_one.mp4": "c29fad6640a3ed7d5e5761834d209ab8df3652198713429c6b2df2ff00ebdaf4",
+    "static/content_short/sintel.mp4": "821ad20c667bd285351257d966bde6af5dae4b24d48abfbde402170f3ca9ba59",
+    "static/content_short/sprite_fright.mp4": "5f2d2223c3fba16343a8a2c9841783ed5363068df49e5b55c5ad75bb7e494c93",
+    "static/content_short/suddenly_1954.mp4": "932de174a662b208cdc53b372c7110bce23fc3aaa935cd7c7065c5a744de3251",
+    "static/content_short/tears_of_steel.mp4": "d279eb69cb76ff621f8b8a400381546095357f7fd5454ee2a2183bdb5400faaa",
+    "static/content_short/unchained_goddess.mp4": "728b166855034adee3cbc0356e726f4f459971f270bfe5d23980af322988f0d2"
+  },
+  "packages": {
+    "python": "3.11.3",
+    "numpy": "2.4.6",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "PIL": "13.0.0",
+    "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ollama": "0.40.16"
+  }
+}

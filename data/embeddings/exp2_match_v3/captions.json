@@ -1,0 +1,900 @@
+{
+  "model": {
+    "backend": "ollama",
+    "model": "qwen3-vl:8b-instruct",
+    "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+    "details": {
+      "parent_model": "dhiltgen/qwen3-vl:8b-instruct-q4_K_M-llamacpp",
+      "format": "gguf",
+      "family": "qwen3vl",
+      "families": [
+        "qwen3vl",
+        "clip"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 4096,
+      "runner": "llamacpp"
+    }
+  },
+  "prompt": "This is one frame from a film. In one sentence, describe the main action: who is there, what they are doing and where, and name the situation in plain words (for example a police interrogation, a baseball practice, a family meal). Leave out background details. Do not mention colours, whether the image is black-and-white, animated or computer-generated, the camera or the image quality, and do not guess the film's title. If the frame is blank or shows only text, a title card, a calendar page or credits, answer exactly: NONE",
+  "seed": 7,
+  "scene_prompt": "These {n} frames come from one film, in order, and cover the minute before an advertising break.{dialogue} Describe the scene as a whole in two or three sentences: what situation it is, what the people or characters are doing, and where. Then write one line starting with 'Themes:' that lists up to six activities, objects or topics the scene is about, in plain words. Describe the content only: do not mention colours, black-and-white, animation, the camera, the image quality or the film's title.",
+  "clips": {
+    "big_buck_bunny": {
+      "frames": [
+        {
+          "time_sec": 180.017,
+          "text": "A large rabbit is balancing an acorn on its head while standing in a field."
+        },
+        {
+          "time_sec": 186.017,
+          "text": "A squirrel, a fox, and a mouse are gathered near a tree, with the squirrel looking angry and the fox appearing to shout at the mouse who is holding an acorn."
+        },
+        {
+          "time_sec": 192.017,
+          "text": "A squirrel is glaring angrily at a butterfly perched on a rock."
+        },
+        {
+          "time_sec": 198.017,
+          "text": "A squirrel is excitedly reaching toward a butterfly perched on a rock."
+        },
+        {
+          "time_sec": 204.017,
+          "text": "A large rabbit is gesturing with both hands while speaking, standing in a grassy field."
+        },
+        {
+          "time_sec": 210.017,
+          "text": "A large rabbit stands in a field, hands clasped together, looking thoughtful or concerned."
+        },
+        {
+          "time_sec": 216.017,
+          "text": "A small creature with wings is crouching in tall grass, looking toward something off-screen."
+        },
+        {
+          "time_sec": 222.017,
+          "text": "A small creature with wings is standing and looking up at a larger, angry-looking animal who is leaning in close, appearing to confront it."
+        },
+        {
+          "time_sec": 228.017,
+          "text": "A large rabbit stands in a field, looking surprised as fruit and nuts scatter around it."
+        },
+        {
+          "time_sec": 234.017,
+          "text": "A large rabbit is standing in a field, looking up at a tree."
+        }
+      ],
+      "scene": "A large, startled rabbit stands in a grassy field, reacting to a group of small animals\u2014squirrels, a mouse, and a bird\u2014gathered near a tree, all appearing to be in a state of excitement or mischief. The rabbit\u2019s expressions shift from annoyance to shock as the animals move around him, suggesting a chaotic or playful confrontation is unfolding.\n\nThemes: rabbit, squirrels, mouse, bird, acorn, field",
+      "dialogue": ""
+    },
+    "blood_on_sun": {
+      "frames": [
+        {
+          "time_sec": 180.006,
+          "text": "A man in a suit stands at a desk in an office while a uniformed officer stands nearby."
+        },
+        {
+          "time_sec": 186.006,
+          "text": "Three men are standing in an office, with one man handing documents to another while a uniformed officer observes."
+        },
+        {
+          "time_sec": 192.006,
+          "text": "Three men are standing around a desk in an office, with one man holding and showing papers to the other two."
+        },
+        {
+          "time_sec": 198.006,
+          "text": "A man in a suit is reading a newspaper while seated indoors."
+        },
+        {
+          "time_sec": 204.006,
+          "text": "Three men are standing in an office, with one man in uniform and two men in suits, appearing to be in a discussion or confrontation."
+        },
+        {
+          "time_sec": 210.006,
+          "text": "Three men are standing in an office, with one man in uniform and two men in suits, appearing to be in a serious conversation or discussion."
+        },
+        {
+          "time_sec": 216.006,
+          "text": "Three men are standing in an office, with one man in uniform facing two other men who appear to be in a discussion or confrontation."
+        },
+        {
+          "time_sec": 222.006,
+          "text": "Three men are standing around a desk in an office, with one man speaking animatedly to the other two."
+        },
+        {
+          "time_sec": 228.006,
+          "text": "A man in a suit is interacting with a counter while a uniformed officer stands nearby, likely in a bank or similar official setting."
+        },
+        {
+          "time_sec": 234.006,
+          "text": "A man in a suit is speaking loudly to a woman in an office while another man looks on."
+        }
+      ],
+      "scene": "In an office with a view of a street with Chinese characters, a man in a suit hands a newspaper to another man who reads it with a smile, while a uniformed officer stands by. The man who received the paper then becomes agitated, arguing with the other two men and demanding that someone retrieve a person named Nick Condon, who is supposedly unavailable. The scene takes place in an office, likely in a city with East Asian influences, where a heated discussion is unfolding over a newspaper article and the whereabouts of a specific individual.\n\nThemes: newspaper, argument, censorship, military officer, office, retrieving a person",
+      "dialogue": "But gentlemen, I know nothing about this article being printed. I was out of town. Then let me read what is printed here in your paper. If Japan wants to control China, we must first crush the United States. Just as in the past, we have to fight in the Russo-Japanese War. But gentlemen, you know the Chronicle has supported the government for 25 years. Every government. It is late for explanations. This insult to Barantanaka and the Japanese people has caused great disturbance. You must know the penalty for disregard censorship. If my managing editor has violated any of the regulations, I'll fire him. Nick? Nick Condon. Somebody dig up Nick Condon. He's out. Something important. Said he wasn't to be disturbed. I don't care if he's in the military. I'm not going to be in the military. He's out. Something important. Said he wasn't to be disturbed. I don't care if he's interviewing the emperor. Get him here right away."
+    },
+    "captain_kidd": {
+      "frames": [
+        {
+          "time_sec": 180.023,
+          "text": "A man is standing in a dimly lit room, leaning over a table with a lamp, while another person sits nearby."
+        },
+        {
+          "time_sec": 186.023,
+          "text": "A group of men are gathered around a bench in a dimly lit cave, with one man leaning over it while others stand nearby."
+        },
+        {
+          "time_sec": 192.023,
+          "text": "A group of men are gathered in a dimly lit outdoor setting, with one man appearing to be in distress or being restrained by others."
+        },
+        {
+          "time_sec": 198.023,
+          "text": "A group of people are digging in a dark outdoor area, with one person holding a shovel and another standing nearby."
+        },
+        {
+          "time_sec": 204.023,
+          "text": "A group of people are gathered around a seated individual in a dimly lit cave-like setting, with one person standing and holding a lantern while others observe."
+        },
+        {
+          "time_sec": 210.023,
+          "text": "A group of men are gathered in a cave, examining ancient rock carvings."
+        },
+        {
+          "time_sec": 216.023,
+          "text": "A man in a suit and hat stands inside a cave, holding a lantern and looking around cautiously."
+        },
+        {
+          "time_sec": 222.023,
+          "text": "Two men are having a conversation outdoors at night."
+        },
+        {
+          "time_sec": 228.023,
+          "text": "A man in a hat and ornate clothing stands in a dimly lit room, looking upward with a serious expression."
+        },
+        {
+          "time_sec": 234.023,
+          "text": "Three men are gathered in a dimly lit cave, with one man speaking to the other two."
+        }
+      ],
+      "scene": "A group of men, some in formal attire and others in rugged work clothes, are gathered inside a dimly lit cave. They are actively digging and moving earth, seemingly excavating a buried chest, while others observe or converse, suggesting a clandestine or urgent operation. The cave walls are rough and feature crude markings, adding to the scene\u2019s secretive and historical atmosphere.\n\nThemes: digging, treasure chest, cave, men working, conversation, historical artifacts",
+      "dialogue": "There. And dig fast as the tide catches his head, it'll save the King's hangman some rope. There you are. Deep enough to bury a man in. Give us a hand, man. Already, Captain? Down she goes. What are you waiting for? Well, Captain, that chest's been in your cabin a longish time. And we all thought as our would wouldn't do no harm to open up that chest and make sure that what was in it then is in it now. I suppose you remember what was in it? I remember an emerald necklace that came off that boarderkey ship, El Vengar. And all those furrows that we took from the big ship, the Virgin..."
+    },
+    "detour_1945": {
+      "frames": [
+        {
+          "time_sec": 180.052,
+          "text": "Two men are sitting at a counter in a diner, one drinking from a cup while the other holds a cup and looks down."
+        },
+        {
+          "time_sec": 186.052,
+          "text": "Two men are seated at a counter in a diner, one looking down while the other is focused on something in front of him."
+        },
+        {
+          "time_sec": 192.052,
+          "text": "A man in a hat sits at a counter while another man leans over the bar, speaking to him in a diner."
+        },
+        {
+          "time_sec": 198.052,
+          "text": "Two men are seated at a table in a diner, one looking forward while the other leans over, seemingly reading or writing something on a menu."
+        },
+        {
+          "time_sec": 204.052,
+          "text": "Two men are seated at a table in a diner, engaged in a conversation."
+        },
+        {
+          "time_sec": 210.052,
+          "text": "Two men are seated at a table in a diner, engaged in a conversation."
+        },
+        {
+          "time_sec": 216.052,
+          "text": "Two men are seated at a table in a diner, engaged in a serious conversation."
+        },
+        {
+          "time_sec": 222.052,
+          "text": "A man in a hat sits at a counter while another man in a cap handles something small in front of him, likely a transaction or service at a diner or shop."
+        },
+        {
+          "time_sec": 228.052,
+          "text": "A man in a hat sits at a counter while a woman serves him, and another man stands nearby in a diner."
+        },
+        {
+          "time_sec": 234.052,
+          "text": "A man sits at a counter drinking while another man stands nearby, and a woman and an older man stand at the counter talking."
+        }
+      ],
+      "scene": "In a dimly lit diner, a man in a fedora sits at the counter, engaged in a conversation with a younger man in a cap who leans in, animatedly discussing travel and personal matters. The setting is a casual, mid-century American diner, with a waitress briefly attending to another customer. The dialogue reveals a mix of small talk, personal vulnerability, and a hint of unease.\n\nThemes: talking, traveling, loneliness, diner, conversation, money",
+      "dialogue": "Me? Yeah, you. Where you headed? East. Yeah. I thought if you was heading north, I might be able to help you out. Pushing the soul lake and I don't like to ride it alone at night. I'm one of those guys who got a talk or I fall asleep. Sure, you know, my... But pardon me, he's got Lou to keep me coming, but... I ain't got nobody at all. Where you coming from? West. Yeah, sure, I know, but... Where, L.A.? Maybe... You got a cousin out in L.A. You don't say, yeah? He's been up... See, you're not much of a talker, are you? My mother taught me never to speak to strangers. Oh, why is he guys? So what? Okay, okay, don't get sore. He's trying to be sociable, that's all. Hey, Glamorous. You'll change for a dime, will you? Let's have something quieter this time, Joe. My head's splitting."
+    },
+    "doa_1950": {
+      "frames": [
+        {
+          "time_sec": 180.006,
+          "text": "A man in a suit sits at a desk and speaks into a microphone."
+        },
+        {
+          "time_sec": 186.006,
+          "text": "A man sits at a desk looking surprised as another man stands behind him."
+        },
+        {
+          "time_sec": 192.006,
+          "text": "A man sits at a desk facing another man who is seated across from him, while several other men stand around them in what appears to be an office setting."
+        },
+        {
+          "time_sec": 198.006,
+          "text": "A man sits at a desk facing another man who is seated across from him, while several other men stand around the room, suggesting a formal meeting or interrogation."
+        },
+        {
+          "time_sec": 204.006,
+          "text": "A man sits at a desk facing another man who is seated, while two other men stand nearby, suggesting a formal meeting or interrogation."
+        },
+        {
+          "time_sec": 210.006,
+          "text": "A woman stands over a man seated at a desk, looking down at him as he smokes a cigarette."
+        },
+        {
+          "time_sec": 216.006,
+          "text": "A man sits at a desk signing papers while two women stand over him, one leaning in closely and the other watching."
+        },
+        {
+          "time_sec": 222.006,
+          "text": "A man is typing at a desk while a woman stands beside him, looking over his shoulder."
+        },
+        {
+          "time_sec": 228.006,
+          "text": "A woman leans over a desk to talk to a man seated there, while another man stands nearby in an office setting."
+        },
+        {
+          "time_sec": 234.006,
+          "text": "A man sits at a desk while two women stand nearby and a man stands in the doorway, all appearing to be in a tense conversation."
+        }
+      ],
+      "scene": "In an office setting, a man sits at a desk speaking to a visitor while several men stand in the background, suggesting a tense or formal meeting. Later, the scene shifts to a man at a typewriter with two women nearby, one of whom appears to be discussing something with him, while another man enters the room. The conversation includes references to a town called Banning, financial matters, and a loan, indicating a business or administrative context.\n\nThemes: business meeting, financial discussion, office work, typewriter, women in professional setting, loan application",
+      "dialogue": "Mr. Bigelow. Go ahead, Mr. Bigelow. Listen, Vollis, some other people, Captain. A number of other people. You tell it any way you like. I live in a little town called Banning out on the desert. It's on the way to Palm Springs. I have a small business there. Paula. Yes, Mr. Bigelow? Give me a copy of Miss Hollis' 48's hatch return, will you? Oh, uh, you'd better get the 47, too. Yes, Mr. Bigelow. I don't think we took any depreciation on our new equipment last year. No, we didn't. I remember you said we could include it all this year. Sure, we can. Hey, Frank. Yeah, well, Peterson says he wants a financial statement before he can give me my loan. Hello, Kitty. Hi, Will. I'm leaving for San Francisco today, but I'll be back in about a week. I'll take care of it for you then. Sure is a scorcher business. Well, I've seen a..."
+    },
+    "elephant_dream": {
+      "frames": [
+        {
+          "time_sec": 180.021,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 186.021,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 192.021,
+          "text": "A man is being held in a confined space, looking up with a fearful expression as someone holds a weapon to his head."
+        },
+        {
+          "time_sec": 198.021,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 204.021,
+          "text": "A bald man is standing in a dimly lit room, looking up at a hanging light fixture."
+        },
+        {
+          "time_sec": 210.021,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 216.021,
+          "text": "A man is holding a lit candle while looking down at it."
+        },
+        {
+          "time_sec": 222.021,
+          "text": "A person is walking across a red carpeted floor."
+        },
+        {
+          "time_sec": 228.021,
+          "text": "A person is holding a flashlight and shining it on a metal grate."
+        },
+        {
+          "time_sec": 234.021,
+          "text": "Two men are in a dimly lit room, one standing and one seated, appearing to be in a tense conversation or confrontation."
+        }
+      ],
+      "scene": "In a dim, industrial-looking chamber filled with machinery and cables, a thin man is being instructed by a bald, older man to focus on the sounds around him, including his own breathing, as they appear to be in a dangerous or high-stakes situation. The older man leans forward, emphasizing the urgency of his words, while the younger man listens intently, his expression tense.\n\nThemes: listening, breathing, machinery, danger, instruction, survival",
+      "dialogue": "You have to learn to listen. This is not some game. You... I mean, we... we can easily die out here. Listen. Listen to the sounds of the machine. Listen to your breathing. Mmm... Mmm... Mmm..."
+    },
+    "hemo_magnificent": {
+      "frames": [
+        {
+          "time_sec": 180.023,
+          "text": "A pink-skinned character extends a hand toward a small animal that is looking up at them."
+        },
+        {
+          "time_sec": 186.023,
+          "text": "A bird is standing in tall grass, facing forward with its head slightly tilted."
+        },
+        {
+          "time_sec": 192.023,
+          "text": "A group of people are gathered around a person lying on a surface, with one individual raising their arm as if performing a ritual or ceremony."
+        },
+        {
+          "time_sec": 198.023,
+          "text": "A person is holding a cup and a loaf of bread, likely during a religious ceremony or meal."
+        },
+        {
+          "time_sec": 204.023,
+          "text": "A person stands at a flagpole, raising the American flag."
+        },
+        {
+          "time_sec": 210.023,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 216.023,
+          "text": "A group of small animals watches a large, glowing figure standing in front of them."
+        },
+        {
+          "time_sec": 222.023,
+          "text": "Two men are standing in a lab, one pointing emphatically while the other looks on with a surprised expression."
+        },
+        {
+          "time_sec": 228.023,
+          "text": "Two men are in a control room, one pointing urgently at a screen while the other looks on with concern."
+        },
+        {
+          "time_sec": 234.023,
+          "text": "A man in a shirt and tie is speaking urgently in what appears to be a laboratory or office setting."
+        }
+      ],
+      "scene": "The scene unfolds in a laboratory setting where two men are engaged in a heated discussion. One man, dressed in a white shirt and tie, is animatedly gesturing and speaking passionately, while the other, in a suit, listens with a concerned expression. Their dialogue reveals a strong contrast between the reverence for a subject\u2014likely a disease or biological specimen\u2014and the scientific community\u2019s pragmatic, life-saving approach to it.\n\nThemes: sacrifice, science, freedom, disease, research, health",
+      "dialogue": "They know me for what I really am. Health, life. I'm the song of the large. The blush on the cheek. The spring of the land. I am the precious sacrifice ancient man offered up to his gods. I am the sacred wine in the silver chalice. Down through the ages, I am the price men pay for freedom. But to you scientists, I'm a smear on a slide. A stain. A specimen. A sickness. My story is a song only poets should sing, not disease lovers. Come on gang! Come on, let's go. Not just a gosh darn minute, you, you, hemo hot stuff. Men like Dr. Research don't study disease because they love it. Tens of thousands of doctors and scientists, nurses, technicians, work night and day to create health. They've saved millions of lives, mending bodies, relieving..."
+    },
+    "his_girl_friday": {
+      "frames": [
+        {
+          "time_sec": 180.054,
+          "text": "Three people are in an office; a man in a trench coat is leaning over a desk while a woman in a hat and suit and another man in a hat look on."
+        },
+        {
+          "time_sec": 186.054,
+          "text": "Four people are gathered around a desk in an office, with one man holding a cloth and appearing to clean or handle something while the others watch or converse."
+        },
+        {
+          "time_sec": 192.054,
+          "text": "Four people are gathered around a desk in an office, engaged in a tense conversation."
+        },
+        {
+          "time_sec": 198.054,
+          "text": "Two men are having a conversation in an office."
+        },
+        {
+          "time_sec": 204.054,
+          "text": "Two men are having a conversation in an office setting."
+        },
+        {
+          "time_sec": 210.054,
+          "text": "Two men are standing in an office, one in a suit and the other in a vest, both looking down at something on a desk."
+        },
+        {
+          "time_sec": 216.054,
+          "text": "Two men are having a serious conversation in an office."
+        },
+        {
+          "time_sec": 222.054,
+          "text": "Two men are having a serious conversation in an office setting."
+        },
+        {
+          "time_sec": 228.054,
+          "text": "A woman in a suit and hat stands with her hands on her hips while two men in suits stand nearby in an office, with another man moving behind a desk."
+        },
+        {
+          "time_sec": 234.054,
+          "text": "A woman in a suit and hat stands at a desk while a man in a suit stands nearby, both appearing to be in a professional office setting."
+        }
+      ],
+      "scene": "In an office bustling with reporters and editors, a tense conversation unfolds as a group of men, including a man in a suit and a man in a vest, urgently discuss a political matter involving a reprieve for a prisoner named Earl Williams. A woman in a hat observes the exchange, while another man in a hat sits nearby, all seemingly part of a newsroom's editorial staff. The dialogue reveals a plan to pressure the governor to act, with the newspaper's political stance and deadlines adding to the pressure.\n\nThemes: political pressure, newspaper editorial, reprieve, governor, deadline, double-crossing",
+      "dialogue": "How's the big slot machine, King? Oh, I ain't doing that no more. I'm retired. You know what I mean? Say, Walter... I'm busy, Duffy. Listen, Walter, you got busy. I thought you ought to know that the governor didn't sign that reprieve. What? And tomorrow morning, Earl Williams dies, mitch, a cigar out of his. Well, what are you gonna do? Get the governor on the phone. I can't. Why not? Can't locate him without fishing. How many places to fish are there? Well, at least two, the Atlantic and Pacific. All right, that simplifies it, doesn't it? Oh, yeah. Get him on the phone. I'm telling what. Quiet, Duffy. He's thinking. Tell him if you're reprieve, Earl Williams will support him for Senator. What? Tell him the morning post will be behind him, hook, line, and sinker. But you can't do that, Walter. Why not? Because we've been a Democratic paper for over 20 years. All right. After we get the reprieve, we'll be Democratic again. Oh, Walter. Now, go on, Duffy. Get going. Remember, the morning post expects every city editor to do his due date. You too, Louie. Get out of here. Okay, boy. Well, Walter, I see you're still at it. It's the first time I ever double-crossed the governor."
+    },
+    "inspector_general": {
+      "frames": [
+        {
+          "time_sec": 180.023,
+          "text": "A group of men are gathered around a table, with one man seated and gesturing while the others stand and watch, suggesting a tense discussion or confrontation."
+        },
+        {
+          "time_sec": 186.023,
+          "text": "A man in a robe is seated and holding a glass while looking up and speaking to someone off-screen in what appears to be a social gathering."
+        },
+        {
+          "time_sec": 192.023,
+          "text": "A group of men are gathered around a table where one man is seated, appearing to be in the middle of a tense discussion or negotiation."
+        },
+        {
+          "time_sec": 198.023,
+          "text": "A man in a uniform is embracing another person in a room."
+        },
+        {
+          "time_sec": 204.023,
+          "text": "A man in a dark coat is confronting an older man in a decorated uniform, while another person stands nearby, suggesting a tense argument or confrontation."
+        },
+        {
+          "time_sec": 210.023,
+          "text": "Three men are standing in a room, talking to each other."
+        },
+        {
+          "time_sec": 216.023,
+          "text": "Two men are having a conversation in a room."
+        },
+        {
+          "time_sec": 222.023,
+          "text": "Two people are standing at a doorway, one in a red coat and the other in a dark coat and hat, appearing to be about to enter or exit a building."
+        },
+        {
+          "time_sec": 228.023,
+          "text": "A man in a red coat confronts a man in a military uniform in a room with other men standing nearby."
+        },
+        {
+          "time_sec": 234.023,
+          "text": "A man in period clothing sits at a desk, writing or signing documents."
+        }
+      ],
+      "scene": "A group of men, including a seated figure in a cloak and several standing men in formal and military attire, are gathered in a dimly lit, rustic room that appears to be a tavern or inn. They are engaged in a tense, emotional farewell, with some characters expressing regret or envy over their circumstances, while others prepare to depart, with one man offering money and another urging someone to leave for distant lands. The scene takes place indoors, near a table with papers and a bottle, as the group begins to disperse.\n\nThemes: Farewell, Corruption, Travel, Money, Emotion, Farewell Speech",
+      "dialogue": "A man of mystery. Five days he was an armistice and no one even suspected it. He went heavy-wears. For everything, and uncovered such corruption that even I was shocked. Don't get excited. Don't get excited. How I envy you to sit here in your clean town and fear no one. The horse is ready, Uncle Perot. I must be off. Poor Grago. Where will you go? Away far away anywhere. Africa, China. Goodbye, cousin Perot. Farewell, Uncle. Goodbye. Goodbye, cousin. I need any money. You're very kind, cousin Perot. I have a few crowns. Thank you. Farewell. I, uh... I would like to take this opportunity to tend to..."
+    },
+    "jack_beanstalk": {
+      "frames": [
+        {
+          "time_sec": 180.031,
+          "text": "A man, a woman, and a child are standing together indoors, with the man and woman looking at the child as he looks up at them."
+        },
+        {
+          "time_sec": 186.031,
+          "text": "A man, a woman, and a boy are standing together in a hallway, with the man and woman looking down at the boy as he looks up at them."
+        },
+        {
+          "time_sec": 192.031,
+          "text": "A man, a woman, and a boy are standing in a hallway, looking at each other as if having a conversation."
+        },
+        {
+          "time_sec": 198.031,
+          "text": "A woman and a man stand with a young boy in a hallway, the woman gesturing as she speaks to the boy while the man looks on."
+        },
+        {
+          "time_sec": 204.031,
+          "text": "A man in a suit is speaking indoors during a formal event."
+        },
+        {
+          "time_sec": 210.031,
+          "text": "A woman in a nurse\u2019s uniform stands in a room, looking off to the side with a concerned expression."
+        },
+        {
+          "time_sec": 216.031,
+          "text": "A man in a suit stands in a room, looking off to the side with a serious expression."
+        },
+        {
+          "time_sec": 222.031,
+          "text": "A woman in a white blouse with a bow tie stands indoors, looking off to the side with a thoughtful expression."
+        },
+        {
+          "time_sec": 228.031,
+          "text": "A man in a suit is opening a door while a woman stands nearby in a hallway."
+        },
+        {
+          "time_sec": 234.031,
+          "text": "A man drives a car down a street at night while pedestrians walk on the sidewalk."
+        }
+      ],
+      "scene": "The scene takes place in a warmly decorated hallway where a man, a woman, and a young boy are interacting. The woman is scolding the boy, who is being told to go to bed, while the man, who appears to be the boy\u2019s father, is trying to solve the problem of finding a babysitter for the boy, who has been declared \u201cout of bounds.\u201d The situation escalates as the man decides to personally handle the task, even though the woman suggests it\u2019s a bad idea.\n\nThemes: family, babysitting, children, problem-solving, nighttime, employment agencies",
+      "dialogue": "quite an entrance thanks to Junior. Donald didn't you promise mother and dad you'd be a good boy? I am being good. It just happens that their standards are much higher than mine. Where's his babysitter? His sitter? Oh, Donald go in and wash your teeth and go to bed. And don't wake your baby sister. What's the matter? No babysitter. There are dozens of babysitters in the neighborhood. Well not for my dear brother. He's been declared out of bounds. Have you tried the employment agencies? They don't have babysitters. Well it looks like my understudy will have to go on tonight. Start calling every employment agency till you find one that's open. Get somebody, anybody. Sounds like a bad idea, but I'll do it. And I'll handle my pal Donald."
+    },
+    "jackie_robinson": {
+      "frames": [
+        {
+          "time_sec": 180.006,
+          "text": "A person is putting on a leather glove while seated."
+        },
+        {
+          "time_sec": 186.006,
+          "text": "A young boy holds a baseball glove while standing outdoors."
+        },
+        {
+          "time_sec": 192.006,
+          "text": "A boy is running along a sandy path."
+        },
+        {
+          "time_sec": 198.006,
+          "text": "A woman is helping a young boy with his clothes in a kitchen."
+        },
+        {
+          "time_sec": 204.006,
+          "text": "A woman is hugging a child in a kitchen."
+        },
+        {
+          "time_sec": 210.006,
+          "text": "A person is walking down a road while carrying a bundle."
+        },
+        {
+          "time_sec": 216.006,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 222.006,
+          "text": "A man is working on a motorcycle engine on a street."
+        },
+        {
+          "time_sec": 228.006,
+          "text": "A man is loading items into the basket of a bicycle parked on a sidewalk."
+        },
+        {
+          "time_sec": 234.006,
+          "text": "A man is standing next to a bicycle and appears to be adjusting or fixing something on it."
+        }
+      ],
+      "scene": "A young boy receives a baseball glove from an adult, runs home excitedly, and shows it to his mother in the kitchen, who reacts with warmth and affection. The scene then shifts to a man preparing to ride a bicycle, suggesting a transition to a different activity or location.  \nThemes: baseball glove, child excitement, family interaction, bicycle, home, preparation for a ride",
+      "dialogue": "You mean I can borrow this? No. You can have it. For peace? For peace. Yay! Mom! Mom! Yes, Jackie? Look, Mom! Where'd you get it? Amanda, Lizzie and the two of you. Torn! You can sew it up. Oh, Jackie. Head Super Smash Bros."
+    },
+    "jigsaw_1949": {
+      "frames": [
+        {
+          "time_sec": 180.023,
+          "text": "A person is reviewing documents and a tag with handwritten notes on a desk."
+        },
+        {
+          "time_sec": 186.023,
+          "text": "A person is reviewing paperwork and a tag with handwritten notes on a desk."
+        },
+        {
+          "time_sec": 192.023,
+          "text": "A person is reviewing documents and a tag with handwritten notes, likely in an office or administrative setting."
+        },
+        {
+          "time_sec": 198.023,
+          "text": "A man in a suit is sitting at a desk and reading a newspaper."
+        },
+        {
+          "time_sec": 204.023,
+          "text": "A man sits at a desk, gesturing as he speaks to another person seated across from him."
+        },
+        {
+          "time_sec": 210.023,
+          "text": "A man in a suit is sitting at a desk and reading a newspaper."
+        },
+        {
+          "time_sec": 216.023,
+          "text": "A man in a suit is reading a newspaper while seated at a desk."
+        },
+        {
+          "time_sec": 222.023,
+          "text": "A man in a suit sits at a desk, looking down at papers as he speaks to someone off-camera."
+        },
+        {
+          "time_sec": 228.023,
+          "text": "A man sits at a desk reading a newspaper while another person sits across from him, holding a pen. This is a business meeting."
+        },
+        {
+          "time_sec": 234.023,
+          "text": "A man sits at a desk reading a newspaper while a woman sits across from him, likely in a conversation or meeting."
+        }
+      ],
+      "scene": "In a dimly lit office, a man in a suit reads a newspaper while another man, seated across from him, examines documents and leaflets, discussing a campaign of hate and the identity of its mysterious benefactor. The conversation reveals a mission to expose the financial backers behind inflammatory propaganda.\n\nThemes: reading newspapers, examining documents, discussing hate campaigns, uncovering financial backers, leaflets, investigating propaganda",
+      "dialogue": "It's a good journey I don't think that the power that you. As you can pull me. This thing to corners report Max von board bullet wound in head why are you showing it to me. As anybody invited you to join the Crusaders these and videos invitations are handed out by a new group of. Just a random. More I can wait to read race. I want to call a free. That'll be another speech I'll pull the prejudice and discrimination and make money out of it. You look at it read down there where it's marked. Traced some of their leaflets to a small print shop here in the city a fellow named Max von board prints them but he isn't telling who pays for. I'm out to uncover the patron of these lunatics who start hate campaigns I'm out to find them and expose. Well I'm a name Max board Prince leaflet for."
+    },
+    "pied_piper": {
+      "frames": [
+        {
+          "time_sec": 180.007,
+          "text": "A person is walking through dense foliage in a forest."
+        },
+        {
+          "time_sec": 186.007,
+          "text": "A man in a red shirt stands facing another person in a wooded area, holding a bundle of sticks."
+        },
+        {
+          "time_sec": 192.007,
+          "text": "A man and a boy are standing outdoors, facing each other in what appears to be a conversation or confrontation."
+        },
+        {
+          "time_sec": 198.007,
+          "text": "A person is carrying a large bundle of sticks through a wooded area."
+        },
+        {
+          "time_sec": 204.007,
+          "text": "A man in a red jacket is smiling while holding a small object, likely during a casual outdoor interaction."
+        },
+        {
+          "time_sec": 210.007,
+          "text": "People in historical costumes are gathered around a cart with hay, some standing and others crouching or sitting on the ground, appearing to be involved in a scene from a historical reenactment or performance."
+        },
+        {
+          "time_sec": 216.007,
+          "text": "Children are playing in a field of hay."
+        },
+        {
+          "time_sec": 222.007,
+          "text": "A man in a red hat is riding a horse while a group of children watch him."
+        },
+        {
+          "time_sec": 228.007,
+          "text": "A group of people are working together to load hay onto a cart in a field."
+        },
+        {
+          "time_sec": 234.007,
+          "text": "A group of children in costumes are gathered around a wooden structure, with one boy standing on it and looking down at them."
+        }
+      ],
+      "scene": "In a rural outdoor setting, a man and a boy are interacting near a wooded area, with the man carrying a large bundle of sticks. The scene then shifts to a group of children and adults gathered around a cart, actively collecting and piling straw, as one boy explains a game they are playing called \u201cHalle Berry Bundle Straw.\u201d The children are engaged in the activity, some kneeling or standing, while adults supervise or participate.\n\nThemes: gathering straw, children playing, rural setting, bundle of sticks, game, cart",
+      "dialogue": "This time I not only heard him, I saw him. Who? That piper. It's magic. The things he can do. Do you know? He looks like you. Really? You must believe me. I do, Pa. I do. I do. I do. I do. I do. I do. I do. I do. I do. I do. I do. I do. I do. I do. I do. I do. I do. I do. They call this game a Halle Berry Bundle Straw. Well we think that it's the dumbest game that we ever saw. We're all supposed to gather all the straw we can see."
+    },
+    "pioneer_one": {
+      "frames": [
+        {
+          "time_sec": 180.013,
+          "text": "A person is having their temperature taken with a thermometer while lying down."
+        },
+        {
+          "time_sec": 186.013,
+          "text": "A woman holds a pen to a man\u2019s head while leaning over him, appearing to give him instructions or correct something."
+        },
+        {
+          "time_sec": 192.013,
+          "text": "A woman is holding a pen to a man's head while he reacts with surprise, suggesting a tense or confrontational interaction."
+        },
+        {
+          "time_sec": 198.013,
+          "text": "A man is lying back with his eyes closed while someone holds a pen over his head and hands him a stack of papers."
+        },
+        {
+          "time_sec": 204.013,
+          "text": "A man in a green jacket sits at a desk, scratching his head with a pen while looking tired, as another person holds papers nearby."
+        },
+        {
+          "time_sec": 210.013,
+          "text": "A man is sitting at a desk, holding a pen above his head as if he\u2019s about to write or draw something."
+        },
+        {
+          "time_sec": 216.013,
+          "text": "A woman is holding a pen to a man's head while they sit at a desk with a computer, appearing to be in a tense or confrontational situation."
+        },
+        {
+          "time_sec": 222.013,
+          "text": "A woman is holding a thermometer to a man's forehead while he sits at a desk with a laptop."
+        },
+        {
+          "time_sec": 228.013,
+          "text": "A woman is playfully holding a pen above a man's head while both laugh, suggesting a lighthearted, joking moment between them."
+        },
+        {
+          "time_sec": 234.013,
+          "text": "A man is lying back with his hand on his head while a woman stands beside him holding a pen, suggesting a casual or relaxed interaction."
+        }
+      ],
+      "scene": "In a room that appears to be an office or a consultation space, a man sits with his arm raised, holding a pen-like object near his head, while a woman leans over him, speaking and gesturing with papers. The man listens, reacts with expressions of confusion and amusement, and at one point appears to be yawning or sighing. The woman seems to be giving him advice or explaining something, possibly about resume writing, as suggested by the dialogue. A computer monitor is visible on a desk behind them.\n\nThemes: resume writing, advice giving, office setting, conversation, yawning, computer monitor",
+      "dialogue": "You have never written a resume? Yeah, no. This is the first time that I've actually had to put a real one together. Alright. Okay, well so the only thing I would say is, I know it seems to make sense to put everything in chronological order, but you might want to start with your most recent work, and then work backwards. Oh, I get it. I go, I go, rah, rah, rah, rah. Because then the most relevant stuff is at the top. Right, that makes sense, that makes sense. That's good advice. Good stuff. This is why I come to you. That's weird. Top ten things you don't want to hear someone say in a space observatory, that's weird is definitely on there somewhere. Alright, so what's number one? Like, what the hell is that? That's on there. Yeah, well what about like, oh my god. Right, like oh my god. Yeah, no, no you're right, no you're right, you're right, that's worse. That's definitely number one anyway. Then, uh, one of your, both of you come over here and tell me what this looks like to you. Which one are you up to now? These are captures from NEO 94853 from..."
+    },
+    "sintel": {
+      "frames": [
+        {
+          "time_sec": 180.021,
+          "text": "A child is climbing on the roof of a building in a narrow alleyway."
+        },
+        {
+          "time_sec": 186.021,
+          "text": "A woman with short hair is standing in an alleyway, looking down at something in her hands."
+        },
+        {
+          "time_sec": 192.021,
+          "text": "A woman kneels beside a fallen, injured creature on a stone floor, appearing to check on it."
+        },
+        {
+          "time_sec": 198.021,
+          "text": "A person reaches out toward a small dragon perched on a stone surface."
+        },
+        {
+          "time_sec": 204.021,
+          "text": "A young woman with short hair is smiling while holding a gun, standing in a dimly lit room."
+        },
+        {
+          "time_sec": 210.021,
+          "text": "A person is lying on the ground in a dimly lit room while another person leans over them."
+        },
+        {
+          "time_sec": 216.021,
+          "text": "A woman is holding a small, reptilian creature in her arms while looking at it with a gentle expression."
+        },
+        {
+          "time_sec": 222.021,
+          "text": "A person is kneading dough on a surface next to a bowl."
+        },
+        {
+          "time_sec": 228.021,
+          "text": "A person is lying on a bed in a dimly lit room."
+        },
+        {
+          "time_sec": 234.021,
+          "text": "A person is lying in bed, seemingly asleep, while another person stands nearby in a dimly lit room."
+        }
+      ],
+      "scene": "A young woman carefully tends to a small, injured creature on a stone rooftop, then carries it into a dimly lit, cluttered room where she gently places it on a bed. She settles the creature down, covers it with a blanket, and whispers goodnight as she prepares to rest beside it.  \nThemes: caring for an injured creature, nighttime, a rooftop, a bedroom, a blanket, whispering goodnight",
+      "dialogue": "Hurry up. Shh. Hey, shh, shh. We're almost done. Hey, sit still. Goodnight, Scales."
+    },
+    "sprite_fright": {
+      "frames": [
+        {
+          "time_sec": 180.001,
+          "text": "A group of people are gathered outdoors, looking at something with expressions of surprise or concern."
+        },
+        {
+          "time_sec": 186.001,
+          "text": "A group of people are gathered around a man holding a green bottle, seemingly sharing a moment of excitement or celebration."
+        },
+        {
+          "time_sec": 192.001,
+          "text": "A young girl holding a notebook looks up with a worried expression as she stands between two other people."
+        },
+        {
+          "time_sec": 198.001,
+          "text": "A small mushroom-like creature peeks out from a hole in a tree trunk."
+        },
+        {
+          "time_sec": 204.001,
+          "text": "A group of people are gathered together, all looking up with expressions of surprise or concern, as if reacting to something happening above them."
+        },
+        {
+          "time_sec": 210.001,
+          "text": "A group of kids are gathered in a forest clearing, holding musical instruments and a boombox, preparing to play music."
+        },
+        {
+          "time_sec": 216.001,
+          "text": "A young girl is holding a notebook and pen while looking at someone in front of her."
+        },
+        {
+          "time_sec": 222.001,
+          "text": "A girl with a ponytail and large hoop earrings is holding a pencil and notebook, looking surprised or concerned as she talks to another girl with bright red hair."
+        },
+        {
+          "time_sec": 228.001,
+          "text": "A group of people are gathered in a forest clearing, with one person kneeling and others standing around, seemingly interacting with a small mushroom-like creature."
+        },
+        {
+          "time_sec": 234.001,
+          "text": "A group of mushroom-like creatures are gathered together, with one in the foreground smiling and gesturing as if speaking to the others."
+        }
+      ],
+      "scene": "A group of people, including a man with a boombox and a young girl with a notebook, are exploring a lush, forested area. They encounter small, mushroom-like creatures who greet them and offer tea, revealing themselves as forest sprites who maintain the balance of nature. The group is initially excited and curious, but the sprites caution them about disturbing the natural habitat.\n\nThemes: camping, forest exploration, encountering sprites, nature conservation, curiosity, offering tea",
+      "dialogue": "Absolutely bloody adorable and I bet we'll make a fortune if we catch one of those things We'd be famous get on MTV. I wonder what they taste like. Oh, we really shouldn't disrupt their habitat, right? Sure Sure Greetings Welcome friends. I'll be right down Oh Could I interest you in some peppermint tea? What are you guys? We are sprites We sprite balance to the forest. We take care of the animals Guys guys Hey Little mushroom geezer you call with us camping here for the night Absolutely a friend of the forest is a friend of the sprites Maybe maybe it was just ketchup"
+    },
+    "suddenly_1954": {
+      "frames": [
+        {
+          "time_sec": 180.013,
+          "text": "A boy is holding a box while standing on a street."
+        },
+        {
+          "time_sec": 186.013,
+          "text": "A young boy is holding a box and smiling while standing on a street."
+        },
+        {
+          "time_sec": 192.013,
+          "text": "A boy is holding a box while standing on a street."
+        },
+        {
+          "time_sec": 198.013,
+          "text": "A police officer is standing outside and looking down at something on the ground."
+        },
+        {
+          "time_sec": 204.013,
+          "text": "A police officer is talking to a young boy on a street."
+        },
+        {
+          "time_sec": 210.013,
+          "text": "A police officer is talking to a young boy on a street."
+        },
+        {
+          "time_sec": 216.013,
+          "text": "A boy holding a box looks up while standing on a street."
+        },
+        {
+          "time_sec": 222.013,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 228.013,
+          "text": "A woman is shopping in a store, examining an item in her hands."
+        },
+        {
+          "time_sec": 234.013,
+          "text": "A woman is shopping in a store, picking up a bottle from a shelf."
+        }
+      ],
+      "scene": "A young boy, holding a box, is on a street corner near a dry goods store, looking up with excitement as a police officer approaches and begins to talk to him. The officer, who appears to be a friend or mentor, encourages the boy\u2019s dream of becoming a sheriff, and they discuss the boy\u2019s desire for a gun. The scene then shifts inside a store where a woman is shopping, and the officer is seen in the background, suggesting the boy\u2019s mother is still out shopping. The conversation ends with the boy\u2019s friend, Tom, suggesting a plan to convince the boy\u2019s mother to allow him to have the gun.\n\nThemes: boys, police officer, gun, dream, shopping, conversation",
+      "dialogue": "Go with me. Is that it? Sure, that's it. Ain't it a beauty? But shucks, it's no use. Mom wouldn't let me have it. She doesn't like guns. I know. It's because of my father being killed in the war. Look, Pidge, if you had the gun, what would you do with it? Stick up a filling station? Stick up a filling station? Heck no. I'd be sheriff. And I'd catch all those road agents and cattle rustlers just like you. Mom! Well, I think we can talk her into it. What whether you wanted to be a peace officer and all. We got lots of time. Mom's still in the market getting groceries. Let's go. Oh, hell! I've got it. Oh, thanks, Tom."
+    },
+    "tears_of_steel": {
+      "frames": [
+        {
+          "time_sec": 180.021,
+          "text": "Two people are standing in a room, looking at something off-screen."
+        },
+        {
+          "time_sec": 186.021,
+          "text": "A man stands in a room, looking out."
+        },
+        {
+          "time_sec": 192.021,
+          "text": "A group of people are gathered outdoors, watching a large robot standing in the middle of a street."
+        },
+        {
+          "time_sec": 198.021,
+          "text": "Three people are in a room, with one holding a device to their ear while the other two stand nearby, suggesting a tense or investigative situation."
+        },
+        {
+          "time_sec": 204.021,
+          "text": "A man with a mechanical eye is seated and talking while a woman sits beside him, listening."
+        },
+        {
+          "time_sec": 210.021,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 216.021,
+          "text": "A person stands with arms raised inside a glowing, circular energy field."
+        },
+        {
+          "time_sec": 222.021,
+          "text": "Two people are walking down a street toward a large structure."
+        },
+        {
+          "time_sec": 228.021,
+          "text": "Three people are in a room, one man with a mechanical eye is pointing a gun while shouting, another man stands beside him looking stern, and a woman stands nearby looking concerned."
+        },
+        {
+          "time_sec": 234.021,
+          "text": "Three people are gathered indoors, with one man pointing forward while another has his arm around the first man, and a woman looks on."
+        }
+      ],
+      "scene": "Three individuals are gathered in a cluttered, dimly lit room that appears to be a workshop or hideout, surrounded by tools, books, and equipment. They are preparing for an event, with one man using a device to activate a large, glowing, mechanical structure visible outside. The scene shifts to show them watching the structure activate, with one man gesturing excitedly as if giving a command or cheering.\n\nThemes: preparing for an event, activating machinery, teamwork, excitement, a mechanical structure, a workshop setting",
+      "dialogue": "Are you ready? Of course you're ready. You're a rock star. How's it looking, Barley? We should have about 10 minutes. Well that's perfect. We're only one. All systems go! Yeah you go! Go! Go! Go! Go, Garasses! Go, go, go! I love it! Go, Garasses! Go, go, go! That's nice. Nothing to worry about. Tom! Tom, there she is. Now, you love her. She's your passion. The..."
+    },
+    "unchained_goddess": {
+      "frames": [
+        {
+          "time_sec": 180.011,
+          "text": "A man in a shirt and tie is standing and speaking in what appears to be an office or professional setting."
+        },
+        {
+          "time_sec": 186.011,
+          "text": "A woman in a black dress stands with arms outstretched, smiling, as if performing or presenting something."
+        },
+        {
+          "time_sec": 192.011,
+          "text": "A character is flying through the air while holding a piece of fabric, with a cloud beneath their feet."
+        },
+        {
+          "time_sec": 198.011,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 204.011,
+          "text": "Two cartoon characters stand side by side, one waving while the other holds a device, appearing to be in a conversation or presentation."
+        },
+        {
+          "time_sec": 210.011,
+          "text": "Two men are standing and talking in an office."
+        },
+        {
+          "time_sec": 216.011,
+          "text": "Two men are standing side by side, looking upward with expressions of surprise or concern."
+        },
+        {
+          "time_sec": 222.011,
+          "text": "A woman sits on a high perch while a small robot and a bird-like creature look up at her from below."
+        },
+        {
+          "time_sec": 228.011,
+          "text": "A stylish woman with a distinctive hairstyle is posing confidently with one hand raised, likely in a social or performance setting."
+        },
+        {
+          "time_sec": 234.011,
+          "text": "Two men are standing and talking in an office."
+        }
+      ],
+      "scene": "In a room filled with framed portraits, two men stand and converse, one appearing skeptical while the other looks up in surprise. Simultaneously, in a stylized purple sky, a woman introduces herself as the goddess of weather, accompanied by her mythical attendants \u2014 a cloud god, a wind god, and a triplet god representing rain, snow, and hail \u2014 who are alluding to their divine powers. The scene is a surreal, comedic interlude where the men are being addressed by these supernatural beings, who claim to have saved England from the Spanish Armada.\n\nThemes: weather deities, goddess, cloud god, wind god, rain, snow",
+      "dialogue": "weather deities I am meteoros supreme goddess of weather and these are my attendant deities the cloud god boy is God of the wind and the triplet God the meritor I'm rain I'm snow I'm hail do you think this could be something I ate last night now look if you guys think you're gonna clutter up our program with superstitions and dreams legends legends you call a legend model why if it weren't for us you'd be speaking Spanish right now spanning that's not that's right it's quite possible a tremendous storm saved England from the Spanish Armada what I did to those ships"
+    }
+  }
+}

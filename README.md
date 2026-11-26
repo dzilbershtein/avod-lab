@@ -148,7 +148,7 @@ Each product comes in 8 versions, one per profile key (`ad_x2_<product>__<age>_<
    Each product's similarity is turned into a z-score against its own mean and SD over all clips, so a product that is close to every clip does not win everywhere; the two spaces are averaged (`exp2.selection.spaces`), and the product is drawn with probability ∝ exp(score / `temperature`), so near-ties split about evenly and clear winners almost always win.
 2. *Version, from the questionnaire.* The three profile answers (age, mostly weekdays or weekends, daytime or evening) pick that product's version. If an answer is missing, any version of the product is shown and the session is flagged `ad_fallback`.
 
-The vectors and calibration are precomputed in `config/exp2_embeddings.json` by `scripts/exp2_match.py`, so the study server needs no model; every score, per space, every probability and the profile key are logged with the session. The models run locally (Ollama, Hugging Face, Whisper); the descriptions, transcripts, embeddings and a manifest for replication are saved per run in `data/embeddings/`. The live file comes from run `exp2_match_v4`: the clip side of v3 (frame and scene descriptions plus dialogue) matched against the current product texts.
+The vectors and calibration are precomputed in `config/exp2_embeddings.json` by `scripts/exp2_match.py`, so the study server needs no model; every score, per space, every probability and the profile key are logged with the session. The models run locally (Ollama, Hugging Face, Whisper); the descriptions, transcripts, embeddings and a manifest for replication are saved per run in `data/embeddings/`. The live file comes from run `exp2_match_v4`: the clip vectors of run v3 (frame and scene descriptions plus dialogue) matched against the current product texts by `scripts/rematch_products.py`; both runs are in `data/embeddings/`, and [TESTING.md](TESTING.md) has the command that reproduces it.
 
 **Caveat on the fit.** The products' example scenes were written knowing the clips, so the model's fit is not independent evidence that an ad fits its clip; that comes from the human ratings in the pilot (`pilot/exp2_fit_pairs.csv`).
 
@@ -318,6 +318,7 @@ avod-lab/
     ├── download_posters.py     Rebuilds thumbnails
     ├── check_pilot.py          Checks an ad-relevance pilot export against the selection logic
     ├── exp2_match.py           Builds config/exp2_embeddings.json: scene descriptions, embeddings, calibration (requirements-embeddings.txt)
+    ├── rematch_products.py     Re-embeds only the products against an earlier run's clip vectors
     ├── scene_embeddings.py     Offline clip–ad fit, scene words and saved embeddings for Exp 2 (requirements-embeddings.txt)
     └── purge_sessions.py       Deletes test or all sessions
 ```

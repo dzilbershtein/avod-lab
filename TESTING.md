@@ -196,10 +196,13 @@ After changing clips or a product's `description` or `scenes` (`PRODUCTS` in `sc
 ```bash
 .venv-embeddings/bin/python scripts/exp2_match.py                    # → config/exp2_embeddings.json + data/embeddings/<run>/
 .venv-embeddings/bin/python scripts/exp2_match.py --reuse-captions data/embeddings/<run>/captions.json   # only product texts changed: reuse the frame descriptions
+.venv-embeddings/bin/python scripts/rematch_products.py data/embeddings/<run>/exp2_embeddings.json <new_run>   # only product texts changed: reuse that run's clip vectors exactly, re-embed the products
 .venv-embeddings/bin/python scripts/exp2_match.py --preview-only     # table of pick probabilities under the current exp2.selection settings
 .venv-embeddings/bin/python scripts/exp2_match.py --transcribe       # also transcribe the scene's dialogue (Whisper, local) and give it to the scene description
 .venv-embeddings/bin/python scripts/exp2_match.py --run-name test_x --out data/embeddings/test_x/exp2_embeddings.json   # try a variant without touching the live file
 ```
+
+**The live file** is run `exp2_match_v4`: `rematch_products.py` on the clip vectors of `exp2_match_v3` (frame and scene descriptions with dialogue). Both runs' descriptions, vectors, previews and manifests are in `data/embeddings/`; rerunning that command reproduces `config/exp2_embeddings.json` exactly.
 
 `--caption-text frames|scene|both` (default `both`) sets which descriptions make up the caption vector: the one-sentence frame descriptions, the whole-scene description, or their average. Before making a new run live, compare its `selection_preview.csv` with the current one.
 
