@@ -8,6 +8,7 @@
     .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
     @media (max-width: 800px) { .admin-grid { grid-template-columns: 1fr; } }
     .admin-card { background: var(--panel); border-radius: 10px; padding: 20px 24px; }
+    .admin-card.wide { grid-column: 1 / -1; }
     .admin-card h2 { margin: 0 0 14px; font-size: 16px; color: var(--muted);
                      text-transform: uppercase; letter-spacing: 0.06em; }
     .balance-bar-wrap { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
@@ -24,47 +25,100 @@
     .url-cell a:hover { text-decoration: underline; }
     .source-badge { font-size: 11px; padding: 2px 7px; border-radius: 10px;
                     font-weight: 600; letter-spacing: 0.03em; }
-    .source-balanced { background: #1a3a1a; color: #5cdb5c; }
+    .source-balanced, .source-balanced_by_orientation { background: #1a3a1a; color: #5cdb5c; }
     .source-override  { background: #3a2a1a; color: #e0a050; }
     .source-random    { background: #1a2a3a; color: #5090e0; }
-    .source-fixed     { background: #2a2a2a; color: var(--muted); }
+    .source-fixed, .source-exp2_pending { background: #2a2a2a; color: var(--muted); }
     .test-badge       { background: #3a1a1a; color: #e05050; font-size: 11px;
                          padding: 2px 7px; border-radius: 10px; font-weight: 600;
                          letter-spacing: 0.03em; }
+    .live-badge       { background: #1a3a1a; color: #5cdb5c; font-size: 11px;
+                         padding: 2px 8px; border-radius: 10px; font-weight: 600;
+                         letter-spacing: 0.03em; }
+    .admin-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+                    margin-bottom: 24px; }
+    .admin-header h1 { margin: 0; }
+    .switcher { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; }
+    .switcher label { font-size: 12px; color: var(--muted); text-transform: uppercase;
+                      letter-spacing: 0.06em; }
+    .switcher select { background: var(--panel); color: var(--text); border: 1px solid #3a3a42;
+                       border-radius: 6px; padding: 7px 10px; font-size: 14px; }
+    .switcher select:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+    .small-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .small-table th { text-align: right; color: var(--muted); padding: 3px 6px 6px; font-weight: 500; }
+    .small-table th:first-child, .small-table td:first-child { text-align: left; padding-left: 0; }
+    .small-table td { text-align: right; padding: 5px 6px; border-top: 1px solid #2a2a31; vertical-align: top; }
+    .note { margin: 10px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+    .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 13px; margin: 0; }
+    .kv dt { color: var(--muted); }
+    .kv dd { margin: 0; }
+    .prod { white-space: nowrap; }
+    .downloads td:not(:first-child) { white-space: nowrap; padding-left: 16px; }
+    .prod .exp { color: var(--muted); font-size: 11px; }
   </style>
 </head>
 <body>
   <main class="admin">
-    <header class="admin-header" style="margin-bottom:24px;">
-      <h1 style="margin:0 0 6px;">AVOD-Lab — Admin</h1>
+    <header class="admin-header">
+      <h1>AVOD-Lab — Admin</h1>
+      <form class="switcher" method="get" action="{{ url_for('admin') }}">
+        <input type="hidden" name="token" value="{{ token }}">
+        <label for="exp-select">Experiment</label>
+        <select id="exp-select" name="exp" onchange="this.form.submit()">
+          {% for code, name in experiments.items() %}
+            <option value="{{ code }}" {{ 'selected' if code == exp }}>{{ name }}{{ ' (live)' if code == active_experiment }}</option>
+          {% endfor %}
+        </select>
+        <label for="data-select">Sessions</label>
+        <select id="data-select" name="data" onchange="this.form.submit()">
+          <option value="real" {{ 'selected' if data == 'real' }}>Real</option>
+          <option value="test" {{ 'selected' if data == 'test' }}>Test (?test=1)</option>
+        </select>
+        <noscript><button type="submit">Show</button></noscript>
+      </form>
     </header>
+
+    <p style="font-size:13px;color:var(--muted);margin:-12px 0 22px;">
+      {% if exp == active_experiment %}
+        <span class="live-badge">LIVE</span> New participants at <code>/</code> are assigned to this experiment.
+      {% else %}
+        Not live: <code>/</code> assigns participants to {{ experiments[active_experiment] }}
+        (<code>active_experiment</code> in <code>config/experiment.json</code>).
+        {% if exp == 'exp2' %}Use <code>/?cond=exp2</code> or a cell URL below to run it.{% endif %}
+      {% endif %}
+      {% if data == 'test' %}<br>Showing <strong>test</strong> sessions only: counts below are what test sessions are balanced against.{% endif %}
+    </p>
 
     <div class="admin-card" style="margin-bottom:24px;">
       <h2>Downloads (CSV)</h2>
       <table class="downloads" style="width:100%;font-size:14px;">
         <tr>
-          <td>All data — one row per session: assignment, behaviour, every survey answer,
+          <td>{{ experiments[exp] }} — one row per session: assignment, behaviour, every survey answer,
             and the session's full event log (<code>events_json</code>)</td>
+          <td><a href="{{ url_for('admin_export_participants_csv', token=token, exp=exp) }}">real sessions</a></td>
+          <td><a href="{{ url_for('admin_export_participants_csv', token=token, exp=exp, include_test=1) }}">including test</a></td>
+        </tr>
+        <tr>
+          <td style="color:var(--muted);">Both experiments in one file</td>
           <td><a href="{{ url_for('admin_export_participants_csv', token=token) }}">real sessions</a></td>
           <td><a href="{{ url_for('admin_export_participants_csv', token=token, include_test=1) }}">including test</a></td>
         </tr>
       </table>
-      <p style="font-size:12px;color:var(--muted);margin:10px 0 0;">
-        {{ n_test_sessions }} test session{{ 's' if n_test_sessions != 1 else '' }} on record —
+      <p class="note">
+        {{ n_test_sessions }} test session{{ 's' if n_test_sessions != 1 else '' }} on record for this experiment —
         add <code>?test=1</code> to a URL to mark a session as test data. The file has an <code>is_test</code> column.
       </p>
     </div>
 
-    <!-- ── Two-column top row ── -->
+{% if exp == 'exp1' %}
     <div class="admin-grid">
 
-      <!-- Cell balance (Experiment 1) -->
       <div class="admin-card">
-        <h2>Experiment 1 — timing balance (4 conditions)</h2>
+        <h2>Timing balance (4 conditions)</h2>
         <p style="font-size:12px;color:var(--muted);margin:0 0 8px;">
           Counts completed sessions plus unfinished ones that opened their video in the last
           {{ abandon_after_min }} minutes (or, before opening one, started in the last {{ abandon_after_min }} minutes);
-          older unfinished sessions are treated as abandoned and no longer count. Test sessions are excluded.
+          older unfinished sessions are treated as abandoned and no longer count.
         </p>
         {% set total = cell_counts.values() | sum %}
         {% if exp1_pool %}
@@ -93,89 +147,42 @@
           <p style="color:var(--muted);font-size:13px;">No conditions configured in random_pool.</p>
         {% endif %}
 
-        <!-- 8-cell breakdown -->
-        {% if exp1_pool and cell8_counts %}
+        {% if exp1_pool %}
         <h2 style="margin-top:22px;">8-cell breakdown (timing × relevance)</h2>
-        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <table class="small-table">
           <thead>
-            <tr>
-              <th style="text-align:left;color:var(--muted);padding:3px 8px 6px 0;">Condition</th>
-              <th style="text-align:right;color:var(--muted);padding:3px 8px 6px;">Relevant</th>
-              <th style="text-align:right;color:var(--muted);padding:3px 0 6px;">Irrelevant</th>
-            </tr>
+            <tr><th>Condition</th><th>Relevant</th><th>Irrelevant</th></tr>
           </thead>
           <tbody>
           {% for code in exp1_pool %}
-            {% set rel = cell8_counts.get((code, 'relevant'), 0) %}
-            {% set irr = cell8_counts.get((code, 'irrelevant'), 0) %}
-            <tr style="border-top:1px solid #2a2a31;">
-              <td style="padding:5px 8px 5px 0;"><span class="cond-code">{{ code }}</span></td>
-              <td style="text-align:right;padding:5px 8px;">{{ rel }}</td>
-              <td style="text-align:right;padding:5px 0;">{{ irr }}</td>
+            <tr>
+              <td><span class="cond-code">{{ code }}</span></td>
+              <td>{{ cell8_counts.get((code, 'relevant'), 0) }}</td>
+              <td>{{ cell8_counts.get((code, 'irrelevant'), 0) }}</td>
             </tr>
           {% endfor %}
           </tbody>
         </table>
-        <p style="margin:10px 0 0;font-size:11px;color:var(--muted);">
+        <p class="note">
           Pre-registered target: 32 valid participants per cell (N = 256), recruiting up to 304 completers.
-          These counts are what balancing uses: completed plus in-progress sessions, test sessions left out.
+          These counts are what balancing uses: completed plus in-progress sessions.
           Exclusions are not applied, so they are not the number of valid participants.
         </p>
         {% endif %}
       </div>
 
-      {% if exp2_pool %}
-      <!-- Cell balance (Experiment 2), shown while active_experiment is "exp2" -->
       <div class="admin-card">
-        <h2>Experiment 2 — cells by orientation group</h2>
-        <table style="width:100%;border-collapse:collapse;font-size:13px;">
-          <thead>
-            <tr>
-              <th style="text-align:left;color:var(--muted);padding:3px 8px 6px 0;">Group</th>
-              {% for code in exp2_pool %}<th style="text-align:right;color:var(--muted);padding:3px 6px 6px;"><span class="cond-code">{{ code }}</span></th>{% endfor %}
-            </tr>
-          </thead>
-          <tbody>
-          {% for group, row in exp2_by_group|dictsort %}
-            <tr style="border-top:1px solid #2a2a31;">
-              <td style="padding:5px 8px 5px 0;">{{ group }}</td>
-              {% for code in exp2_pool %}<td style="text-align:right;padding:5px 6px;">{{ row.get(code, 0) }}</td>{% endfor %}
-            </tr>
-          {% endfor %}
-            <tr style="border-top:1px solid #2a2a31;font-weight:600;">
-              <td style="padding:5px 8px 5px 0;">All</td>
-              {% for code in exp2_pool %}<td style="text-align:right;padding:5px 6px;">{{ exp2_counts.get(code, 0) }}</td>{% endfor %}
-            </tr>
-          </tbody>
-        </table>
-        <p style="margin:10px 0 0;font-size:11px;color:var(--muted);">
-          Cells are assigned when the questionnaire before the video is complete, balanced within each
-          orientation group. Target {{ exp2_target }} per cell (placeholder). Test sessions left out.
-        </p>
-      </div>
-      {% endif %}
-
-      <!-- Condition URLs reference -->
-      <div class="admin-card">
-        <h2>Condition URLs (Experiment 1)</h2>
-        <table style="width:100%;border-collapse:collapse;">
-          <thead>
-            <tr>
-              <th style="text-align:left;font-size:12px;color:var(--muted);padding:4px 8px 8px 0;">Code</th>
-              <th style="text-align:left;font-size:12px;color:var(--muted);padding:4px 8px 8px;">Label</th>
-              <th style="text-align:left;font-size:12px;color:var(--muted);padding:4px 0 8px;">URL</th>
-            </tr>
-          </thead>
+        <h2>Condition URLs</h2>
+        <table class="small-table">
+          <thead><tr><th>Code</th><th style="text-align:left;">Label</th><th style="text-align:left;">URL</th></tr></thead>
           <tbody>
           {% for code in exp1_pool %}
             {% set label = conditions_meta[code].get('label', code) if code in conditions_meta else code %}
-            <tr style="border-top:1px solid #2a2a31;">
-              <td style="padding:7px 8px 7px 0;vertical-align:top;">
-                <span class="cond-code">{{ code }}</span>
-              </td>
-              <td style="padding:7px 8px;font-size:13px;vertical-align:top;">{{ label }}</td>
-              <td style="padding:7px 0;vertical-align:top;" class="url-cell">
-                <a href="/?cond={{ code }}" target="_blank">/?cond={{ code }}</a>
+            <tr>
+              <td><span class="cond-code">{{ code }}</span></td>
+              <td style="text-align:left;">{{ label }}</td>
+              <td style="text-align:left;" class="url-cell">
+                <a href="/?cond={{ code }}{{ '&test=1' if data == 'test' }}" target="_blank">/?cond={{ code }}{{ '&test=1' if data == 'test' }}</a>
               </td>
             </tr>
           {% endfor %}
@@ -183,7 +190,126 @@
         </table>
       </div>
 
-    </div><!-- /admin-grid -->
+    </div>
+
+{% else %}
+    <div class="admin-grid">
+
+      <div class="admin-card">
+        <h2>Cells by orientation group</h2>
+        {% if exp2_pool %}
+        <table class="small-table">
+          <thead>
+            <tr><th>Group</th>{% for code in exp2_pool %}<th><span class="cond-code">{{ code }}</span></th>{% endfor %}</tr>
+          </thead>
+          <tbody>
+          {% for group, row in exp2_by_group|dictsort %}
+            <tr>
+              <td>{{ group }}</td>
+              {% for code in exp2_pool %}<td>{{ row.get(code, 0) }}</td>{% endfor %}
+            </tr>
+          {% else %}
+            <tr><td colspan="{{ exp2_pool|length + 1 }}" style="color:var(--muted);">No sessions with a cell yet.</td></tr>
+          {% endfor %}
+            <tr style="font-weight:600;">
+              <td>All</td>
+              {% for code in exp2_pool %}<td>{{ exp2_counts.get(code, 0) }}</td>{% endfor %}
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">
+          Cells are assigned when the questionnaire before the video is complete, balanced within each
+          orientation group. {{ exp2_pending }} session{{ 's' if exp2_pending != 1 else '' }} still in that questionnaire
+          (no cell yet). Counts follow Experiment 1's rule: completed plus in-progress sessions, abandoned ones
+          ({{ abandon_after_min }} min) left out. Target {{ exp2_target }} per cell (placeholder).
+        </p>
+        {% endif %}
+      </div>
+
+      <div class="admin-card">
+        <h2>Settings</h2>
+        <dl class="kv">
+          <dt>Explanation layout</dt><dd><code>{{ exp2_layout }}</code></dd>
+          <dt>Selection</dt>
+          <dd>
+            {% set sp = exp2_selection.get('spaces') or {'image': 1} %}
+            {% for name, w in sp.items() %}{{ name }} {{ w }}{{ ', ' if not loop.last }}{% endfor %}
+            · score <code>{{ exp2_selection.get('score', 'raw') }}</code>
+            · rule <code>{{ exp2_selection.get('rule', 'margin') }}</code>
+            {% if exp2_selection.get('rule') == 'softmax' %}· temperature {{ exp2_selection.get('temperature') }}{% endif %}
+            {% if exp2_selection.get('rule', 'margin') == 'margin' %}· margin {{ exp2_selection.get('margin', 0) }}{% endif %}
+          </dd>
+          {% for name, model in exp2_vectors.models.items() %}
+            <dt>{{ name|capitalize }} model</dt><dd>{{ model }}</dd>
+          {% endfor %}
+          <dt>Vectors</dt>
+          <dd>{{ exp2_vectors.run or 'config/exp2_embeddings.json' }}{% if exp2_vectors.created %} ({{ exp2_vectors.created[:10] }}){% endif %}</dd>
+        </dl>
+        <h2 style="margin-top:22px;">URLs</h2>
+        {% set t = '&test=1' if data == 'test' else '' %}
+        <table class="small-table">
+          <tbody>
+            <tr>
+              <td>Assigned cell</td>
+              <td style="text-align:left;" class="url-cell"><a href="/?cond=exp2{{ t }}" target="_blank">/?cond=exp2{{ t }}</a></td>
+            </tr>
+            {% for code in exp2_pool %}
+            <tr>
+              <td><span class="cond-code">{{ code }}</span>
+                <span style="font-size:12px;color:var(--muted);margin-left:5px;">{{ conditions_meta[code].get('label', '')|replace('Exp2: ', '') }}</span></td>
+              <td style="text-align:left;" class="url-cell"><a href="/?cond={{ code }}{{ t }}" target="_blank">/?cond={{ code }}{{ t }}</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="admin-card wide">
+        <h2>Ads shown per clip</h2>
+        {% if exp2_clips %}
+        <table class="small-table">
+          <thead>
+            <tr><th>Clip</th><th style="text-align:left;">Row</th><th>Sessions</th>
+                <th style="text-align:left;">Products shown <span style="font-weight:400;">(expected from the logged pick probabilities)</span></th></tr>
+          </thead>
+          <tbody>
+          {% for tid, c in exp2_clips.items() %}
+            <tr>
+              <td>{{ c.title }}</td>
+              <td style="text-align:left;color:var(--muted);">{{ c.row }}</td>
+              <td>{{ c.n }}</td>
+              <td style="text-align:left;">
+                {% for p, e in c.expected|dictsort(by='value', reverse=true) %}
+                  <span class="prod">{{ p|replace('ad_x2_', '') }} <strong>{{ c.shown.get(p, 0) }}</strong>
+                    <span class="exp">({{ '%.1f'|format(e) }})</span></span>{{ ' · ' if not loop.last }}
+                {% endfor %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        <h2 style="margin-top:22px;">Per product</h2>
+        <table class="small-table">
+          <thead><tr><th>Product</th><th>Shown</th><th>Expected</th></tr></thead>
+          <tbody>
+          {% for p, v in exp2_products.items() %}
+            <tr><td>{{ p|replace('ad_x2_', '') }}</td><td>{{ v.shown }}</td><td>{{ '%.1f'|format(v.expected) }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        <p class="note">
+          Every ad resolved so far (all sessions of this kind, including abandoned ones). The product is drawn
+          with the probabilities logged on each session, so "shown" should be close to "expected" as sessions add up.
+          {% if exp2_fallback %}<br><strong style="color:#e0a050;">{{ exp2_fallback }} session{{ 's' if exp2_fallback != 1 else '' }}
+          used a fallback</strong> (missing vectors or an incomplete profile): see <code>selection_fallback</code> / <code>ad_fallback</code>.{% endif %}
+        </p>
+        {% else %}
+          <p style="color:var(--muted);font-size:13px;">No ads shown yet.</p>
+        {% endif %}
+      </div>
+
+    </div>
+{% endif %}
 
     <!-- ── Session list ── -->
     <h2 style="font-size:16px;color:var(--muted);text-transform:uppercase;
@@ -193,10 +319,17 @@
         <tr>
           <th>Session</th>
           <th>Created</th>
+          {% if exp == 'exp1' %}
           <th>Condition</th>
           <th>Arm</th>
+          {% else %}
+          <th>Cell</th>
+          <th>Group</th>
+          <th>Profile</th>
+          <th>Clip → product</th>
+          {% endif %}
           <th>Source</th>
-          <th>UA</th>
+          {% if exp == 'exp1' %}<th>UA</th>{% endif %}
           <th># events</th>
         </tr>
       </thead>
@@ -204,12 +337,12 @@
       {% for s in sessions %}
         {% set cond_code = s['condition'] %}
         {% set src       = s['condition_source'] or '' %}
-        {% set arm       = s['ad_relevance_arm'] or '' %}
         <tr>
           <td><a href="{{ url_for('admin_session', sid=s['id'], token=token) }}">{{ s['id'][:8] }}&hellip;</a>
             {% if s['is_test'] %}<span class="test-badge">TEST</span>{% endif %}
           </td>
           <td>{{ s['created_at'] }}</td>
+          {% if exp == 'exp1' %}
           <td>
             {% if cond_code %}
               <span class="cond-code">{{ cond_code }}</span>
@@ -222,18 +355,27 @@
             {% endif %}
           </td>
           <td>
-            {% if arm %}
-              <span class="source-badge source-{{ arm }}">{{ arm }}</span>
+            {% if s['ad_relevance_arm'] %}
+              <span class="source-badge source-{{ s['ad_relevance_arm'] }}">{{ s['ad_relevance_arm'] }}</span>
             {% endif %}
           </td>
+          {% else %}
+          {% set st = s['state'] %}
+          <td>{% if st.get('cell') %}<span class="cond-code">{{ st.get('cell') }}</span>{% else %}<span style="color:var(--muted);font-size:12px;">pending</span>{% endif %}</td>
+          <td style="font-size:12px;">{{ s['exp2_group'] or '' }}</td>
+          <td style="font-size:12px;">{{ st.get('profile_key') or '' }}</td>
+          <td style="font-size:12px;">{% if st.get('title_id') %}{{ st.get('title_id') }} → {{ (st.get('product_id') or '')|replace('ad_x2_', '') }}{% endif %}</td>
+          {% endif %}
           <td>
             {% if src %}
               <span class="source-badge source-{{ src }}">{{ src }}</span>
             {% endif %}
           </td>
-          <td class="ua">{{ s['user_agent'][:60] }}</td>
+          {% if exp == 'exp1' %}<td class="ua">{{ s['user_agent'][:60] }}</td>{% endif %}
           <td>{{ s['n_events'] }}</td>
         </tr>
+      {% else %}
+        <tr><td colspan="7" style="color:var(--muted);">No sessions for this experiment yet.</td></tr>
       {% endfor %}
       </tbody>
     </table>

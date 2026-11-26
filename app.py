@@ -844,24 +844,57 @@ def _require_admin() -> None:
         abort(401, "admin token required")
 
 
+ADMIN_EXPERIMENTS = {
+    "exp1": "Experiment 1 — ad timing × relevance",
+    "exp2": "Experiment 2 — ad explanations",
+}
+
+
 @app.get("/admin")
 def admin():
+    """Admin overview for one experiment at a time (?exp=exp1|exp2, default:
+    the active experiment), for real or test sessions (?data=real|test)."""
     _require_admin()
     db = get_db()
-    sessions = db.execute(
-        "SELECT id, created_at, condition_label, condition, condition_source, "
-        "ad_relevance_arm, is_test, user_agent, "
-        "(SELECT COUNT(*) FROM events e WHERE e.session_id = s.id) AS n_events "
-        "FROM sessions s ORDER BY created_at DESC LIMIT 200"
-    ).fetchall()
-
-    # Cell-balance summary for the admin overview.
     cfg = load_config()
+    active = cfg.get("active_experiment", "exp1")
+    exp = request.args.get("exp") if request.args.get("exp") in ADMIN_EXPERIMENTS else active
+    data = "test" if request.args.get("data") == "test" else "real"
+    is_test = 1 if data == "test" else 0
+
+    rows = db.execute(
+        "SELECT id, created_at, condition_label, condition, condition_source, "
+        "ad_relevance_arm, is_test, user_agent, exp2_state, exp2_group, "
+        "(SELECT COUNT(*) FROM events e WHERE e.session_id = s.id) AS n_events "
+        "FROM sessions s ORDER BY created_at DESC"
+    ).fetchall()
+    sessions = [r for r in rows if _is_exp2_session(cfg, r) == (exp == "exp2")][:200]
+    n_test_sessions = sum(1 for r in rows if r["is_test"] and _is_exp2_session(cfg, r) == (exp == "exp2"))
+
+    view = _admin_exp2(db, cfg, is_test) if exp == "exp2" else _admin_exp1(db, cfg, is_test)
+    if exp == "exp2":
+        sessions = [{**dict(r), "state": json.loads(r["exp2_state"]) if r["exp2_state"] else {}}
+                    for r in sessions]
+    return render_template(
+        "admin.html",
+        exp=exp,
+        data=data,
+        experiments=ADMIN_EXPERIMENTS,
+        active_experiment=active,
+        sessions=sessions,
+        token=ADMIN_TOKEN,
+        conditions_meta=cfg.get("conditions", {}),
+        n_test_sessions=n_test_sessions,
+        abandon_after_min=ABANDON_AFTER_MIN,
+        **view,
+    )
+
+
+def _admin_exp1(db: sqlite3.Connection, cfg: dict, is_test: int) -> dict:
+    """Experiment 1: counts per timing condition and per timing × relevance cell."""
     conditions_meta = cfg.get("conditions", {})
     exp1_pool = [c for c in cfg.get("random_pool", []) if c in conditions_meta]
-    cell_counts = _count_condition_assignments(exp1_pool, db) if exp1_pool else {}
-
-    # 8-cell breakdown: condition × ad_relevance_arm.
+    cell_counts = _count_condition_assignments(exp1_pool, db, is_test) if exp1_pool else {}
     cell8_counts: dict[tuple, int] = {}
     if exp1_pool:
         placeholders = ",".join("?" * len(exp1_pool))
@@ -869,47 +902,86 @@ def admin():
         for row in db.execute(
             f"SELECT condition, ad_relevance_arm, COUNT(*) AS n FROM sessions "
             f"WHERE condition IN ({placeholders}) AND ad_relevance_arm IS NOT NULL "
-            f"AND COALESCE(is_test, 0) = 0 AND {counted} "
+            f"AND COALESCE(is_test, 0) = ? AND {counted} "
             f"GROUP BY condition, ad_relevance_arm",
-            [*exp1_pool, *params],
+            [*exp1_pool, is_test, *params],
         ).fetchall():
             cell8_counts[(row["condition"], row["ad_relevance_arm"])] = row["n"]
+    return {"exp1_pool": exp1_pool, "cell_counts": cell_counts, "cell8_counts": cell8_counts}
 
+
+def _admin_exp2(db: sqlite3.Connection, cfg: dict, is_test: int) -> dict:
+    """Experiment 2: cells by orientation group, the ads shown per clip against
+    what the logged pick probabilities predict, and the current settings."""
     exp2 = cfg.get("exp2") or {}
-    exp2_pool = exp2.get("random_pool", []) if cfg.get("active_experiment") == "exp2" else []
-    exp2_counts = _count_condition_assignments(exp2_pool, db) if exp2_pool else {}
-    # Orientation group × cell, the strata that Exp 2 balancing works within.
-    exp2_by_group: dict[str, dict] = {}
-    if exp2_pool:
-        counted, params = _counted_sql()
-        placeholders = ",".join("?" * len(exp2_pool))
+    pool = exp2.get("random_pool", [])
+    counts = _count_condition_assignments(pool, db, is_test) if pool else {}
+    counted, params = _counted_sql()
+    by_group: dict[str, dict] = {}
+    if pool:
+        placeholders = ",".join("?" * len(pool))
         for r in db.execute(
             f"SELECT exp2_group, condition, COUNT(*) AS n FROM sessions "
-            f"WHERE condition IN ({placeholders}) AND COALESCE(is_test, 0) = 0 AND {counted} "
+            f"WHERE condition IN ({placeholders}) AND COALESCE(is_test, 0) = ? AND {counted} "
             f"GROUP BY exp2_group, condition",
-            [*exp2_pool, *params],
+            [*pool, is_test, *params],
         ):
-            exp2_by_group.setdefault(r["exp2_group"] or "unknown", {})[r["condition"]] = r["n"]
+            by_group.setdefault(r["exp2_group"] or "unknown", {})[r["condition"]] = r["n"]
+    n_pending = db.execute(
+        f"SELECT COUNT(*) AS n FROM sessions WHERE condition_source = 'exp2_pending' "
+        f"AND COALESCE(is_test, 0) = ? AND {counted}", [is_test, *params]).fetchone()["n"]
 
-    n_test_sessions = db.execute(
-        "SELECT COUNT(*) AS n FROM sessions WHERE is_test = 1"
-    ).fetchone()["n"]
+    # Ads shown: every resolved ad (all sessions, not only those still counted).
+    titles = cfg.get("catalog", {}).get("titles", {})
+    row_name: dict[str, str] = {}  # each clip's genre row (its first row after "Featured")
+    for r in cfg.get("catalog", {}).get("rows", []):
+        if r.get("name") != "Featured":
+            for tid in r.get("title_ids", []):
+                row_name.setdefault(tid, r["name"])
+    clips: dict[str, dict] = {}
+    products: dict[str, dict] = {}
+    n_fallback = 0
+    for r in db.execute("SELECT exp2_state FROM sessions WHERE exp2_state IS NOT NULL "
+                        "AND COALESCE(is_test, 0) = ?", [is_test]):
+        st = json.loads(r["exp2_state"])
+        tid, pid = st.get("title_id"), st.get("product_id")
+        if not tid or not pid:
+            continue
+        n_fallback += 1 if st.get("selection_fallback") or st.get("ad_fallback") else 0
+        clip = clips.setdefault(tid, {"title": (titles.get(tid) or {}).get("title", tid),
+                                      "row": row_name.get(tid, (titles.get(tid) or {}).get("relevant_ad_category", "")),
+                                      "n": 0, "shown": {}, "expected": {}})
+        clip["n"] += 1
+        clip["shown"][pid] = clip["shown"].get(pid, 0) + 1
+        for p, prob in (st.get("selection_probabilities") or {pid: 1.0}).items():
+            clip["expected"][p] = clip["expected"].get(p, 0.0) + float(prob)
+        products.setdefault(pid, {"shown": 0, "expected": 0.0})["shown"] += 1
+    for clip in clips.values():
+        for p, e in clip["expected"].items():
+            products.setdefault(p, {"shown": 0, "expected": 0.0})["expected"] += e
 
-    return render_template(
-        "admin.html",
-        sessions=sessions,
-        token=ADMIN_TOKEN,
-        conditions_meta=conditions_meta,
-        exp1_pool=exp1_pool,
-        cell_counts=cell_counts,
-        cell8_counts=cell8_counts,
-        n_test_sessions=n_test_sessions,
-        abandon_after_min=ABANDON_AFTER_MIN,
-        exp2_pool=exp2_pool,
-        exp2_counts=exp2_counts,
-        exp2_by_group=exp2_by_group,
-        exp2_target=exp2.get("target_per_cell"),
-    )
+    sel = exp2.get("selection") or {}
+    vectors = _exp2_vectors(sel.get("embeddings_file", "config/exp2_embeddings.json")) or {}
+    models = {}
+    for name, space in _exp2_spaces(vectors).items():
+        m = space.get("model") or {}
+        if "captioner" in m:
+            models[name] = f"{m['captioner'].get('model')} + {m.get('text_embedding', {}).get('model')}"
+        else:
+            models[name] = m.get("model") if isinstance(m, dict) else str(m)
+    return {
+        "exp2_pool": pool,
+        "exp2_counts": counts,
+        "exp2_by_group": by_group,
+        "exp2_pending": n_pending,
+        "exp2_target": exp2.get("target_per_cell"),
+        "exp2_layout": exp2.get("explanation_layout", "button"),
+        "exp2_clips": dict(sorted(clips.items(), key=lambda kv: (kv[1]["row"], kv[1]["title"]))),
+        "exp2_products": dict(sorted(products.items())),
+        "exp2_fallback": n_fallback,
+        "exp2_selection": {k: v for k, v in sel.items() if not k.startswith("_")},
+        "exp2_vectors": {"created": vectors.get("created_utc"), "run": vectors.get("run"), "models": models},
+    }
 
 
 @app.get("/admin/session/<sid>")
@@ -936,7 +1008,8 @@ def admin_export_participants_csv():
     event log as JSON in `events_json`.
 
     Test sessions (started with ?test=1) are excluded by default.
-    Pass ?include_test=1 to include them (e.g. to inspect your own test runs).
+    Pass ?include_test=1 to include them (e.g. to inspect your own test runs),
+    and ?exp=exp1 or ?exp=exp2 for one experiment's sessions only.
     """
     _require_admin()
     db = get_db()
@@ -947,6 +1020,10 @@ def admin_export_participants_csv():
         query += " WHERE (is_test IS NULL OR is_test = 0)"
     query += " ORDER BY created_at ASC"
     sessions = db.execute(query).fetchall()
+    only = request.args.get("exp")
+    if only in ADMIN_EXPERIMENTS:
+        cfg = _read_json(CONFIG_PATH)
+        sessions = [s for s in sessions if _is_exp2_session(cfg, s) == (only == "exp2")]
 
     meta_cols = [
         "session_id", "condition", "condition_source", "ad_relevance_arm", "is_test",
@@ -1070,7 +1147,8 @@ def admin_export_participants_csv():
     return Response(
         buf.getvalue(),
         mimetype="text/csv",
-        headers={"Content-Disposition": "attachment; filename=avod_lab_data.csv"},
+        headers={"Content-Disposition": "attachment; filename=avod_lab_data"
+                 f"{'_' + only if only in ADMIN_EXPERIMENTS else ''}.csv"},
     )
 
 

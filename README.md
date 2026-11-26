@@ -28,6 +28,8 @@ python app.py          # http://localhost:8000
 
 Admin panel (session list, cell balance, data download): `http://localhost:8000/admin?token=dev-admin-token`
 
+The drop-downs at the top switch between **Experiment 1** and **Experiment 2** (`&exp=exp1|exp2`; the live one, `active_experiment`, is the default) and between real and test sessions (`&data=test`). Each view has that experiment's balance, URLs, sessions and its own CSV download (`/admin/export_participants.csv?exp=exp2`); the Experiment 2 view also shows cells by orientation group, the selection settings, and which product each clip showed against what the logged pick probabilities predict.
+
 `requirements.txt` (Flask, gunicorn) is all the study server needs. Building the video assets happens on your own machine and needs `pip install -r requirements-build.txt` (Pillow, yt-dlp) plus `ffmpeg`/`ffprobe` on PATH.
 
 ---
