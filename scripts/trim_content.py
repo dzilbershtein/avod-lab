@@ -5,7 +5,9 @@ trim_content.py — Create short versions of downloaded content videos.
 Reads experiment.json for active titles, then for every file found at
 static/content/<id>.mp4 it produces a trimmed copy in static/content_short/<id>.mp4
 capped at TRIM_SEC (default 660 s = 11 min).  Originals in static/content/ are
-never modified.
+never modified. Output is always H.264 + AAC in MP4 with the index at the start
+(+faststart), so every browser can play it: H.264 sources are copied, other
+codecs (e.g. AV1) are re-encoded.
 
 Usage:
   python scripts/trim_content.py                  # trim all active titles
@@ -42,10 +44,29 @@ def get_duration(path):
         return None
 
 
+def stream_codec(path, kind="v"):
+    """Codec of the first video ("v") or audio ("a") stream, e.g. "h264", "av1", "aac"."""
+    r = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", f"{kind}:0", "-show_entries",
+         "stream=codec_name", "-of", "csv=p=0", path],
+        capture_output=True, text=True, timeout=30,
+    )
+    return r.stdout.strip() or None
+
+
+# Every browser plays H.264 in MP4; AV1 and VP9 fail in Safari and on older
+# devices. Other codecs are re-encoded (at most 1280 px wide), H.264 is copied.
+H264_ENCODE = ["-c:v", "libx264", "-preset", "slow", "-crf", "20", "-profile:v", "high",
+               "-pix_fmt", "yuv420p", "-vf", "scale='min(1280,iw)':-2"]
+
+
 def trim(src, dst, trim_sec):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
+    video = ["-c:v", "copy"] if stream_codec(src, "v") == "h264" else H264_ENCODE
+    audio = ["-c:a", "copy"] if stream_codec(src, "a") == "aac" else ["-c:a", "aac", "-b:a", "160k"]
     subprocess.run(
-        ["ffmpeg", "-y", "-i", src, "-t", str(trim_sec), "-c", "copy", dst],
+        ["ffmpeg", "-y", "-i", src, "-t", str(trim_sec), *video, *audio,
+         "-movflags", "+faststart", dst],  # index at the start: playback starts before the whole file loads
         check=True,
     )
 
