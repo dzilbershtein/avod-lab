@@ -71,89 +71,89 @@ ROW_OPENER = {
 # ─────────────────────────────────────────────────────────────────────────────
 PRODUCTS = {
     # Action & Thrills
-    "climbing": dict(brand="SUMMIT LINE", what="outdoor & climbing gear", row="thrill_seeker", price="from €79",
-        description="outdoor and climbing gear for mountains, forests and camping trips",
+    "climbing": dict(brand="CRAGWELL", what="outdoor and climbing gear", row="thrill_seeker", price="from €79",
+        description="outdoor and climbing gear: ropes, boots and tents for climbing, hiking and camping in the wild",
         scenes=["people hiking through mountains and forests", "a climber scaling a steep rock face", "a camp in the wilderness with tents and a fire", "explorers crossing rough, wild terrain"],
         headline=dict(weekday="Gear up in minutes.", weekend="Built for a whole weekend outdoors."),
         cta=dict(young="Gear up with friends", older="Built to last"),
         acc=(236, 112, 44), scene="mountains", art="backpack"),
-    "sailing": dict(brand="OPEN SEAS", what="sailing adventure trips", row="thrill_seeker", price="from €299",
-        description="sailing adventure trips on the open sea, ships, waves and islands",
-        scenes=["a sailing ship on the open sea", "pirates and sailors on the deck of a ship", "waves crashing against a boat in a storm", "a crew landing on a tropical island"],
-        headline=dict(weekday="Short trips, big waves.", weekend="A whole week at sea."),
+    "sailing": dict(brand="CAPSTAN VOYAGES", what="tall-ship sailing trips", row="thrill_seeker", price="from €299",
+        description="sailing trips on a traditional tall ship along wild coasts, going ashore at hidden coves and sea caves",
+        scenes=["a tall ship anchored off a rocky coast", "a crew rowing ashore to a hidden cove as the tide comes in", "explorers with lanterns inside a sea cave", "an old chart and a sea chest in the captain's cabin"],
+        headline=dict(weekday="A short voyage to hidden coves.", weekend="A whole weekend chasing the tide."),
         cta=dict(young="Crew up with friends", older="Private cabins on board"),
-        acc=(30, 140, 210), scene="sea", art="sailboat"),
-    "sports": dict(brand="HOME RUN", what="sports equipment", row="thrill_seeker", price="from €49",
-        description="sports equipment for baseball, martial arts and athletic training",
-        scenes=["athletes training hard in a gym", "a baseball game in a crowded stadium", "two fighters in a martial arts duel", "a team celebrating a win on the field"],
-        headline=dict(weekday="Quick training, real results.", weekend="Game day, all day."),
+        acc=(30, 140, 210), scene="cove", art="sailboat"),
+    "sports": dict(brand="KESTRA SPORTS", what="sports equipment", row="thrill_seeker", price="from €49",
+        description="sports equipment for children and adults, from baseball gloves and bats to bikes and training gear",
+        scenes=["a child trying on a brand-new baseball glove", "a parent and child playing catch outside their house", "a cyclist setting off on a bike ride", "a baseball game in a crowded stadium"],
+        headline=dict(weekday="Quick practice, real progress.", weekend="Game day, all day."),
         cta=dict(young="Train with your team", older="Pro-grade gear"),
-        acc=(214, 48, 48), scene="stadium", art="baseball"),
-    "motorbike": dict(brand="VELOCE", what="motorbike", row="thrill_seeker", price="from €6,990",
-        description="motorbikes for fast rides on open roads and city streets",
+        acc=(214, 48, 48), scene="ballpark", art="baseball"),
+    "motorbike": dict(brand="TORVANO", what="motorbikes", row="thrill_seeker", price="from €6,990",
+        description="motorbikes for fast rides on open roads and through city streets",
         scenes=["a rider speeding down an open road on a motorbike", "a fast chase through city streets", "a long road trip along a highway", "a motorcycle weaving through traffic"],
         headline=dict(weekday="Beat the traffic.", weekend="Ride the long way round."),
         cta=dict(young="Ride together", older="Comfort on every ride"),
         acc=(240, 170, 20), scene="road", art="motorbike"),
     # Sci-Fi & Fantasy
-    "vr": dict(brand="NOVA VR", what="VR headset", row="intellectual_explorer", price="€399",
-        description="a virtual reality headset for exploring fantasy and science fiction worlds",
+    "vr": dict(brand="ORBYX VR", what="VR headset", row="intellectual_explorer", price="€399",
+        description="a virtual reality headset that lets you step into fantasy and science-fiction worlds",
         scenes=["a person exploring an imaginary virtual world", "a futuristic city full of advanced technology", "a hero stepping into a strange fantasy realm", "people wearing headsets in a high-tech lab"],
         headline=dict(weekday="Another world in five minutes.", weekend="Get lost in new worlds all weekend."),
         cta=dict(young="Play together", older="Crystal-clear immersion"),
         acc=(140, 90, 255), scene="portal", art="headset"),
-    "console": dict(brand="PIXELFORGE", what="video game console", row="intellectual_explorer", price="€449",
-        description="a video game console for fantasy adventures and space battles",
-        scenes=["a battle with spaceships and laser fire", "a hero fighting monsters on a quest", "friends playing video games together on a sofa", "robots and soldiers fighting in a futuristic arena"],
+    "console": dict(brand="KORVEX", what="games console", row="intellectual_explorer", price="€449",
+        description="a games console for science-fiction adventures: build machines, pilot giant robots and play as a team",
+        scenes=["friends in a cluttered workshop cheering as a giant robot powers up", "a team counting down to switch on a huge glowing machine", "a player exploring the halls of an enormous machine", "robots and soldiers in a futuristic battle"],
         headline=dict(weekday="Jump in for a quick quest.", weekend="Epic quests, all weekend long."),
         cta=dict(young="Play with friends", older="Stunning 4K worlds"),
-        acc=(0, 200, 230), scene="neon_city", art="console"),
-    "animation": dict(brand="MORPHSTUDIO", what="3D animation software", row="intellectual_explorer", price="€19 a month",
-        description="3D animation software for creating animated films, dragons and fantasy worlds",
+        acc=(0, 200, 230), scene="machine_hall", art="console"),
+    "animation": dict(brand="FRAMEFOLK", what="3D animation software", row="intellectual_explorer", price="€19 a month",
+        description="3D animation software for making your own animated films, from characters and creatures to whole fantasy worlds",
         scenes=["an artist drawing characters and creatures", "a dragon flying over a fantasy landscape", "a team making a film in a creative studio", "a magical world full of imaginary creatures"],
         headline=dict(weekday="Render a scene in minutes.", weekend="Build a whole world, frame by frame."),
         cta=dict(young="Create with your crew", older="Studio-grade tools"),
         acc=(60, 210, 140), scene="fantasy_hills", art="laptop"),
-    "planetarium": dict(brand="STARDOME", what="planetarium tickets", row="intellectual_explorer", price="€14",
-        description="planetarium shows about space, planets, weather and science",
+    "planetarium": dict(brand="SKYVAULT PLANETARIUM", what="planetarium tickets", row="intellectual_explorer", price="€14",
+        description="planetarium shows about space, the planets and the science of the weather",
         scenes=["stars, planets and galaxies seen from space", "astronauts and a spacecraft in orbit", "scientists studying the sky through a telescope", "a lesson about the solar system and the weather"],
         headline=dict(weekday="A one-hour trip through space.", weekend="A whole evening among the stars."),
         cta=dict(young="Bring your friends", older="Reserved seating"),
         acc=(70, 120, 240), scene="observatory", art="planet"),
     # Comedy & Family
-    "resort": dict(brand="SUNNY COVE", what="family holiday resort", row="content_chameleon", price="from €89 a night",
-        description="a family holiday resort with beaches, pools, games and fun for children",
+    "resort": dict(brand="BRIGHTSANDS", what="family holiday resort", row="content_chameleon", price="from €89 a night",
+        description="a family holiday resort by the sea, with pools, games and a kids' club",
         scenes=["a family relaxing on a sunny beach", "children playing in a swimming pool", "a holiday hotel with games and entertainment", "parents and kids having fun on vacation"],
         headline=dict(weekday="A short break by the sea.", weekend="Long sunny days for the whole family."),
         cta=dict(young="Fun for the whole crew", older="Relax in comfort"),
         acc=(250, 150, 40), scene="beach", art="umbrella"),
-    "toys": dict(brand="WIGGLE & CO", what="children's toys", row="content_chameleon", price="from €19",
-        description="playful children's toys, plush animals and games for family fun",
+    "toys": dict(brand="TUMBLEBUN", what="children's toys", row="content_chameleon", price="from €19",
+        description="toys, cuddly animals and games for children and the whole family",
         scenes=["children playing with toys at home", "a cuddly animal and its friends having fun", "a family playing games together", "kids laughing in a playroom"],
         headline=dict(weekday="Ten minutes of giggles.", weekend="Hours of play together."),
         cta=dict(young="Play together", older="Made to last"),
         acc=(250, 90, 140), scene="playroom", art="plush"),
-    "theatre": dict(brand="STAGELIGHT", what="theatre & comedy show tickets", row="content_chameleon", price="from €25",
-        description="theatre and comedy show tickets for musicals and laugh-out-loud stage comedy",
+    "theatre": dict(brand="FOOTLIGHT ROW", what="theatre and comedy tickets", row="content_chameleon", price="from €25",
+        description="tickets for stage comedies, musicals and plays",
         scenes=["actors performing on a stage in front of an audience", "a comedy scene that makes the audience laugh", "singers and dancers in a musical", "a fast-talking duo trading jokes and wisecracks"],
         headline=dict(weekday="One hour of non-stop laughs.", weekend="A whole night of comedy."),
         cta=dict(young="Group seats", older="Best seats in the house"),
         acc=(220, 40, 60), scene="stage", art="tickets"),
     # Crime & Drama
-    "podcast": dict(brand="COLD CASE FILES", what="true-crime podcast", row="investigative_viewer", price="€4.99 a month",
-        description="a true-crime podcast about detectives, unsolved cases and mysteries",
-        scenes=["detectives investigating a murder", "a mysterious unsolved crime", "police questioning a suspect", "someone listening to a gripping story late at night"],
-        headline=dict(weekday="One case per commute.", weekend="Binge a whole case this weekend."),
+    "podcast": dict(brand="NIGHT MILES", what="true-crime podcast", row="investigative_viewer", price="€4.99 a month",
+        description="a true-crime podcast for long drives and late nights: real stories of strangers, chance meetings and deception",
+        scenes=["a driver listening to a story on a lonely highway at night", "two strangers talking at a roadside diner counter", "a hitchhiker climbing into a passing car", "a detective piecing a case together"],
+        headline=dict(weekday="One case per commute.", weekend="A whole case for the long drive."),
         cta=dict(young="Listen with friends", older="Ad-free episodes"),
-        acc=(200, 50, 50), scene="rain_street", art="phone_audio"),
-    "classic_car": dict(brand="ROADSTER CLASSICS", what="classic car rental", row="investigative_viewer", price="from €89 a day",
-        description="classic car rental for vintage cars on long roads and city drives",
+        acc=(200, 50, 50), scene="diner", art="phone_audio"),
+    "classic_car": dict(brand="CHROMELINE CLASSICS", what="classic car hire", row="investigative_viewer", price="from €89 a day",
+        description="classic car hire: vintage cars for road trips and city drives",
         scenes=["a vintage car driving along a long road", "an elegant old car parked on a city street", "a road trip in an open-top car", "a car chase through town"],
         headline=dict(weekday="Make the commute a classic.", weekend="Take the long road."),
         cta=dict(young="Road trip with friends", older="Chauffeur-ready classics"),
         acc=(200, 150, 60), scene="highway", art="car"),
-    "newspaper": dict(brand="THE DAILY LEDGER", what="newspaper subscription", row="investigative_viewer", price="€9.99 a month",
-        description="a newspaper subscription with investigative journalism, headlines and crime reporting",
+    "newspaper": dict(brand="THE INKWRIGHT", what="newspaper subscription", row="investigative_viewer", price="€9.99 a month",
+        description="a newspaper subscription with investigative journalism that follows the money and exposes wrongdoing",
         scenes=["a reporter chasing a big story in a newsroom", "a headline on the front page of a newspaper", "journalists exposing a crime", "people reading the news over breakfast"],
         headline=dict(weekday="The day's stories in ten minutes.", weekend="Long reads for slow mornings."),
         cta=dict(young="Join the readers' club", older="Print and digital"),
@@ -486,6 +486,165 @@ def scene_skyline(w, h, dp, acc):
     return img
 
 
+def scene_cove(w, h, dp, acc):
+    """A rocky cove with a sea-cave mouth and a tall ship at anchor."""
+    img = sky(w, h, dp, warm=True); d = ImageDraw.Draw(img, "RGBA")
+    horizon = int(h * 0.56)
+    sea = vgrad(w, h - horizon, lit((40, 120, 170), dp), lit((12, 60, 100), dp))
+    img.paste(sea, (0, horizon)); d = ImageDraw.Draw(img, "RGBA")
+    # tall ship on the horizon: hull, three masts, square sails
+    sx, sy = int(w * 0.62), horizon + 8
+    d.polygon([(sx - 120, sy - 20), (sx + 120, sy - 20), (sx + 95, sy + 12), (sx - 95, sy + 12)], fill=lit((70, 45, 30), dp))
+    for k, mx in enumerate((sx - 70, sx, sx + 70)):
+        top = sy - 200 + abs(k - 1) * 30
+        d.line([(mx, sy - 20), (mx, top)], fill=lit((60, 40, 30), dp), width=5)
+        for j in range(3):
+            y0 = top + 18 + j * 52
+            d.polygon([(mx - 40 + j * 3, y0), (mx + 40 - j * 3, y0), (mx + 34, y0 + 40), (mx - 34, y0 + 40)],
+                      fill=lit((240, 232, 210), dp))
+    # cliffs left and right, with a dark cave mouth in the left cliff
+    rock, rock2 = lit((120, 100, 85), dp), lit((90, 75, 65), dp)
+    d.polygon([(0, int(h * 0.12)), (int(w * 0.16), int(h * 0.2)), (int(w * 0.3), int(h * 0.42)), (int(w * 0.38), h), (0, h)], fill=rock)
+    d.polygon([(0, int(h * 0.3)), (int(w * 0.22), int(h * 0.44)), (int(w * 0.3), h), (0, h)], fill=rock2)
+    d.ellipse([(int(w * 0.04), int(h * 0.3)), (int(w * 0.2), int(h * 0.6))], fill=(18, 16, 20, 255))
+    d.polygon([(w, int(h * 0.26)), (int(w * 0.86), int(h * 0.34)), (int(w * 0.8), int(h * 0.6)), (int(w * 0.78), h), (w, h)], fill=rock)
+    # sandy beach in the cove and the tide line
+    d.polygon([(int(w * 0.28), h), (int(w * 0.4), int(h * 0.8)), (int(w * 0.7), int(h * 0.78)), (int(w * 0.82), h)], fill=lit((225, 200, 150), dp))
+    d.line([(int(w * 0.38), int(h * 0.81)), (int(w * 0.72), int(h * 0.79))], fill=(255, 255, 255, 120), width=4)
+    # rowing boat drawn up on the sand, and a lantern glow in the cave at night
+    d.polygon([(int(w * 0.5), int(h * 0.86)), (int(w * 0.62), int(h * 0.86)), (int(w * 0.6), int(h * 0.9)), (int(w * 0.52), int(h * 0.9))], fill=lit((110, 70, 40), dp))
+    if dp == "night":
+        cx, cy = int(w * 0.12), int(h * 0.5)
+        for r, a in ((70, 30), (40, 60), (12, 255)):
+            d.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=(255, 200, 110, a))
+    for y in range(horizon + 14, int(h * 0.78), 18):
+        for x in range(int(w * 0.36) + (y * 7) % 60, int(w * 0.8), 90):
+            d.line([(x, y), (x + 36, y)], fill=(255, 255, 255, 50 if dp == "day" else 25), width=2)
+    return img
+
+
+def scene_ballpark(w, h, dp, acc):
+    """A ball field in a neighbourhood park, houses behind, a bike against the fence."""
+    img = sky(w, h, dp); d = ImageDraw.Draw(img, "RGBA")
+    # houses along the back of the park
+    rnd = random.Random(23); x = -20
+    while x < w:
+        bw, bh = rnd.randrange(110, 170), rnd.randrange(80, 120)
+        base = int(h * 0.52)
+        wall = lit(rnd.choice([(230, 210, 180), (200, 170, 150), (210, 220, 230)]), dp)
+        d.rectangle([(x, base - bh), (x + bw, base)], fill=wall)
+        d.polygon([(x - 8, base - bh), (x + bw // 2, base - bh - 50), (x + bw + 8, base - bh)], fill=lit((150, 70, 60), dp))
+        window_lights(d, x, base - bh, x + bw, base, dp, x)
+        x += bw + 30
+    for tx in range(40, w, 170):  # trees
+        d.ellipse([(tx - 50, int(h * 0.36)), (tx + 50, int(h * 0.54))], fill=lit((60, 120, 60), dp))
+    field = vgrad(w, h - int(h * 0.54), lit((90, 170, 80), dp), lit((60, 130, 55), dp))
+    img.paste(field, (0, int(h * 0.54))); d = ImageDraw.Draw(img, "RGBA")
+    # infield diamond with bases
+    cx, cy = int(w * 0.5), int(h * 0.8)
+    dia = [(cx, cy - 130), (cx + 240, cy), (cx, cy + 130), (cx - 240, cy)]
+    d.polygon(dia, fill=lit((200, 150, 100), dp))
+    d.polygon([(cx, cy - 90), (cx + 165, cy), (cx, cy + 90), (cx - 165, cy)], fill=lit((80, 160, 75), dp))
+    for bx, by in dia:
+        d.rectangle([(bx - 10, by - 7), (bx + 10, by + 7)], fill=(250, 250, 250, 255))
+    # chain-link fence
+    fy0, fy1 = int(h * 0.5), int(h * 0.6)
+    for fx in range(0, w, 16):
+        d.line([(fx, fy0), (fx + 10, fy1)], fill=(180, 180, 190, 90), width=1)
+        d.line([(fx + 10, fy0), (fx, fy1)], fill=(180, 180, 190, 90), width=1)
+    d.line([(0, fy0), (w, fy0)], fill=lit((150, 150, 160), dp), width=4)
+    # bicycle leaning on the fence
+    bx, by = int(w * 0.14), int(h * 0.6)
+    col = (*lit(acc, dp), 255)
+    for wx in (bx - 45, bx + 45):
+        d.ellipse([(wx - 34, by - 34), (wx + 34, by + 34)], outline=(30, 30, 34, 255), width=6)
+    d.line([(bx - 45, by), (bx - 5, by - 40), (bx + 30, by - 40), (bx + 45, by)], fill=col, width=7)
+    d.line([(bx - 5, by - 40), (bx + 5, by), (bx - 45, by)], fill=col, width=7)
+    d.line([(bx + 30, by - 40), (bx + 36, by - 58)], fill=(30, 30, 34, 255), width=5)
+    if dp == "night":
+        for lx in (int(w * 0.08), int(w * 0.92)):
+            d.rectangle([(lx - 4, int(h * 0.2)), (lx + 4, int(h * 0.55))], fill=(70, 70, 80))
+            d.polygon([(lx - 30, int(h * 0.2)), (lx + 30, int(h * 0.2)), (lx + 220, h), (lx - 220, h)], fill=(255, 255, 220, 28))
+    return img
+
+
+def scene_machine_hall(w, h, dp, acc):
+    """A dark machine hall: pipes, cables, gantries and a giant glowing ring."""
+    top, bottom = ((50, 56, 70), (24, 26, 34)) if dp == "day" else ((14, 14, 24), (6, 6, 12))
+    img = vgrad(w, h, top, bottom); d = ImageDraw.Draw(img, "RGBA")
+    # high windows let in daylight by day; dark by night
+    for k in range(6):
+        x = int(w * (0.08 + 0.16 * k))
+        d.rectangle([(x, int(h * 0.04)), (x + 70, int(h * 0.2))], fill=(170, 200, 230, 120) if dp == "day" else (40, 50, 80, 120))
+    # vertical pipes and horizontal ducts
+    for k, x in enumerate(range(30, w, 120)):
+        d.rectangle([(x, 0), (x + 26, h)], fill=(*shade(top, 1.4 + 0.1 * (k % 3)), 255))
+    for y in (int(h * 0.26), int(h * 0.3)):
+        d.rectangle([(0, y), (w, y + 18)], fill=(*shade(top, 1.7), 255))
+    # glowing ring machine in the centre
+    cx, cy, r = int(w * 0.6), int(h * 0.55), int(h * 0.3)
+    glow = mix(acc, (255, 255, 255), 0.25)
+    for rr, a in ((r + 90, 25), (r + 50, 45), (r + 20, 80)):
+        d.ellipse([(cx - rr, cy - rr), (cx + rr, cy + rr)], fill=(*glow, a))
+    d.ellipse([(cx - r, cy - r), (cx + r, cy + r)], outline=(*shade(top, 2.2), 255), width=46)
+    d.ellipse([(cx - r + 18, cy - r + 18), (cx + r - 18, cy + r - 18)], outline=(*glow, 255), width=12)
+    for k in range(12):  # bolts around the ring
+        a = k * math.pi / 6
+        bx, by = cx + int(math.cos(a) * r), cy + int(math.sin(a) * r)
+        d.ellipse([(bx - 9, by - 9), (bx + 9, by + 9)], fill=(*glow, 255))
+    # cables hanging from the ceiling to the ring
+    for k in range(5):
+        x0 = int(w * (0.1 + 0.18 * k))
+        d.line([(x0, 0), ((x0 + cx) // 2, int(h * 0.35)), (cx + (k - 2) * 60, cy - r)], fill=(10, 10, 14, 255), width=6)
+    # gantry floor with railing
+    gy = int(h * 0.86)
+    d.rectangle([(0, gy), (w, h)], fill=(*shade(top, 0.8), 255))
+    d.line([(0, gy - 50), (w, gy - 50)], fill=(*shade(top, 2.0), 255), width=6)
+    for x in range(0, w, 60):
+        d.line([(x, gy - 50), (x, gy)], fill=(*shade(top, 2.0), 255), width=4)
+    return img
+
+
+def scene_diner(w, h, dp, acc):
+    """A roadside diner with a neon sign, a parked car and the open road."""
+    img = sky(w, h, dp, warm=True); d = ImageDraw.Draw(img, "RGBA")
+    ridge(d, w, h, h * 0.6, 60, lit((170, 130, 100), dp), 71, 140)
+    d.rectangle([(0, int(h * 0.64)), (w, h)], fill=lit((185, 160, 115), dp))
+    # road across the foreground
+    d.rectangle([(0, int(h * 0.86)), (w, h)], fill=lit((60, 60, 66), dp))
+    for x in range(0, w, 120):
+        d.rectangle([(x, int(h * 0.92)), (x + 60, int(h * 0.93))], fill=(240, 220, 120, 220))
+    # diner: long low building with a rounded end and a row of windows
+    x0, x1, y0, y1 = int(w * 0.12), int(w * 0.7), int(h * 0.5), int(h * 0.78)
+    d.rounded_rectangle([(x0, y0), (x1, y1)], 40, fill=lit((215, 220, 225), dp))
+    d.rectangle([(x0, y0 + 20), (x1, y0 + 40)], fill=(*lit(acc, dp), 255))
+    win = (255, 220, 140, 255) if dp == "night" else (120, 160, 190, 255)
+    for x in range(x0 + 30, x1 - 60, 70):
+        d.rectangle([(x, y0 + 60), (x + 52, y0 + 120)], fill=win)
+    d.rectangle([(x1 - 50, y0 + 55), (x1 - 15, y1)], fill=lit((120, 80, 60), dp))  # door
+    # neon sign on a pole
+    px = int(w * 0.42)
+    d.rectangle([(px - 4, int(h * 0.38)), (px + 4, int(h * 0.5))], fill=lit((90, 90, 100), dp))
+    sign = [(px - 110, int(h * 0.24)), (px + 110, int(h * 0.38))]
+    neon = (*mix(acc, (255, 255, 255), 0.3), 255)
+    if dp == "night":
+        d.rounded_rectangle([(sign[0][0] - 20, sign[0][1] - 20), (sign[1][0] + 20, sign[1][1] + 20)], 30, fill=(*acc, 60))
+    d.rounded_rectangle(sign, 18, fill=lit((40, 40, 50), dp), outline=neon, width=6)
+    d.text(((sign[0][0] + sign[1][0]) // 2, (sign[0][1] + sign[1][1]) // 2), "DINER", font=font(46, "heavy"),
+           fill=neon if dp == "night" else (*acc, 255), anchor="mm")
+    # car parked outside, headlights on at night
+    cx, cy = int(w * 0.3), int(h * 0.84)
+    body = lit((150, 40, 40), dp)
+    d.rounded_rectangle([(cx - 120, cy - 50), (cx + 120, cy)], 20, fill=body)
+    d.rounded_rectangle([(cx - 70, cy - 90), (cx + 50, cy - 45)], 18, fill=body)
+    d.rectangle([(cx - 58, cy - 82), (cx + 38, cy - 52)], fill=win)
+    for wx in (cx - 70, cx + 70):
+        d.ellipse([(wx - 26, cy - 26), (wx + 26, cy + 26)], fill=(25, 25, 28, 255))
+    if dp == "night":
+        d.polygon([(cx + 120, cy - 34), (cx + 420, cy - 70), (cx + 420, cy + 10)], fill=(255, 245, 200, 50))
+    return img
+
+
 SCENES = {name[6:]: fn for name, fn in globals().items() if name.startswith("scene_")}
 
 
@@ -672,7 +831,7 @@ def art_newspaper(acc):
     img = _canvas()
     p = Image.new("RGBA", (520, 640), (0, 0, 0, 0)); pd = ImageDraw.Draw(p)
     pd.rectangle([(0, 0), (520, 640)], fill=(246, 242, 230, 255))
-    pd.text((30, 24), "THE DAILY LEDGER", fill=(20, 20, 20, 255), font=font(40, "heavy"))
+    pd.text((30, 24), "THE INKWRIGHT", fill=(20, 20, 20, 255), font=font(40, "heavy"))
     pd.line([(30, 84), (490, 84)], fill=(20, 20, 20, 255), width=4)
     pd.text((30, 100), "CITY CASE", fill=(20, 20, 20, 255), font=font(64, "heavy"))
     pd.text((30, 172), "REOPENED", fill=(20, 20, 20, 255), font=font(64, "heavy"))

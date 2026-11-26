@@ -128,16 +128,31 @@ One forced 15-second mid-roll per session, as in Experiment 1's A2. What varies 
 
 **Flow.** The first questionnaire adds the two viewing-habit questions and a cognitive-orientation page (need for cognition, scepticism, susceptibility to persuasion). When it is complete, before the catalogue opens, the server computes the profile key and the orientation group (elaboration high/low × persuasion high/low, from z-scores against constants in `exp2.orientation`) and assigns the cell by balanced minimisation **within the orientation group**, so every group gets matched, mismatched and generic in equal shares. *Matched* style fits the orientation (high elaboration: long, detailed prose; low: short bullets; high persuasion: persuasive; low: decision support); *mismatched* flips both dimensions; *generic* is a plain middle style. When a clip is opened, the server picks the ad version and builds the explanation text from `config/explanations.json`, and logs everything on the session. The questionnaire after the video adds explanation quality (not B0), fit to "people like me", perceived surveillance and two manipulation checks.
 
-**Ads.** Experiment 2 has its own ads: 14 fictitious products, 2–4 per catalogue row, each laid out like a real video ad (illustrated scene, the row's genre words in the first 2 seconds, product with a headline, end card with logo, price and call to action). Each comes in 8 versions, one per profile key (`ad_x2_<product>__<age>_<day>_<daypart>`): age changes the call to action, weekday/weekend the headline, daytime/evening the whole scene; none names the answer. They are built by `scripts/generate_ads_exp2.py`.
+**Ads.** Experiment 2 has its own ads: 14 fictitious products, 3–4 per catalogue row, each laid out like a real video ad (illustrated scene, the row's genre words in the first 2 seconds, product with a headline, end card with logo, price and call to action).
 
-**Which product a clip gets** is decided live when the clip is opened, from how well each product in the clip's row fits the clip's scene (the 60 s before the break), in two ways:
+| Row | Products (brand — product) |
+|---|---|
+| Action & Thrills | CRAGWELL — outdoor and climbing gear · CAPSTAN VOYAGES — tall-ship sailing trips · KESTRA SPORTS — sports equipment · TORVANO — motorbikes |
+| Sci-Fi & Fantasy | ORBYX VR — VR headset · KORVEX — games console · FRAMEFOLK — 3D animation software · SKYVAULT PLANETARIUM — planetarium tickets |
+| Comedy & Family | BRIGHTSANDS — family holiday resort · TUMBLEBUN — children's toys · FOOTLIGHT ROW — theatre and comedy tickets |
+| Crime & Drama | NIGHT MILES — true-crime podcast · CHROMELINE CLASSICS — classic car hire · THE INKWRIGHT — newspaper subscription |
 
-- *caption*: a local vision–language model (Qwen3-VL 8B) describes what happens in frames of the scene, without colours or film style, and those descriptions are compared with the product's description and four example scenes (text embeddings, Qwen3-Embedding). This compares content, so a black-and-white or animated film is not matched on its look.
-- *image*: the frames themselves are compared with the same product texts (image–text embeddings, SigLIP 2).
+Each product comes in 8 versions, one per profile key (`ad_x2_<product>__<age>_<day>_<daypart>`, 112 videos): age (18–34 / 35 or older) changes the call to action, weekday/weekend the headline, daytime/evening the whole scene; none names the answer. They are built by `scripts/generate_ads_exp2.py`, where each product also has the description and four example scenes used for matching.
 
-Each product's similarity is turned into a z-score against its own mean and SD over all clips, so a product that is close to every clip does not win everywhere; the two spaces are averaged (`exp2.selection.spaces`), and the product is drawn with probability ∝ exp(score / `temperature`), so near-ties split about evenly and clear winners almost always win. The vectors and calibration are precomputed in `config/exp2_embeddings.json` by `scripts/exp2_match.py`, so the study server needs no model; every score, per space, and every probability is logged with the session. The models run locally through Ollama; the frame descriptions, embeddings and a manifest for replication are saved per run in `data/embeddings/`.
+**Which ad a participant sees** is decided in two steps when they open a clip:
 
-**Still placeholders:** the orientation items and their constants, all explanation texts (`"draft": true`), the ad wording and products (including the scenes used for matching), the selection weights and temperature, the surveillance scale, and the target per cell (32). Exp 2 test steps are in [TESTING.md](TESTING.md).
+1. *Product, from the clip.* Among the products in the clip's row, each is scored by how well it fits the clip's scene (the 60 s before the break at 240 s), in two ways:
+   - *caption*: a local vision–language model (Qwen3-VL 8B) describes the scene, without colours or film style: one sentence per frame (every 6 s; title cards and text-only frames are dropped) and one description of the whole scene with its themes; optionally the dialogue, transcribed with Whisper, is given to it as context. These texts are compared with the product's description and example scenes (text embeddings, Qwen3-Embedding). This compares content, so a black-and-white or animated film is not matched on its look.
+   - *image*: the frames themselves (every 3 s) are compared with the same product texts (image–text embeddings, SigLIP 2).
+
+   Each product's similarity is turned into a z-score against its own mean and SD over all clips, so a product that is close to every clip does not win everywhere; the two spaces are averaged (`exp2.selection.spaces`), and the product is drawn with probability ∝ exp(score / `temperature`), so near-ties split about evenly and clear winners almost always win.
+2. *Version, from the questionnaire.* The three profile answers (age, mostly weekdays or weekends, daytime or evening) pick that product's version. If an answer is missing, any version of the product is shown and the session is flagged `ad_fallback`.
+
+The vectors and calibration are precomputed in `config/exp2_embeddings.json` by `scripts/exp2_match.py`, so the study server needs no model; every score, per space, every probability and the profile key are logged with the session. The models run locally (Ollama, Hugging Face, Whisper); the descriptions, transcripts, embeddings and a manifest for replication are saved per run in `data/embeddings/`. The live file comes from run `exp2_match_v4`: the clip side of v3 (frame and scene descriptions plus dialogue) matched against the current product texts.
+
+**Caveat on the fit.** The products' example scenes were written knowing the clips, so the model's fit is not independent evidence that an ad fits its clip; that comes from the human ratings in the pilot (`pilot/exp2_fit_pairs.csv`).
+
+**Still placeholders:** the orientation items and their constants, all explanation texts (`"draft": true`), the ad wording and products (including the scenes used for matching, see the caveat above), the selection weights and temperature, the surveillance scale, and the target per cell (32). Exp 2 test steps are in [TESTING.md](TESTING.md).
 
 ---
 
@@ -283,7 +298,8 @@ avod-lab/
 ├── pilot/                      Survey-code maps for the ad-relevance pilots
 ├── config/
 │   ├── experiment.json         Conditions, catalogue, study settings (incl. the exp2 block)
-│   ├── ad_library.json         The 16 Exp 1 ads and the 32 Exp 2 versions
+│   ├── exp2_embeddings.json    Exp 2 clip and product vectors for the live product choice
+│   ├── ad_library.json         The 16 Exp 1 ads and the 112 Exp 2 versions
 │   └── explanations.json       Exp 2 explanation texts (drafts)
 ├── static/
 │   ├── app.js                  Session, view routing, surveys around the video
@@ -296,11 +312,12 @@ avod-lab/
 ├── templates/                  index.html (participant), admin.html, session.html
 └── scripts/
     ├── generate_ads_v3.py      Builds the 16 Exp 1 ads (with ad_audio.py)
-    ├── generate_ads_exp2.py    Builds the 32 Exp 2 versions (draft wording); --update-library switches them in
+    ├── generate_ads_exp2.py    Builds the 112 Exp 2 versions (14 products × 8; draft wording); --update-library switches them in
     ├── download_all.py         Downloads content videos
     ├── trim_content.py         Makes the 8-min copies
     ├── download_posters.py     Rebuilds thumbnails
     ├── check_pilot.py          Checks an ad-relevance pilot export against the selection logic
+    ├── exp2_match.py           Builds config/exp2_embeddings.json: scene descriptions, embeddings, calibration (requirements-embeddings.txt)
     ├── scene_embeddings.py     Offline clip–ad fit, scene words and saved embeddings for Exp 2 (requirements-embeddings.txt)
     └── purge_sessions.py       Deletes test or all sessions
 ```
