@@ -1,0 +1,881 @@
+{
+  "model": {
+    "backend": "ollama",
+    "model": "qwen3-vl:8b-instruct",
+    "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+    "details": {
+      "parent_model": "dhiltgen/qwen3-vl:8b-instruct-q4_K_M-llamacpp",
+      "format": "gguf",
+      "family": "qwen3vl",
+      "families": [
+        "qwen3vl",
+        "clip"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 4096,
+      "runner": "llamacpp"
+    }
+  },
+  "prompt": "This is one frame from a film. In one sentence, describe the main action: who is there, what they are doing and where, and name the situation in plain words (for example a police interrogation, a baseball practice, a family meal). Leave out background details. Do not mention colours, whether the image is black-and-white, animated or computer-generated, the camera or the image quality, and do not guess the film's title. If the frame is blank or shows only text, a title card, a calendar page or credits, answer exactly: NONE",
+  "seed": 7,
+  "scene_prompt": "These {n} frames come from one film, in order, and cover the minute before an advertising break.{dialogue} Describe the scene as a whole in two or three sentences: what situation it is, what the people or characters are doing, and where. Then write one line starting with 'Themes:' that lists up to six activities, objects or topics the scene is about, in plain words. Describe the content only: do not mention colours, black-and-white, animation, the camera, the image quality or the film's title.",
+  "clips": {
+    "big_buck_bunny": {
+      "frames": [
+        {
+          "time_sec": 180.017,
+          "text": "A large rabbit is balancing an acorn on its head while standing in a field."
+        },
+        {
+          "time_sec": 186.017,
+          "text": "A squirrel, a fox, and a mouse are gathered near a tree, with the squirrel looking angry and the fox appearing to shout at the mouse who is holding an acorn."
+        },
+        {
+          "time_sec": 192.017,
+          "text": "A squirrel is glaring angrily at a butterfly perched on a rock."
+        },
+        {
+          "time_sec": 198.017,
+          "text": "A squirrel is excitedly reaching toward a butterfly perched on a rock."
+        },
+        {
+          "time_sec": 204.017,
+          "text": "A large rabbit is gesturing with both hands while speaking, standing in a grassy field."
+        },
+        {
+          "time_sec": 210.017,
+          "text": "A large rabbit stands in a field, hands clasped together, looking thoughtful or concerned."
+        },
+        {
+          "time_sec": 216.017,
+          "text": "A small creature with wings is crouching in tall grass, looking toward something off-screen."
+        },
+        {
+          "time_sec": 222.017,
+          "text": "A small creature with wings is standing and looking up at a larger, angry-looking animal who is leaning in close, appearing to confront it."
+        },
+        {
+          "time_sec": 228.017,
+          "text": "A large rabbit stands in a field, looking surprised as fruit and nuts scatter around it."
+        },
+        {
+          "time_sec": 234.017,
+          "text": "A large rabbit is standing in a field, looking up at a tree."
+        }
+      ],
+      "scene": "A large, startled rabbit stands in a grassy field, reacting to a group of small animals\u2014squirrels, a mouse, and a bird\u2014gathered near a tree, all appearing to be in a state of excitement or mischief. The rabbit\u2019s expressions shift from annoyance to shock as the animals move around him, suggesting a chaotic or playful confrontation is unfolding.\n\nThemes: rabbit, squirrels, mouse, bird, acorn, field"
+    },
+    "blood_on_sun": {
+      "frames": [
+        {
+          "time_sec": 180.006,
+          "text": "A man in a suit stands at a desk in an office while a uniformed officer stands nearby."
+        },
+        {
+          "time_sec": 186.006,
+          "text": "Three men are standing in an office, with one man handing documents to another while a uniformed officer observes."
+        },
+        {
+          "time_sec": 192.006,
+          "text": "Three men are standing around a desk in an office, with one man holding and showing papers to the other two."
+        },
+        {
+          "time_sec": 198.006,
+          "text": "A man in a suit is reading a newspaper while seated indoors."
+        },
+        {
+          "time_sec": 204.006,
+          "text": "Three men are standing in an office, with one man in uniform and two men in suits, appearing to be in a discussion or confrontation."
+        },
+        {
+          "time_sec": 210.006,
+          "text": "Three men are standing in an office, with one man in uniform and two men in suits, appearing to be in a serious conversation or discussion."
+        },
+        {
+          "time_sec": 216.006,
+          "text": "Three men are standing in an office, with one man in uniform facing two other men who appear to be in a discussion or confrontation."
+        },
+        {
+          "time_sec": 222.006,
+          "text": "Three men are standing around a desk in an office, with one man speaking animatedly to the other two."
+        },
+        {
+          "time_sec": 228.006,
+          "text": "A man in a suit is interacting with a counter while a uniformed officer stands nearby, likely in a bank or similar official setting."
+        },
+        {
+          "time_sec": 234.006,
+          "text": "A man in a suit is speaking loudly to a woman in an office while another man looks on."
+        }
+      ],
+      "scene": "In an office with a view of a street with Chinese characters, a man in a suit hands a document to another man who reads it with a smile, while a uniformed officer stands by. The man in the suit then gestures and speaks animatedly to the other two men before exiting the room, where a woman is seen in the background.  \nThemes: document exchange, office conversation, uniformed officer, reading, speaking, exiting a room"
+    },
+    "captain_kidd": {
+      "frames": [
+        {
+          "time_sec": 180.023,
+          "text": "A man is standing in a dimly lit room, leaning over a table with a lamp, while another person sits nearby."
+        },
+        {
+          "time_sec": 186.023,
+          "text": "A group of men are gathered around a bench in a dimly lit cave, with one man leaning over it while others stand nearby."
+        },
+        {
+          "time_sec": 192.023,
+          "text": "A group of men are gathered in a dimly lit outdoor setting, with one man appearing to be in distress or being restrained by others."
+        },
+        {
+          "time_sec": 198.023,
+          "text": "A group of people are digging in a dark outdoor area, with one person holding a shovel and another standing nearby."
+        },
+        {
+          "time_sec": 204.023,
+          "text": "A group of people are gathered around a seated individual in a dimly lit cave-like setting, with one person standing and holding a lantern while others observe."
+        },
+        {
+          "time_sec": 210.023,
+          "text": "A group of men are gathered in a cave, examining ancient rock carvings."
+        },
+        {
+          "time_sec": 216.023,
+          "text": "A man in a suit and hat stands inside a cave, holding a lantern and looking around cautiously."
+        },
+        {
+          "time_sec": 222.023,
+          "text": "Two men are having a conversation outdoors at night."
+        },
+        {
+          "time_sec": 228.023,
+          "text": "A man in a hat and ornate clothing stands in a dimly lit room, looking upward with a serious expression."
+        },
+        {
+          "time_sec": 234.023,
+          "text": "Three men are gathered in a dimly lit cave, with one man speaking to the other two."
+        }
+      ],
+      "scene": "A group of men, some in rugged attire and others in more formal wear, are gathered inside a dimly lit cave. They are engaged in various activities\u2014digging, examining the rocky walls with painted markings, and conversing\u2014suggesting they are searching for something or exploring the cavern\u2019s secrets.  \nThemes: digging, exploring, examining markings, conversing, treasure hunting, cave exploration"
+    },
+    "detour_1945": {
+      "frames": [
+        {
+          "time_sec": 180.052,
+          "text": "Two men are sitting at a counter in a diner, one drinking from a cup while the other holds a cup and looks down."
+        },
+        {
+          "time_sec": 186.052,
+          "text": "Two men are seated at a counter in a diner, one looking down while the other is focused on something in front of him."
+        },
+        {
+          "time_sec": 192.052,
+          "text": "A man in a hat sits at a counter while another man leans over the bar, speaking to him in a diner."
+        },
+        {
+          "time_sec": 198.052,
+          "text": "Two men are seated at a table in a diner, one looking forward while the other leans over, seemingly reading or writing something on a menu."
+        },
+        {
+          "time_sec": 204.052,
+          "text": "Two men are seated at a table in a diner, engaged in a conversation."
+        },
+        {
+          "time_sec": 210.052,
+          "text": "Two men are seated at a table in a diner, engaged in a conversation."
+        },
+        {
+          "time_sec": 216.052,
+          "text": "Two men are seated at a table in a diner, engaged in a serious conversation."
+        },
+        {
+          "time_sec": 222.052,
+          "text": "A man in a hat sits at a counter while another man in a cap handles something small in front of him, likely a transaction or service at a diner or shop."
+        },
+        {
+          "time_sec": 228.052,
+          "text": "A man in a hat sits at a counter while a woman serves him, and another man stands nearby in a diner."
+        },
+        {
+          "time_sec": 234.052,
+          "text": "A man sits at a counter drinking while another man stands nearby, and a woman and an older man stand at the counter talking."
+        }
+      ],
+      "scene": "In a dimly lit diner, a man in a fedora sits at the counter, while another man in a cap sips coffee and then leans in to talk to him, gesturing with his hands as they converse. A waitress approaches the counter, and the man in the cap stands to interact with her. The setting is a classic American diner with posters on the wall and a menu stand on the counter.\n\nThemes: talking, drinking coffee, sitting at a counter, ordering food, a waitress, a diner"
+    },
+    "doa_1950": {
+      "frames": [
+        {
+          "time_sec": 180.006,
+          "text": "A man in a suit sits at a desk and speaks into a microphone."
+        },
+        {
+          "time_sec": 186.006,
+          "text": "A man sits at a desk looking surprised as another man stands behind him."
+        },
+        {
+          "time_sec": 192.006,
+          "text": "A man sits at a desk facing another man who is seated across from him, while several other men stand around them in what appears to be an office setting."
+        },
+        {
+          "time_sec": 198.006,
+          "text": "A man sits at a desk facing another man who is seated across from him, while several other men stand around the room, suggesting a formal meeting or interrogation."
+        },
+        {
+          "time_sec": 204.006,
+          "text": "A man sits at a desk facing another man who is seated, while two other men stand nearby, suggesting a formal meeting or interrogation."
+        },
+        {
+          "time_sec": 210.006,
+          "text": "A woman stands over a man seated at a desk, looking down at him as he smokes a cigarette."
+        },
+        {
+          "time_sec": 216.006,
+          "text": "A man sits at a desk signing papers while two women stand over him, one leaning in closely and the other watching."
+        },
+        {
+          "time_sec": 222.006,
+          "text": "A man is typing at a desk while a woman stands beside him, looking over his shoulder."
+        },
+        {
+          "time_sec": 228.006,
+          "text": "A woman leans over a desk to talk to a man seated there, while another man stands nearby in an office setting."
+        },
+        {
+          "time_sec": 234.006,
+          "text": "A man sits at a desk while two women stand nearby and a man stands in the doorway, all appearing to be in a tense conversation."
+        }
+      ],
+      "scene": "In an office setting, a man in a suit is seated at a desk, speaking earnestly to another man across from him, while several other men stand in the background, observing the interaction. The scene then shifts to show a man at his desk with two women standing beside him, one leaning over the desk while the other stands behind her, as they appear to be discussing documents. The atmosphere suggests a professional or administrative environment, possibly involving a meeting or a negotiation.\n\nThemes: office work, conversation, paperwork, standing observers, women in professional attire, men in suits"
+    },
+    "elephant_dream": {
+      "frames": [
+        {
+          "time_sec": 180.021,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 186.021,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 192.021,
+          "text": "A man is being held in a confined space, looking up with a fearful expression as someone holds a weapon to his head."
+        },
+        {
+          "time_sec": 198.021,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 204.021,
+          "text": "A bald man is standing in a dimly lit room, looking up at a hanging light fixture."
+        },
+        {
+          "time_sec": 210.021,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 216.021,
+          "text": "A man is holding a lit candle while looking down at it."
+        },
+        {
+          "time_sec": 222.021,
+          "text": "A person is walking across a red carpeted floor."
+        },
+        {
+          "time_sec": 228.021,
+          "text": "A person is holding a flashlight and shining it on a metal grate."
+        },
+        {
+          "time_sec": 234.021,
+          "text": "Two men are in a dimly lit room, one standing and one seated, appearing to be in a tense conversation or confrontation."
+        }
+      ],
+      "scene": "A man is being led through a dim, industrial-looking space filled with cables and machinery, while another man follows closely behind him. The man being led appears to be in a state of distress or submission as he moves forward, guided by the other man.  \nThemes: walking, being led, cables, machinery, following, confinement"
+    },
+    "hemo_magnificent": {
+      "frames": [
+        {
+          "time_sec": 180.023,
+          "text": "A pink-skinned character extends a hand toward a small animal that is looking up at them."
+        },
+        {
+          "time_sec": 186.023,
+          "text": "A bird is standing in tall grass, facing forward with its head slightly tilted."
+        },
+        {
+          "time_sec": 192.023,
+          "text": "A group of people are gathered around a person lying on a surface, with one individual raising their arm as if performing a ritual or ceremony."
+        },
+        {
+          "time_sec": 198.023,
+          "text": "A person is holding a cup and a loaf of bread, likely during a religious ceremony or meal."
+        },
+        {
+          "time_sec": 204.023,
+          "text": "A person stands at a flagpole, raising the American flag."
+        },
+        {
+          "time_sec": 210.023,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 216.023,
+          "text": "A group of small animals watches a large, glowing figure standing in front of them."
+        },
+        {
+          "time_sec": 222.023,
+          "text": "Two men are standing in a lab, one pointing emphatically while the other looks on with a surprised expression."
+        },
+        {
+          "time_sec": 228.023,
+          "text": "Two men are in a control room, one pointing urgently at a screen while the other looks on with concern."
+        },
+        {
+          "time_sec": 234.023,
+          "text": "A man in a shirt and tie is speaking urgently in what appears to be a laboratory or office setting."
+        }
+      ],
+      "scene": "The scene depicts a group of people in a laboratory setting, where one man is animatedly gesturing and speaking to another man who stands beside him, appearing to be in the middle of a tense or urgent discussion. The background shows scientific equipment and framed images, suggesting a research or technical environment.\n\nThemes: scientific discussion, laboratory work, urgent conversation, technical equipment, research, human interaction"
+    },
+    "his_girl_friday": {
+      "frames": [
+        {
+          "time_sec": 180.054,
+          "text": "Three people are in an office; a man in a trench coat is leaning over a desk while a woman in a hat and suit and another man in a hat look on."
+        },
+        {
+          "time_sec": 186.054,
+          "text": "Four people are gathered around a desk in an office, with one man holding a cloth and appearing to clean or handle something while the others watch or converse."
+        },
+        {
+          "time_sec": 192.054,
+          "text": "Four people are gathered around a desk in an office, engaged in a tense conversation."
+        },
+        {
+          "time_sec": 198.054,
+          "text": "Two men are having a conversation in an office."
+        },
+        {
+          "time_sec": 204.054,
+          "text": "Two men are having a conversation in an office setting."
+        },
+        {
+          "time_sec": 210.054,
+          "text": "Two men are standing in an office, one in a suit and the other in a vest, both looking down at something on a desk."
+        },
+        {
+          "time_sec": 216.054,
+          "text": "Two men are having a serious conversation in an office."
+        },
+        {
+          "time_sec": 222.054,
+          "text": "Two men are having a serious conversation in an office setting."
+        },
+        {
+          "time_sec": 228.054,
+          "text": "A woman in a suit and hat stands with her hands on her hips while two men in suits stand nearby in an office, with another man moving behind a desk."
+        },
+        {
+          "time_sec": 234.054,
+          "text": "A woman in a suit and hat stands at a desk while a man in a suit stands nearby, both appearing to be in a professional office setting."
+        }
+      ],
+      "scene": "In an office setting, a man in a suit is engaged in a tense conversation with a man in a vest, while a woman in a hat and suit observes and later smiles. Another man in a hat sits nearby, and the interaction suggests a professional or investigative discussion is unfolding.\n\nThemes: conversation, office, suit, vest, hat, paperwork"
+    },
+    "inspector_general": {
+      "frames": [
+        {
+          "time_sec": 180.023,
+          "text": "A group of men are gathered around a table, with one man seated and gesturing while the others stand and watch, suggesting a tense discussion or confrontation."
+        },
+        {
+          "time_sec": 186.023,
+          "text": "A man in a robe is seated and holding a glass while looking up and speaking to someone off-screen in what appears to be a social gathering."
+        },
+        {
+          "time_sec": 192.023,
+          "text": "A group of men are gathered around a table where one man is seated, appearing to be in the middle of a tense discussion or negotiation."
+        },
+        {
+          "time_sec": 198.023,
+          "text": "A man in a uniform is embracing another person in a room."
+        },
+        {
+          "time_sec": 204.023,
+          "text": "A man in a dark coat is confronting an older man in a decorated uniform, while another person stands nearby, suggesting a tense argument or confrontation."
+        },
+        {
+          "time_sec": 210.023,
+          "text": "Three men are standing in a room, talking to each other."
+        },
+        {
+          "time_sec": 216.023,
+          "text": "Two men are having a conversation in a room."
+        },
+        {
+          "time_sec": 222.023,
+          "text": "Two people are standing at a doorway, one in a red coat and the other in a dark coat and hat, appearing to be about to enter or exit a building."
+        },
+        {
+          "time_sec": 228.023,
+          "text": "A man in a red coat confronts a man in a military uniform in a room with other men standing nearby."
+        },
+        {
+          "time_sec": 234.023,
+          "text": "A man in period clothing sits at a desk, writing or signing documents."
+        }
+      ],
+      "scene": "A group of men in period attire are gathered in a dimly lit, rustic room, seemingly engaged in a tense discussion around a table. One man, seated and holding a glass, appears to be the center of attention as others stand and gesture around him. The scene shifts as some men move toward a doorway, suggesting a transition or confrontation is about to occur.\n\nThemes: conversation, drinking, authority, confrontation, historical setting, movement"
+    },
+    "jack_beanstalk": {
+      "frames": [
+        {
+          "time_sec": 180.031,
+          "text": "A man, a woman, and a child are standing together indoors, with the man and woman looking at the child as he looks up at them."
+        },
+        {
+          "time_sec": 186.031,
+          "text": "A man, a woman, and a boy are standing together in a hallway, with the man and woman looking down at the boy as he looks up at them."
+        },
+        {
+          "time_sec": 192.031,
+          "text": "A man, a woman, and a boy are standing in a hallway, looking at each other as if having a conversation."
+        },
+        {
+          "time_sec": 198.031,
+          "text": "A woman and a man stand with a young boy in a hallway, the woman gesturing as she speaks to the boy while the man looks on."
+        },
+        {
+          "time_sec": 204.031,
+          "text": "A man in a suit is speaking indoors during a formal event."
+        },
+        {
+          "time_sec": 210.031,
+          "text": "A woman in a nurse\u2019s uniform stands in a room, looking off to the side with a concerned expression."
+        },
+        {
+          "time_sec": 216.031,
+          "text": "A man in a suit stands in a room, looking off to the side with a serious expression."
+        },
+        {
+          "time_sec": 222.031,
+          "text": "A woman in a white blouse with a bow tie stands indoors, looking off to the side with a thoughtful expression."
+        },
+        {
+          "time_sec": 228.031,
+          "text": "A man in a suit is opening a door while a woman stands nearby in a hallway."
+        },
+        {
+          "time_sec": 234.031,
+          "text": "A man drives a car down a street at night while pedestrians walk on the sidewalk."
+        }
+      ],
+      "scene": "A family stands in a warmly decorated hallway, with the father and mother conversing with their young son. The father then turns and walks toward a door, and the scene cuts to an exterior night shot of a car pulling away from a street corner.\n\nThemes: family, conversation, home, departure, car, street"
+    },
+    "jackie_robinson": {
+      "frames": [
+        {
+          "time_sec": 180.006,
+          "text": "A person is putting on a leather glove while seated."
+        },
+        {
+          "time_sec": 186.006,
+          "text": "A young boy holds a baseball glove while standing outdoors."
+        },
+        {
+          "time_sec": 192.006,
+          "text": "A boy is running along a sandy path."
+        },
+        {
+          "time_sec": 198.006,
+          "text": "A woman is helping a young boy with his clothes in a kitchen."
+        },
+        {
+          "time_sec": 204.006,
+          "text": "A woman is hugging a child in a kitchen."
+        },
+        {
+          "time_sec": 210.006,
+          "text": "A person is walking down a road while carrying a bundle."
+        },
+        {
+          "time_sec": 216.006,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 222.006,
+          "text": "A man is working on a motorcycle engine on a street."
+        },
+        {
+          "time_sec": 228.006,
+          "text": "A man is loading items into the basket of a bicycle parked on a sidewalk."
+        },
+        {
+          "time_sec": 234.006,
+          "text": "A man is standing next to a bicycle and appears to be adjusting or fixing something on it."
+        }
+      ],
+      "scene": "A young boy receives a baseball glove from an adult, then runs outdoors with it before returning home to show it to his mother, who reacts with affection. The scene shifts to a man preparing to ride a bicycle, suggesting a transition to a new activity or location.  \nThemes: baseball glove, child, running, mother, bicycle, preparing to ride"
+    },
+    "jigsaw_1949": {
+      "frames": [
+        {
+          "time_sec": 180.023,
+          "text": "A person is reviewing documents and a tag with handwritten notes on a desk."
+        },
+        {
+          "time_sec": 186.023,
+          "text": "A person is reviewing paperwork and a tag with handwritten notes on a desk."
+        },
+        {
+          "time_sec": 192.023,
+          "text": "A person is reviewing documents and a tag with handwritten notes, likely in an office or administrative setting."
+        },
+        {
+          "time_sec": 198.023,
+          "text": "A man in a suit is sitting at a desk and reading a newspaper."
+        },
+        {
+          "time_sec": 204.023,
+          "text": "A man sits at a desk, gesturing as he speaks to another person seated across from him."
+        },
+        {
+          "time_sec": 210.023,
+          "text": "A man in a suit is sitting at a desk and reading a newspaper."
+        },
+        {
+          "time_sec": 216.023,
+          "text": "A man in a suit is reading a newspaper while seated at a desk."
+        },
+        {
+          "time_sec": 222.023,
+          "text": "A man in a suit sits at a desk, looking down at papers as he speaks to someone off-camera."
+        },
+        {
+          "time_sec": 228.023,
+          "text": "A man sits at a desk reading a newspaper while another person sits across from him, holding a pen. This is a business meeting."
+        },
+        {
+          "time_sec": 234.023,
+          "text": "A man sits at a desk reading a newspaper while a woman sits across from him, likely in a conversation or meeting."
+        }
+      ],
+      "scene": "In a dimly lit office, a man in a suit reads a newspaper while seated at a desk, occasionally looking up as another man leans in to converse. The first man appears to be reviewing documents and a tag, suggesting a business or administrative setting.  \nThemes: reading, newspaper, conversation, documents, office, tag"
+    },
+    "pied_piper": {
+      "frames": [
+        {
+          "time_sec": 180.007,
+          "text": "A person is walking through dense foliage in a forest."
+        },
+        {
+          "time_sec": 186.007,
+          "text": "A man in a red shirt stands facing another person in a wooded area, holding a bundle of sticks."
+        },
+        {
+          "time_sec": 192.007,
+          "text": "A man and a boy are standing outdoors, facing each other in what appears to be a conversation or confrontation."
+        },
+        {
+          "time_sec": 198.007,
+          "text": "A person is carrying a large bundle of sticks through a wooded area."
+        },
+        {
+          "time_sec": 204.007,
+          "text": "A man in a red jacket is smiling while holding a small object, likely during a casual outdoor interaction."
+        },
+        {
+          "time_sec": 210.007,
+          "text": "People in historical costumes are gathered around a cart with hay, some standing and others crouching or sitting on the ground, appearing to be involved in a scene from a historical reenactment or performance."
+        },
+        {
+          "time_sec": 216.007,
+          "text": "Children are playing in a field of hay."
+        },
+        {
+          "time_sec": 222.007,
+          "text": "A man in a red hat is riding a horse while a group of children watch him."
+        },
+        {
+          "time_sec": 228.007,
+          "text": "A group of people are working together to load hay onto a cart in a field."
+        },
+        {
+          "time_sec": 234.007,
+          "text": "A group of children in costumes are gathered around a wooden structure, with one boy standing on it and looking down at them."
+        }
+      ],
+      "scene": "In a rural outdoor setting, a group of people, including children, are gathered around a wooden cart and engaged in harvesting and sorting hay. One man carries a large bundle of branches, while others work together to load and manage the hay. The scene depicts a communal, labor-intensive activity in a field or farmyard.\n\nThemes: harvesting, hay, children, cart, rural work, community labor"
+    },
+    "pioneer_one": {
+      "frames": [
+        {
+          "time_sec": 180.013,
+          "text": "A person is having their temperature taken with a thermometer while lying down."
+        },
+        {
+          "time_sec": 186.013,
+          "text": "A woman holds a pen to a man\u2019s head while leaning over him, appearing to give him instructions or correct something."
+        },
+        {
+          "time_sec": 192.013,
+          "text": "A woman is holding a pen to a man's head while he reacts with surprise, suggesting a tense or confrontational interaction."
+        },
+        {
+          "time_sec": 198.013,
+          "text": "A man is lying back with his eyes closed while someone holds a pen over his head and hands him a stack of papers."
+        },
+        {
+          "time_sec": 204.013,
+          "text": "A man in a green jacket sits at a desk, scratching his head with a pen while looking tired, as another person holds papers nearby."
+        },
+        {
+          "time_sec": 210.013,
+          "text": "A man is sitting at a desk, holding a pen above his head as if he\u2019s about to write or draw something."
+        },
+        {
+          "time_sec": 216.013,
+          "text": "A woman is holding a pen to a man's head while they sit at a desk with a computer, appearing to be in a tense or confrontational situation."
+        },
+        {
+          "time_sec": 222.013,
+          "text": "A woman is holding a thermometer to a man's forehead while he sits at a desk with a laptop."
+        },
+        {
+          "time_sec": 228.013,
+          "text": "A woman is playfully holding a pen above a man's head while both laugh, suggesting a lighthearted, joking moment between them."
+        },
+        {
+          "time_sec": 234.013,
+          "text": "A man is lying back with his hand on his head while a woman stands beside him holding a pen, suggesting a casual or relaxed interaction."
+        }
+      ],
+      "scene": "In a room that appears to be an office or a casual workspace, a man sits with his arm raised, holding a pen-like object near his head while looking at papers. A woman stands beside him, leaning in and interacting with him, at times smiling or speaking, suggesting a collaborative or playful exchange. The setting includes a desk with a computer monitor, indicating a work or study environment.\n\nThemes: conversation, work, office, pen, papers, computer"
+    },
+    "sintel": {
+      "frames": [
+        {
+          "time_sec": 180.021,
+          "text": "A child is climbing on the roof of a building in a narrow alleyway."
+        },
+        {
+          "time_sec": 186.021,
+          "text": "A woman with short hair is standing in an alleyway, looking down at something in her hands."
+        },
+        {
+          "time_sec": 192.021,
+          "text": "A woman kneels beside a fallen, injured creature on a stone floor, appearing to check on it."
+        },
+        {
+          "time_sec": 198.021,
+          "text": "A person reaches out toward a small dragon perched on a stone surface."
+        },
+        {
+          "time_sec": 204.021,
+          "text": "A young woman with short hair is smiling while holding a gun, standing in a dimly lit room."
+        },
+        {
+          "time_sec": 210.021,
+          "text": "A person is lying on the ground in a dimly lit room while another person leans over them."
+        },
+        {
+          "time_sec": 216.021,
+          "text": "A woman is holding a small, reptilian creature in her arms while looking at it with a gentle expression."
+        },
+        {
+          "time_sec": 222.021,
+          "text": "A person is kneading dough on a surface next to a bowl."
+        },
+        {
+          "time_sec": 228.021,
+          "text": "A person is lying on a bed in a dimly lit room."
+        },
+        {
+          "time_sec": 234.021,
+          "text": "A person is lying in bed, seemingly asleep, while another person stands nearby in a dimly lit room."
+        }
+      ],
+      "scene": "A young woman discovers a small, injured creature in a sunlit alley and tends to it with care. She then brings it inside to a dim, cluttered room where she gently cradles it, showing affection and concern as it recovers.  \nThemes: caring for an injured creature, finding a lost animal, tending to a sick animal, a quiet moment of compassion, a hidden shelter, a bond between human and animal."
+    },
+    "sprite_fright": {
+      "frames": [
+        {
+          "time_sec": 180.001,
+          "text": "A group of people are gathered outdoors, looking at something with expressions of surprise or concern."
+        },
+        {
+          "time_sec": 186.001,
+          "text": "A group of people are gathered around a man holding a green bottle, seemingly sharing a moment of excitement or celebration."
+        },
+        {
+          "time_sec": 192.001,
+          "text": "A young girl holding a notebook looks up with a worried expression as she stands between two other people."
+        },
+        {
+          "time_sec": 198.001,
+          "text": "A small mushroom-like creature peeks out from a hole in a tree trunk."
+        },
+        {
+          "time_sec": 204.001,
+          "text": "A group of people are gathered together, all looking up with expressions of surprise or concern, as if reacting to something happening above them."
+        },
+        {
+          "time_sec": 210.001,
+          "text": "A group of kids are gathered in a forest clearing, holding musical instruments and a boombox, preparing to play music."
+        },
+        {
+          "time_sec": 216.001,
+          "text": "A young girl is holding a notebook and pen while looking at someone in front of her."
+        },
+        {
+          "time_sec": 222.001,
+          "text": "A girl with a ponytail and large hoop earrings is holding a pencil and notebook, looking surprised or concerned as she talks to another girl with bright red hair."
+        },
+        {
+          "time_sec": 228.001,
+          "text": "A group of people are gathered in a forest clearing, with one person kneeling and others standing around, seemingly interacting with a small mushroom-like creature."
+        },
+        {
+          "time_sec": 234.001,
+          "text": "A group of mushroom-like creatures are gathered together, with one in the foreground smiling and gesturing as if speaking to the others."
+        }
+      ],
+      "scene": "A group of people are gathered in a forest clearing, examining a green bottle and reacting with surprise to something unseen. One person is taking notes, while others look on with curiosity or alarm, as small mushroom-like creatures appear around them.\n\nThemes: exploring, discovering, nature, curiosity, surprise, small creatures"
+    },
+    "suddenly_1954": {
+      "frames": [
+        {
+          "time_sec": 180.013,
+          "text": "A boy is holding a box while standing on a street."
+        },
+        {
+          "time_sec": 186.013,
+          "text": "A young boy is holding a box and smiling while standing on a street."
+        },
+        {
+          "time_sec": 192.013,
+          "text": "A boy is holding a box while standing on a street."
+        },
+        {
+          "time_sec": 198.013,
+          "text": "A police officer is standing outside and looking down at something on the ground."
+        },
+        {
+          "time_sec": 204.013,
+          "text": "A police officer is talking to a young boy on a street."
+        },
+        {
+          "time_sec": 210.013,
+          "text": "A police officer is talking to a young boy on a street."
+        },
+        {
+          "time_sec": 216.013,
+          "text": "A boy holding a box looks up while standing on a street."
+        },
+        {
+          "time_sec": 222.013,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 228.013,
+          "text": "A woman is shopping in a store, examining an item in her hands."
+        },
+        {
+          "time_sec": 234.013,
+          "text": "A woman is shopping in a store, picking up a bottle from a shelf."
+        }
+      ],
+      "scene": "A young boy holding a box stands on a street, looking up with anticipation, before turning to smile at a police officer who approaches him. The officer, standing near a store called \u201cHubbard\u2019s Dry Goods,\u201d engages with the boy, who then looks up again, seemingly waiting for something. Meanwhile, inside a nearby store, a woman browses items while the officer walks past in the background.\n\nThemes: child, police officer, store, street, box, shopping"
+    },
+    "tears_of_steel": {
+      "frames": [
+        {
+          "time_sec": 180.021,
+          "text": "Two people are standing in a room, looking at something off-screen."
+        },
+        {
+          "time_sec": 186.021,
+          "text": "A man stands in a room, looking out."
+        },
+        {
+          "time_sec": 192.021,
+          "text": "A group of people are gathered outdoors, watching a large robot standing in the middle of a street."
+        },
+        {
+          "time_sec": 198.021,
+          "text": "Three people are in a room, with one holding a device to their ear while the other two stand nearby, suggesting a tense or investigative situation."
+        },
+        {
+          "time_sec": 204.021,
+          "text": "A man with a mechanical eye is seated and talking while a woman sits beside him, listening."
+        },
+        {
+          "time_sec": 210.021,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 216.021,
+          "text": "A person stands with arms raised inside a glowing, circular energy field."
+        },
+        {
+          "time_sec": 222.021,
+          "text": "Two people are walking down a street toward a large structure."
+        },
+        {
+          "time_sec": 228.021,
+          "text": "Three people are in a room, one man with a mechanical eye is pointing a gun while shouting, another man stands beside him looking stern, and a woman stands nearby looking concerned."
+        },
+        {
+          "time_sec": 234.021,
+          "text": "Three people are gathered indoors, with one man pointing forward while another has his arm around the first man, and a woman looks on."
+        }
+      ],
+      "scene": "Three people are gathered in a cluttered, dimly lit room that appears to be a workshop or hideout, surrounded by books, tools, and equipment. One man with a mechanical eye is animatedly talking and gesturing, while the older man and the woman stand beside him, listening intently. The scene shifts to show them looking out a doorway at a large, complex machine in an overgrown courtyard, suggesting they are preparing for or reacting to an event. The machine then activates, emitting a bright, glowing energy field that envelops the area, as the two people walk toward it.\n\nThemes: talking, gesturing, listening, machinery, energy field, walking"
+    },
+    "unchained_goddess": {
+      "frames": [
+        {
+          "time_sec": 180.011,
+          "text": "A man in a shirt and tie is standing and speaking in what appears to be an office or professional setting."
+        },
+        {
+          "time_sec": 186.011,
+          "text": "A woman in a black dress stands with arms outstretched, smiling, as if performing or presenting something."
+        },
+        {
+          "time_sec": 192.011,
+          "text": "A character is flying through the air while holding a piece of fabric, with a cloud beneath their feet."
+        },
+        {
+          "time_sec": 198.011,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 204.011,
+          "text": "Two cartoon characters stand side by side, one waving while the other holds a device, appearing to be in a conversation or presentation."
+        },
+        {
+          "time_sec": 210.011,
+          "text": "Two men are standing and talking in an office."
+        },
+        {
+          "time_sec": 216.011,
+          "text": "Two men are standing side by side, looking upward with expressions of surprise or concern."
+        },
+        {
+          "time_sec": 222.011,
+          "text": "A woman sits on a high perch while a small robot and a bird-like creature look up at her from below."
+        },
+        {
+          "time_sec": 228.011,
+          "text": "A stylish woman with a distinctive hairstyle is posing confidently with one hand raised, likely in a social or performance setting."
+        },
+        {
+          "time_sec": 234.011,
+          "text": "Two men are standing and talking in an office."
+        }
+      ],
+      "scene": "Two men are in a room, looking up in surprise as they witness a surreal, dreamlike scene unfolding above them. In this fantastical space, a woman in a black dress sits gracefully on a curved branch, surrounded by whimsical creatures including a small, winged being and two blocky robots, all seemingly part of a magical performance.\n\nThemes: men watching, woman performing, flying creatures, robots, surreal scene, surprise"
+    }
+  }
+}

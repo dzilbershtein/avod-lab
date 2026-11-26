@@ -1,0 +1,1182 @@
+{
+  "model": {
+    "backend": "open_clip",
+    "model": "ViT-L-14",
+    "pretrained": "openai"
+  },
+  "window_sec": 60.0,
+  "every_sec": 3.0,
+  "clips": {
+    "big_buck_bunny": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.017,
+        240.02
+      ],
+      "top_words": [
+        {
+          "word": "3D animation software",
+          "score": 0.2425
+        },
+        {
+          "word": "cartoon plush toys",
+          "score": 0.2354
+        },
+        {
+          "word": "toys for children",
+          "score": 0.2266
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2117
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.2098
+        },
+        {
+          "word": "ice cream",
+          "score": 0.2067
+        },
+        {
+          "word": "smartphone",
+          "score": 0.2061
+        },
+        {
+          "word": "action camera",
+          "score": 0.2045
+        },
+        {
+          "word": "fantasy board game",
+          "score": 0.2017
+        },
+        {
+          "word": "family board game",
+          "score": 0.2014
+        }
+      ]
+    },
+    "blood_on_sun": {
+      "row": "Action & Thrills",
+      "category": "thrill_seeker",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.006,
+        240.01
+      ],
+      "top_words": [
+        {
+          "word": "noir film festival",
+          "score": 0.2652
+        },
+        {
+          "word": "private investigator course",
+          "score": 0.2576
+        },
+        {
+          "word": "newspaper subscription",
+          "score": 0.251
+        },
+        {
+          "word": "detective audiobooks",
+          "score": 0.2467
+        },
+        {
+          "word": "cinema tickets",
+          "score": 0.2466
+        },
+        {
+          "word": "science museum tickets",
+          "score": 0.2463
+        },
+        {
+          "word": "theatre tickets",
+          "score": 0.2447
+        },
+        {
+          "word": "vintage fashion and hats",
+          "score": 0.2421
+        },
+        {
+          "word": "comedy club tickets",
+          "score": 0.2384
+        },
+        {
+          "word": "legal advice app",
+          "score": 0.2382
+        }
+      ]
+    },
+    "captain_kidd": {
+      "row": "Action & Thrills",
+      "category": "thrill_seeker",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.023,
+        240.02
+      ],
+      "top_words": [
+        {
+          "word": "noir film festival",
+          "score": 0.2415
+        },
+        {
+          "word": "home telescope",
+          "score": 0.2374
+        },
+        {
+          "word": "fantasy board game",
+          "score": 0.2323
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.23
+        },
+        {
+          "word": "vintage fashion and hats",
+          "score": 0.2298
+        },
+        {
+          "word": "private investigator course",
+          "score": 0.2297
+        },
+        {
+          "word": "theatre tickets",
+          "score": 0.227
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2259
+        },
+        {
+          "word": "detective audiobooks",
+          "score": 0.2259
+        },
+        {
+          "word": "planetarium tickets",
+          "score": 0.2255
+        }
+      ]
+    },
+    "detour_1945": {
+      "row": "Crime & Drama",
+      "category": "investigative_viewer",
+      "break_sec": 240.05,
+      "frames": 20,
+      "window": [
+        180.052,
+        240.05
+      ],
+      "top_words": [
+        {
+          "word": "noir film festival",
+          "score": 0.2338
+        },
+        {
+          "word": "private investigator course",
+          "score": 0.2295
+        },
+        {
+          "word": "newspaper subscription",
+          "score": 0.2182
+        },
+        {
+          "word": "vintage fashion and hats",
+          "score": 0.2182
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.2133
+        },
+        {
+          "word": "crime fiction magazine",
+          "score": 0.2131
+        },
+        {
+          "word": "jazz club tickets",
+          "score": 0.2128
+        },
+        {
+          "word": "comedy club tickets",
+          "score": 0.2125
+        },
+        {
+          "word": "home telescope",
+          "score": 0.2092
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2083
+        }
+      ]
+    },
+    "doa_1950": {
+      "row": "Crime & Drama",
+      "category": "investigative_viewer",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.006,
+        240.01
+      ],
+      "top_words": [
+        {
+          "word": "noir film festival",
+          "score": 0.262
+        },
+        {
+          "word": "private investigator course",
+          "score": 0.2558
+        },
+        {
+          "word": "science museum tickets",
+          "score": 0.2503
+        },
+        {
+          "word": "newspaper subscription",
+          "score": 0.2454
+        },
+        {
+          "word": "theatre tickets",
+          "score": 0.2439
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.2431
+        },
+        {
+          "word": "cinema tickets",
+          "score": 0.2428
+        },
+        {
+          "word": "home telescope",
+          "score": 0.2427
+        },
+        {
+          "word": "jazz club tickets",
+          "score": 0.2411
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2409
+        }
+      ]
+    },
+    "elephant_dream": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.021,
+        240.02
+      ],
+      "top_words": [
+        {
+          "word": "3D animation software",
+          "score": 0.2373
+        },
+        {
+          "word": "VR headset",
+          "score": 0.2228
+        },
+        {
+          "word": "home security camera",
+          "score": 0.2155
+        },
+        {
+          "word": "musical instruments",
+          "score": 0.2151
+        },
+        {
+          "word": "action camera",
+          "score": 0.2145
+        },
+        {
+          "word": "robot building kit",
+          "score": 0.2136
+        },
+        {
+          "word": "toys for children",
+          "score": 0.2131
+        },
+        {
+          "word": "escape room",
+          "score": 0.2126
+        },
+        {
+          "word": "cartoon plush toys",
+          "score": 0.2082
+        },
+        {
+          "word": "smartphone",
+          "score": 0.208
+        }
+      ]
+    },
+    "hemo_magnificent": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.023,
+        240.02
+      ],
+      "top_words": [
+        {
+          "word": "toys for children",
+          "score": 0.227
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.2207
+        },
+        {
+          "word": "comedy club tickets",
+          "score": 0.218
+        },
+        {
+          "word": "private investigator course",
+          "score": 0.2177
+        },
+        {
+          "word": "cinema tickets",
+          "score": 0.2165
+        },
+        {
+          "word": "theatre tickets",
+          "score": 0.2165
+        },
+        {
+          "word": "science museum tickets",
+          "score": 0.2164
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2159
+        },
+        {
+          "word": "documentary streaming service",
+          "score": 0.2154
+        },
+        {
+          "word": "martial arts classes",
+          "score": 0.215
+        }
+      ]
+    },
+    "his_girl_friday": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "break_sec": 240.05,
+      "frames": 20,
+      "window": [
+        180.054,
+        240.05
+      ],
+      "top_words": [
+        {
+          "word": "vintage fashion and hats",
+          "score": 0.2401
+        },
+        {
+          "word": "private investigator course",
+          "score": 0.2323
+        },
+        {
+          "word": "noir film festival",
+          "score": 0.2321
+        },
+        {
+          "word": "newspaper subscription",
+          "score": 0.2297
+        },
+        {
+          "word": "science museum tickets",
+          "score": 0.2209
+        },
+        {
+          "word": "comedy club tickets",
+          "score": 0.2205
+        },
+        {
+          "word": "detective audiobooks",
+          "score": 0.2201
+        },
+        {
+          "word": "crime fiction magazine",
+          "score": 0.2157
+        },
+        {
+          "word": "legal advice app",
+          "score": 0.2155
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.2146
+        }
+      ]
+    },
+    "inspector_general": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.023,
+        240.02
+      ],
+      "top_words": [
+        {
+          "word": "theatre tickets",
+          "score": 0.2268
+        },
+        {
+          "word": "fantasy board game",
+          "score": 0.2266
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2237
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.221
+        },
+        {
+          "word": "home telescope",
+          "score": 0.2192
+        },
+        {
+          "word": "family board game",
+          "score": 0.2181
+        },
+        {
+          "word": "cinema tickets",
+          "score": 0.218
+        },
+        {
+          "word": "science fiction novels",
+          "score": 0.2175
+        },
+        {
+          "word": "ice cream",
+          "score": 0.2156
+        },
+        {
+          "word": "private investigator course",
+          "score": 0.2154
+        }
+      ]
+    },
+    "jack_beanstalk": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "break_sec": 240.03,
+      "frames": 20,
+      "window": [
+        180.031,
+        240.03
+      ],
+      "top_words": [
+        {
+          "word": "vintage fashion and hats",
+          "score": 0.2373
+        },
+        {
+          "word": "home telescope",
+          "score": 0.2334
+        },
+        {
+          "word": "noir film festival",
+          "score": 0.2332
+        },
+        {
+          "word": "home security camera",
+          "score": 0.2309
+        },
+        {
+          "word": "family board game",
+          "score": 0.2307
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2305
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.2295
+        },
+        {
+          "word": "perfume",
+          "score": 0.2269
+        },
+        {
+          "word": "science museum tickets",
+          "score": 0.2259
+        },
+        {
+          "word": "cinema tickets",
+          "score": 0.2257
+        }
+      ]
+    },
+    "jackie_robinson": {
+      "row": "Action & Thrills",
+      "category": "thrill_seeker",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.006,
+        240.01
+      ],
+      "top_words": [
+        {
+          "word": "home telescope",
+          "score": 0.2509
+        },
+        {
+          "word": "cinema tickets",
+          "score": 0.2504
+        },
+        {
+          "word": "newspaper subscription",
+          "score": 0.2502
+        },
+        {
+          "word": "toys for children",
+          "score": 0.2501
+        },
+        {
+          "word": "science museum tickets",
+          "score": 0.2499
+        },
+        {
+          "word": "baseball equipment",
+          "score": 0.2477
+        },
+        {
+          "word": "running shoes",
+          "score": 0.2474
+        },
+        {
+          "word": "ice cream",
+          "score": 0.2461
+        },
+        {
+          "word": "musical instruments",
+          "score": 0.245
+        },
+        {
+          "word": "noir film festival",
+          "score": 0.2448
+        }
+      ]
+    },
+    "jigsaw_1949": {
+      "row": "Crime & Drama",
+      "category": "investigative_viewer",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.023,
+        240.02
+      ],
+      "top_words": [
+        {
+          "word": "newspaper subscription",
+          "score": 0.2729
+        },
+        {
+          "word": "noir film festival",
+          "score": 0.2574
+        },
+        {
+          "word": "home telescope",
+          "score": 0.253
+        },
+        {
+          "word": "science museum tickets",
+          "score": 0.2528
+        },
+        {
+          "word": "legal advice app",
+          "score": 0.2526
+        },
+        {
+          "word": "private investigator course",
+          "score": 0.25
+        },
+        {
+          "word": "cinema tickets",
+          "score": 0.2489
+        },
+        {
+          "word": "theatre tickets",
+          "score": 0.2462
+        },
+        {
+          "word": "planetarium tickets",
+          "score": 0.2461
+        },
+        {
+          "word": "crime fiction magazine",
+          "score": 0.2405
+        }
+      ]
+    },
+    "pied_piper": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.007,
+        240.01
+      ],
+      "top_words": [
+        {
+          "word": "toys for children",
+          "score": 0.2559
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.2389
+        },
+        {
+          "word": "family holiday resort",
+          "score": 0.2373
+        },
+        {
+          "word": "fantasy board game",
+          "score": 0.2361
+        },
+        {
+          "word": "family board game",
+          "score": 0.2352
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2341
+        },
+        {
+          "word": "sailing holidays",
+          "score": 0.2328
+        },
+        {
+          "word": "adventure travel tours",
+          "score": 0.2308
+        },
+        {
+          "word": "vintage fashion and hats",
+          "score": 0.2293
+        },
+        {
+          "word": "home telescope",
+          "score": 0.2288
+        }
+      ]
+    },
+    "pioneer_one": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.013,
+        240.01
+      ],
+      "top_words": [
+        {
+          "word": "comedy club tickets",
+          "score": 0.2105
+        },
+        {
+          "word": "escape room",
+          "score": 0.2027
+        },
+        {
+          "word": "video game console",
+          "score": 0.1991
+        },
+        {
+          "word": "theatre tickets",
+          "score": 0.1982
+        },
+        {
+          "word": "energy drink",
+          "score": 0.1947
+        },
+        {
+          "word": "science museum tickets",
+          "score": 0.1945
+        },
+        {
+          "word": "cinema tickets",
+          "score": 0.1941
+        },
+        {
+          "word": "action camera",
+          "score": 0.1938
+        },
+        {
+          "word": "musical instruments",
+          "score": 0.1935
+        },
+        {
+          "word": "family board game",
+          "score": 0.1918
+        }
+      ]
+    },
+    "sintel": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.021,
+        240.02
+      ],
+      "top_words": [
+        {
+          "word": "3D animation software",
+          "score": 0.2462
+        },
+        {
+          "word": "video game console",
+          "score": 0.2282
+        },
+        {
+          "word": "fantasy board game",
+          "score": 0.2243
+        },
+        {
+          "word": "action camera",
+          "score": 0.2231
+        },
+        {
+          "word": "VR headset",
+          "score": 0.221
+        },
+        {
+          "word": "cartoon plush toys",
+          "score": 0.2187
+        },
+        {
+          "word": "toys for children",
+          "score": 0.2166
+        },
+        {
+          "word": "musical instruments",
+          "score": 0.21
+        },
+        {
+          "word": "family board game",
+          "score": 0.2072
+        },
+        {
+          "word": "robot building kit",
+          "score": 0.2058
+        }
+      ]
+    },
+    "sprite_fright": {
+      "row": "Action & Thrills",
+      "category": "thrill_seeker",
+      "break_sec": 240.0,
+      "frames": 20,
+      "window": [
+        180.001,
+        240.0
+      ],
+      "top_words": [
+        {
+          "word": "3D animation software",
+          "score": 0.2569
+        },
+        {
+          "word": "toys for children",
+          "score": 0.2555
+        },
+        {
+          "word": "cartoon plush toys",
+          "score": 0.2552
+        },
+        {
+          "word": "video game console",
+          "score": 0.2197
+        },
+        {
+          "word": "family board game",
+          "score": 0.2179
+        },
+        {
+          "word": "ice cream",
+          "score": 0.2173
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2169
+        },
+        {
+          "word": "action camera",
+          "score": 0.2169
+        },
+        {
+          "word": "musical instruments",
+          "score": 0.2149
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.2146
+        }
+      ]
+    },
+    "suddenly_1954": {
+      "row": "Crime & Drama",
+      "category": "investigative_viewer",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.013,
+        240.01
+      ],
+      "top_words": [
+        {
+          "word": "toys for children",
+          "score": 0.2476
+        },
+        {
+          "word": "classic car rental",
+          "score": 0.242
+        },
+        {
+          "word": "ice cream",
+          "score": 0.2375
+        },
+        {
+          "word": "noir film festival",
+          "score": 0.2352
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2337
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.2335
+        },
+        {
+          "word": "science museum tickets",
+          "score": 0.2315
+        },
+        {
+          "word": "private investigator course",
+          "score": 0.2313
+        },
+        {
+          "word": "baseball equipment",
+          "score": 0.2305
+        },
+        {
+          "word": "vintage fashion and hats",
+          "score": 0.2298
+        }
+      ]
+    },
+    "tears_of_steel": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.021,
+        240.02
+      ],
+      "top_words": [
+        {
+          "word": "science fiction novels",
+          "score": 0.2451
+        },
+        {
+          "word": "action camera",
+          "score": 0.2424
+        },
+        {
+          "word": "fantasy board game",
+          "score": 0.2403
+        },
+        {
+          "word": "toys for children",
+          "score": 0.2387
+        },
+        {
+          "word": "robot building kit",
+          "score": 0.2374
+        },
+        {
+          "word": "family board game",
+          "score": 0.2356
+        },
+        {
+          "word": "home security camera",
+          "score": 0.2353
+        },
+        {
+          "word": "video game console",
+          "score": 0.2352
+        },
+        {
+          "word": "paintball arena",
+          "score": 0.235
+        },
+        {
+          "word": "energy drink",
+          "score": 0.2338
+        }
+      ]
+    },
+    "unchained_goddess": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.011,
+        240.01
+      ],
+      "top_words": [
+        {
+          "word": "breakfast cereal",
+          "score": 0.2117
+        },
+        {
+          "word": "planetarium tickets",
+          "score": 0.21
+        },
+        {
+          "word": "home telescope",
+          "score": 0.2089
+        },
+        {
+          "word": "theatre tickets",
+          "score": 0.2078
+        },
+        {
+          "word": "toys for children",
+          "score": 0.2077
+        },
+        {
+          "word": "ice cream",
+          "score": 0.2076
+        },
+        {
+          "word": "science museum tickets",
+          "score": 0.207
+        },
+        {
+          "word": "perfume",
+          "score": 0.2053
+        },
+        {
+          "word": "legal advice app",
+          "score": 0.2041
+        },
+        {
+          "word": "jazz club tickets",
+          "score": 0.2029
+        }
+      ]
+    }
+  },
+  "rows": {
+    "Comedy & Family": {
+      "clips": 5,
+      "top_words": [
+        {
+          "word": "breakfast cereal",
+          "score": 0.2491
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2483
+        },
+        {
+          "word": "toys for children",
+          "score": 0.2453
+        },
+        {
+          "word": "theatre tickets",
+          "score": 0.2425
+        },
+        {
+          "word": "family board game",
+          "score": 0.242
+        },
+        {
+          "word": "cinema tickets",
+          "score": 0.2414
+        },
+        {
+          "word": "vintage fashion and hats",
+          "score": 0.2413
+        },
+        {
+          "word": "ice cream",
+          "score": 0.2409
+        },
+        {
+          "word": "home telescope",
+          "score": 0.2402
+        },
+        {
+          "word": "fantasy board game",
+          "score": 0.2381
+        }
+      ]
+    },
+    "Action & Thrills": {
+      "clips": 4,
+      "top_words": [
+        {
+          "word": "toys for children",
+          "score": 0.2621
+        },
+        {
+          "word": "cinema tickets",
+          "score": 0.2581
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.2562
+        },
+        {
+          "word": "theatre tickets",
+          "score": 0.2561
+        },
+        {
+          "word": "noir film festival",
+          "score": 0.2557
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2553
+        },
+        {
+          "word": "home telescope",
+          "score": 0.2552
+        },
+        {
+          "word": "newspaper subscription",
+          "score": 0.2544
+        },
+        {
+          "word": "musical instruments",
+          "score": 0.2525
+        },
+        {
+          "word": "family board game",
+          "score": 0.2507
+        }
+      ]
+    },
+    "Crime & Drama": {
+      "clips": 4,
+      "top_words": [
+        {
+          "word": "noir film festival",
+          "score": 0.2622
+        },
+        {
+          "word": "private investigator course",
+          "score": 0.2564
+        },
+        {
+          "word": "newspaper subscription",
+          "score": 0.2542
+        },
+        {
+          "word": "science museum tickets",
+          "score": 0.2491
+        },
+        {
+          "word": "home telescope",
+          "score": 0.2466
+        },
+        {
+          "word": "breakfast cereal",
+          "score": 0.2464
+        },
+        {
+          "word": "cinema tickets",
+          "score": 0.2449
+        },
+        {
+          "word": "popcorn",
+          "score": 0.2438
+        },
+        {
+          "word": "theatre tickets",
+          "score": 0.2431
+        },
+        {
+          "word": "crime fiction magazine",
+          "score": 0.2431
+        }
+      ]
+    },
+    "Sci-Fi & Fantasy": {
+      "clips": 6,
+      "top_words": [
+        {
+          "word": "3D animation software",
+          "score": 0.2343
+        },
+        {
+          "word": "toys for children",
+          "score": 0.2339
+        },
+        {
+          "word": "action camera",
+          "score": 0.2307
+        },
+        {
+          "word": "theatre tickets",
+          "score": 0.2291
+        },
+        {
+          "word": "musical instruments",
+          "score": 0.2287
+        },
+        {
+          "word": "video game console",
+          "score": 0.228
+        },
+        {
+          "word": "home security camera",
+          "score": 0.2278
+        },
+        {
+          "word": "cinema tickets",
+          "score": 0.226
+        },
+        {
+          "word": "science fiction novels",
+          "score": 0.226
+        },
+        {
+          "word": "smartphone",
+          "score": 0.2249
+        }
+      ]
+    }
+  },
+  "llm_descriptions": null
+}

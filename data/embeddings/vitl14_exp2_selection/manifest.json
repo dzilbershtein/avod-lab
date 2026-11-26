@@ -1,0 +1,244 @@
+{
+  "created_utc": "2026-11-25T11:58:22+00:00",
+  "command": "scene_embeddings.py --model ViT-L-14 --pretrained openai --ads none --vocab /private/tmp/claude-501/-Users-dinazilbershtein-Projects-avod-lab/7fc90bdb-fe24-4994-b0f8-c9fcd0e29e46/scratchpad/products_vocab.txt --prompt a film scene that suits an advertisement for {} --export-runtime config/exp2_embeddings.json --run-name vitl14_exp2_selection",
+  "git_commit": "387328a59bd67081ddfbec95da92c87d521f30e1",
+  "git_uncommitted_changes": true,
+  "model": {
+    "backend": "open_clip",
+    "model": "ViT-L-14",
+    "pretrained": "openai"
+  },
+  "text_prompt": "a film scene that suits an advertisement for {}",
+  "vocabulary": "/private/tmp/claude-501/-Users-dinazilbershtein-Projects-avod-lab/7fc90bdb-fe24-4994-b0f8-c9fcd0e29e46/scratchpad/products_vocab.txt",
+  "vectors": "L2-normalised; clip and ad vectors are the normalised mean of their frame vectors",
+  "sampling": {
+    "midroll_start_at_frac": 0.5,
+    "window_sec": 60.0,
+    "clip_every_sec": 3.0,
+    "ad_every_sec": 1.0,
+    "ads": "none"
+  },
+  "clips": {
+    "big_buck_bunny": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.017,
+        240.02
+      ]
+    },
+    "blood_on_sun": {
+      "row": "Action & Thrills",
+      "category": "thrill_seeker",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.006,
+        240.01
+      ]
+    },
+    "captain_kidd": {
+      "row": "Action & Thrills",
+      "category": "thrill_seeker",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.023,
+        240.02
+      ]
+    },
+    "detour_1945": {
+      "row": "Crime & Drama",
+      "category": "investigative_viewer",
+      "break_sec": 240.05,
+      "frames": 20,
+      "window": [
+        180.052,
+        240.05
+      ]
+    },
+    "doa_1950": {
+      "row": "Crime & Drama",
+      "category": "investigative_viewer",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.006,
+        240.01
+      ]
+    },
+    "elephant_dream": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.021,
+        240.02
+      ]
+    },
+    "hemo_magnificent": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.023,
+        240.02
+      ]
+    },
+    "his_girl_friday": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "break_sec": 240.05,
+      "frames": 20,
+      "window": [
+        180.054,
+        240.05
+      ]
+    },
+    "inspector_general": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.023,
+        240.02
+      ]
+    },
+    "jack_beanstalk": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "break_sec": 240.03,
+      "frames": 20,
+      "window": [
+        180.031,
+        240.03
+      ]
+    },
+    "jackie_robinson": {
+      "row": "Action & Thrills",
+      "category": "thrill_seeker",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.006,
+        240.01
+      ]
+    },
+    "jigsaw_1949": {
+      "row": "Crime & Drama",
+      "category": "investigative_viewer",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.023,
+        240.02
+      ]
+    },
+    "pied_piper": {
+      "row": "Comedy & Family",
+      "category": "content_chameleon",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.007,
+        240.01
+      ]
+    },
+    "pioneer_one": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.013,
+        240.01
+      ]
+    },
+    "sintel": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.021,
+        240.02
+      ]
+    },
+    "sprite_fright": {
+      "row": "Action & Thrills",
+      "category": "thrill_seeker",
+      "break_sec": 240.0,
+      "frames": 20,
+      "window": [
+        180.001,
+        240.0
+      ]
+    },
+    "suddenly_1954": {
+      "row": "Crime & Drama",
+      "category": "investigative_viewer",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.013,
+        240.01
+      ]
+    },
+    "tears_of_steel": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "break_sec": 240.02,
+      "frames": 20,
+      "window": [
+        180.021,
+        240.02
+      ]
+    },
+    "unchained_goddess": {
+      "row": "Sci-Fi & Fantasy",
+      "category": "intellectual_explorer",
+      "break_sec": 240.01,
+      "frames": 20,
+      "window": [
+        180.011,
+        240.01
+      ]
+    }
+  },
+  "ads": {},
+  "video_sha256": {
+    "static/content_short/big_buck_bunny.mp4": "810ab89bafadf5709c5b0318a87c52a0cc79b06aa5cedeaa07d2391fe672c863",
+    "static/content_short/blood_on_sun.mp4": "53350d63315e69afa02dd489ef5b8582726f095293c57c7f9e01d606e2895951",
+    "static/content_short/captain_kidd.mp4": "7759665046fb93f403a16377f8a7ebf7001eab867ff3aa614cce2e6fe0618d74",
+    "static/content_short/detour_1945.mp4": "8c59e7e6aa6dda323cd8c567526d3f903eefc7983b7c70c09ca8e9d4eab96f10",
+    "static/content_short/doa_1950.mp4": "3a0f4d23437f0f8e3db5bb61c5b011fc0194c8f9b21a59329e715850f54c87fd",
+    "static/content_short/elephant_dream.mp4": "1e803c24c7e03897021f937dfe2f762d6d60218773141a1fd2236dd7de1de0cd",
+    "static/content_short/hemo_magnificent.mp4": "9759649ac0b6cbf81e94dc979316524144a1cc8c9edd5c8beb19bb08606febc2",
+    "static/content_short/his_girl_friday.mp4": "3f8f89dcf21a51907259c38944df8a658d5bed8cb9b3234ce1c88c27a3291577",
+    "static/content_short/inspector_general.mp4": "8c4e263f7b3c66972c3746dd55f371c33d4521f92dffd913b6df8c93fa453184",
+    "static/content_short/jack_beanstalk.mp4": "f64c7368e0d47445de5c637301719126c40157cb7823ec9e743a833d89c8ecfe",
+    "static/content_short/jackie_robinson.mp4": "690a5156c89b2193185f00c4437252f57c57251461b5390b8cc7fc13ba298e8b",
+    "static/content_short/jigsaw_1949.mp4": "7b421d64c0a4358d12ca0927351e500d53e90154d846dc858de9a5a1159912e8",
+    "static/content_short/pied_piper.mp4": "d031e9293aa0ec6a9d6cd2c754ddcc79b80ab767abdbcb1c13c32c36c6a7a29e",
+    "static/content_short/pioneer_one.mp4": "c29fad6640a3ed7d5e5761834d209ab8df3652198713429c6b2df2ff00ebdaf4",
+    "static/content_short/sintel.mp4": "821ad20c667bd285351257d966bde6af5dae4b24d48abfbde402170f3ca9ba59",
+    "static/content_short/sprite_fright.mp4": "5f2d2223c3fba16343a8a2c9841783ed5363068df49e5b55c5ad75bb7e494c93",
+    "static/content_short/suddenly_1954.mp4": "932de174a662b208cdc53b372c7110bce23fc3aaa935cd7c7065c5a744de3251",
+    "static/content_short/tears_of_steel.mp4": "d279eb69cb76ff621f8b8a400381546095357f7fd5454ee2a2183bdb5400faaa",
+    "static/content_short/unchained_goddess.mp4": "728b166855034adee3cbc0356e726f4f459971f270bfe5d23980af322988f0d2"
+  },
+  "packages": {
+    "python": "3.11.3",
+    "numpy": "2.4.6",
+    "torch": "2.15.0",
+    "open_clip": "4.2.2",
+    "transformers": "5.24.1",
+    "PIL": "13.0.0",
+    "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers"
+  }
+}

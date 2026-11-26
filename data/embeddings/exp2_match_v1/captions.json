@@ -1,0 +1,861 @@
+{
+  "model": {
+    "backend": "ollama",
+    "model": "qwen3-vl:8b-instruct",
+    "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+    "details": {
+      "parent_model": "dhiltgen/qwen3-vl:8b-instruct-q4_K_M-llamacpp",
+      "format": "gguf",
+      "family": "qwen3vl",
+      "families": [
+        "qwen3vl",
+        "clip"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 4096,
+      "runner": "llamacpp"
+    }
+  },
+  "prompt": "This is one frame from a film. In one or two sentences, describe what is happening: the setting, who or what is there, what they are doing, and any notable objects. Describe the content only. Do not mention colours, whether the image is black-and-white, animated or computer-generated, the camera, or the image quality, and do not guess the film's title. If the frame is blank or shows only text or credits, answer exactly: NONE",
+  "seed": 7,
+  "clips": {
+    "big_buck_bunny": {
+      "frames": [
+        {
+          "time_sec": 180.017,
+          "text": "A large rabbit stands in a grassy field with its eyes closed, appearing to be in a state of relaxation or meditation. An acorn hovers in the air just above its head."
+        },
+        {
+          "time_sec": 186.017,
+          "text": "A group of small animals is gathered near a tree in a grassy field. One animal is clinging to the tree trunk, another is holding a large acorn, and a third is holding a smaller acorn while looking at the others."
+        },
+        {
+          "time_sec": 192.017,
+          "text": "A small rodent with an angry expression is staring intently at a large, glowing butterfly perched on a rock. The background suggests an outdoor setting with a distant horizon."
+        },
+        {
+          "time_sec": 198.017,
+          "text": "A squirrel is reaching out toward a butterfly perched on a rock, holding a small, round object in its other hand. The background suggests an outdoor setting with a clear sky and distant water."
+        },
+        {
+          "time_sec": 204.017,
+          "text": "A large rabbit stands in a grassy field with trees and a cloudy sky in the background, gesturing with both hands as if explaining something or reacting to a situation."
+        },
+        {
+          "time_sec": 210.017,
+          "text": "A large, plump rabbit stands in a grassy field with its hands clasped together near its chest, looking upward with a thoughtful or concerned expression. The background features rolling hills and a distant mountain range under a soft sky."
+        },
+        {
+          "time_sec": 216.017,
+          "text": "A small creature with wings is crouched in a grassy field, looking toward the left side of the frame where a tree trunk is partially visible. In the distance, rolling hills and a clear sky stretch across the horizon."
+        },
+        {
+          "time_sec": 222.017,
+          "text": "In a grassy outdoor setting near a large tree, a small creature with purple wings appears startled as it faces a larger, angry-looking animal. A third, smaller creature is partially visible nearby."
+        },
+        {
+          "time_sec": 228.017,
+          "text": "A large, plump rabbit stands in a grassy field, looking surprised or startled. Various fruits and nuts are scattered around its feet on the ground."
+        },
+        {
+          "time_sec": 234.017,
+          "text": "A large, gray rabbit stands in a grassy field beside a tree, looking upward with an expression of surprise or concern. Its body is bulky and it appears to be in motion, possibly reacting to something above it."
+        }
+      ]
+    },
+    "blood_on_sun": {
+      "frames": [
+        {
+          "time_sec": 180.006,
+          "text": "Inside a train station office, a uniformed attendant stands near a desk marked \"MR. BICKETT,\" while a man in a suit stands across from him, appearing to be in conversation or waiting."
+        },
+        {
+          "time_sec": 186.006,
+          "text": "In an office setting, a man in a suit is handing a document to another man in a suit while a uniformed officer stands nearby. The room contains a desk with various items, including a globe and a typewriter."
+        },
+        {
+          "time_sec": 192.006,
+          "text": "In an office setting, a man in a suit is holding and examining a large document while conversing with another man in a suit standing across a desk. A uniformed officer stands nearby, observing the interaction. The desk has various items including a typewriter and papers."
+        },
+        {
+          "time_sec": 198.006,
+          "text": "A man in a suit and glasses is seated indoors, holding and reading a newspaper. Behind him, a bookshelf with books is visible."
+        },
+        {
+          "time_sec": 204.006,
+          "text": "Three men are standing in an office setting. One man in a uniform stands at attention, while the other two men, both in suits, appear to be engaged in a conversation. A desk with a telephone and other office equipment is visible in the foreground."
+        },
+        {
+          "time_sec": 210.006,
+          "text": "Three men stand in an office setting, with one in a uniform, another in a suit, and a third in a dark suit with a handkerchief in his pocket. They appear to be engaged in a serious conversation, with the man in the dark suit gesturing toward papers on a desk. Behind them, a window shows a street scene with signs in a foreign script."
+        },
+        {
+          "time_sec": 216.006,
+          "text": "Three men stand in an office setting, with one in a uniform facing two others in suits. The man in the uniform appears to be speaking or addressing the other two, who are listening attentively. A desk with papers and a metal box is visible in the foreground."
+        },
+        {
+          "time_sec": 222.006,
+          "text": "Three men stand in an office setting, with one man in a uniform, another in a suit, and a third man in a suit gesturing as he speaks. A desk with papers and a metal box sits in front of them."
+        },
+        {
+          "time_sec": 228.006,
+          "text": "Inside a station, a man in a suit is interacting with a ticket machine while a uniformed officer stands nearby, observing him."
+        },
+        {
+          "time_sec": 234.006,
+          "text": "A man in a suit stands in a doorway, speaking with an expressive face. A woman in a dress stands nearby, looking toward him. Another person is seated in the foreground, partially obscured. A bookshelf filled with books and papers is visible behind them."
+        }
+      ]
+    },
+    "captain_kidd": {
+      "frames": [
+        {
+          "time_sec": 180.023,
+          "text": "A man in a dark coat stands in a dimly lit, cluttered room, leaning over a table with various objects on it. He appears to be examining or handling something on the table while another person is partially visible nearby."
+        },
+        {
+          "time_sec": 186.023,
+          "text": "In a dimly lit cave, several men are gathered around a wooden bench. One man stands holding a lantern, while another bends over the bench, appearing to examine or retrieve something from it. A third man stands nearby, observing the activity."
+        },
+        {
+          "time_sec": 192.023,
+          "text": "A group of men in period clothing are gathered in a dimly lit outdoor setting, possibly at night. One man is bent over, appearing to be in distress or engaged in a physical altercation with another man, while others stand around them, observing or participating in the scene."
+        },
+        {
+          "time_sec": 198.023,
+          "text": "In a dimly lit outdoor setting, several people are gathered around a large stone block. One person is actively digging with a shovel, while another stands nearby holding a tool. A woman in a head covering and apron stands close to the stone, appearing to observe or assist. Other individuals are standing in the background, watching the activity."
+        },
+        {
+          "time_sec": 204.023,
+          "text": "Inside a dimly lit cave, several people are gathered around a central figure who is seated on the ground. One person stands nearby holding a staff, while another stands with their back to the camera. A third person sits on the ground, and a fourth person is partially visible in the background. The cave walls are adorned with markings or carvings."
+        },
+        {
+          "time_sec": 210.023,
+          "text": "A group of people are gathered inside a cave, examining ancient rock carvings on the walls. One person stands near a carved animal figure, while others observe or stand nearby, appearing to be studying the markings."
+        },
+        {
+          "time_sec": 216.023,
+          "text": "A man in a hat and coat stands inside a cavernous, rocky space, holding a lantern that illuminates the rough stone walls and his own figure. He appears to be cautiously moving through the dim environment."
+        },
+        {
+          "time_sec": 222.023,
+          "text": "Two men are engaged in a conversation outdoors at night. One man, wearing a hat and a jacket, faces the other, who is shirtless and wears a head covering, smiling as he speaks."
+        },
+        {
+          "time_sec": 228.023,
+          "text": "A man wearing a hat and ornate necklaces stands in a dimly lit, rocky environment, looking upward with a serious expression."
+        },
+        {
+          "time_sec": 234.023,
+          "text": "Three men are gathered in a dimly lit, rocky cavern. The man in the center, wearing a headscarf and a sleeveless vest, looks up at the man on the left who is dressed in a dark uniform and hat. The third man, standing behind the central figure, watches the interaction."
+        }
+      ]
+    },
+    "detour_1945": {
+      "frames": [
+        {
+          "time_sec": 180.052,
+          "text": "Inside a diner, two men sit at a counter. One man, wearing a hat, holds a cup while looking down, while the other, wearing a cap, sips from his own cup. The counter has menus and glasses, and posters are visible on the wall behind them."
+        },
+        {
+          "time_sec": 186.052,
+          "text": "Two men are seated at a counter in what appears to be a diner or caf\u00e9. The man in the foreground, wearing a hat, is out of focus and looking down, while the man in the background, wearing a cap, is seated and appears to be writing or working on something at the counter. A lamp, posters, and a window with blinds are visible in the background."
+        },
+        {
+          "time_sec": 192.052,
+          "text": "In a dimly lit diner, a man in a hat sits at the counter while another man leans over the bar, appearing to speak with him. A menu stand and a glass are on the counter, and a wall-mounted light fixture is visible in the background."
+        },
+        {
+          "time_sec": 198.052,
+          "text": "Two men are seated at a table in a dimly lit diner. The man on the left, wearing a fedora, looks forward with a serious expression, while the man on the right, in a dark cap, leans forward and appears to be reading or writing something on the table. A menu or placard is visible on the table in front of them."
+        },
+        {
+          "time_sec": 204.052,
+          "text": "Two men are seated at a table in what appears to be a diner or caf\u00e9. The man on the left, wearing a fedora and suit, is looking down at something on the table, while the man on the right, in a cap and jacket, leans forward with an expression of concern or curiosity, looking at the other man. A menu stand is visible on the table between them."
+        },
+        {
+          "time_sec": 210.052,
+          "text": "Two men are seated at a table in what appears to be a diner or caf\u00e9. One man, wearing a fedora, is turned toward the other, who is leaning forward with an expressive face, seemingly engaged in a conversation. A menu stand and a coffee cup are on the table between them."
+        },
+        {
+          "time_sec": 216.052,
+          "text": "Two men are seated at a table in what appears to be a diner or caf\u00e9. One man, wearing a fedora, is turned toward the other, who is leaning forward with an intense expression, suggesting they are engaged in a serious conversation. A menu and a cup are on the table between them."
+        },
+        {
+          "time_sec": 222.052,
+          "text": "Inside a diner, a man in a hat sits at the counter while another man, wearing a cap, stands behind the counter and handles small items, possibly coins or change, for the seated customer."
+        },
+        {
+          "time_sec": 228.052,
+          "text": "Inside a diner, a man in a hat sits at the counter holding a cup, while a waitress in a patterned dress serves him. Another man stands nearby, and a third person is partially visible in the background. A menu stand is on the counter."
+        },
+        {
+          "time_sec": 234.052,
+          "text": "Inside a diner, a man in a hat sits at the counter drinking from a cup, while another man stands behind him. In the background, a woman and an older man are engaged in conversation near the service area."
+        }
+      ]
+    },
+    "doa_1950": {
+      "frames": [
+        {
+          "time_sec": 180.006,
+          "text": "A man in a suit sits at a desk in an office, speaking into a microphone while holding a pen. Behind him, shelves with books and a world map are visible."
+        },
+        {
+          "time_sec": 186.006,
+          "text": "A man sits at a desk in an office, looking up with a surprised or alarmed expression. Another man stands behind him, observing with his hands clasped. A typewriter is on the desk in front of the seated man."
+        },
+        {
+          "time_sec": 192.006,
+          "text": "In an office setting, a man sits at a desk facing another man who is seated across from him. Several other men stand around the room, observing the interaction. The desk has papers and a lamp on it, and there are filing cabinets and other office equipment in the background."
+        },
+        {
+          "time_sec": 198.006,
+          "text": "In an office, a man sits at a desk facing another man who is seated across from him, while several other men stand around the room, observing the interaction. The man at the desk appears to be speaking or listening intently, with papers and a lamp on the desk in front of him."
+        },
+        {
+          "time_sec": 204.006,
+          "text": "A man in a suit sits at a desk facing another man who is seated across from him. Several other men stand around the room, observing the interaction. The setting appears to be an office or interrogation room with a desk, papers, and a lamp."
+        },
+        {
+          "time_sec": 210.006,
+          "text": "A man sits at a desk in an office, smoking a cigarette, while a woman stands beside him, looking down at papers on the desk. A filing cabinet and framed picture are visible in the background."
+        },
+        {
+          "time_sec": 216.006,
+          "text": "In an office setting, a man sits at a desk reviewing documents while two women stand nearby. One woman leans over the desk, appearing to discuss the papers with him, while the other stands behind her, observing the interaction."
+        },
+        {
+          "time_sec": 222.006,
+          "text": "A man is seated at a desk, typing on a typewriter, while a woman stands beside him, leaning forward and looking down at the document he is working on."
+        },
+        {
+          "time_sec": 228.006,
+          "text": "In an office setting, a woman leans over a desk to speak with a man seated there, while another man stands in the background near a door. The woman gestures with her hand as she talks to the man at the desk."
+        },
+        {
+          "time_sec": 234.006,
+          "text": "In an office setting, a man sits at a desk while two women stand nearby, one in a light dress and the other in a patterned dress. A man in a shirt and trousers stands in the doorway, observing the scene."
+        }
+      ]
+    },
+    "elephant_dream": {
+      "frames": [
+        {
+          "time_sec": 180.021,
+          "text": "A complex, organic structure with multiple glowing, bulbous elements is shown, surrounded by layered, petal-like formations. The central components appear to be pulsing or emitting light, suggesting an active, living system."
+        },
+        {
+          "time_sec": 186.021,
+          "text": "The scene is set in a dimly lit, industrial environment with visible machinery and structural elements. A bright, circular light source is visible in the background, illuminating parts of the machinery and casting shadows. The perspective suggests a view from within or near the machinery, with various mechanical components and cables in the foreground."
+        },
+        {
+          "time_sec": 192.021,
+          "text": "A person is seated in a dimly lit, industrial-looking environment with metal grating in the background. Their hand is raised near their head, and they appear to be looking forward with a focused or concerned expression."
+        },
+        {
+          "time_sec": 198.021,
+          "text": "A central, dark, diamond-shaped structure with a glowing emblem is suspended above a circular platform. Numerous thin, dark tendrils or cables extend downward from the structure, connecting to the platform below. The background features a complex, symmetrical pattern of geometric shapes and glowing elements, suggesting a technological or mechanical environment."
+        },
+        {
+          "time_sec": 204.021,
+          "text": "A bald man with glasses is partially visible on the left side of the frame, looking toward the center. Suspended in the middle is a single, glowing light fixture, surrounded by numerous cables or wires that hang down from above. The background features a complex, patterned surface with geometric shapes."
+        },
+        {
+          "time_sec": 210.021,
+          "text": "The scene depicts a dimly lit, industrial interior with a central light fixture hanging above. Numerous cables and wires drape down from above, creating a tangled, chaotic arrangement. The background suggests a large, possibly mechanical or structural space with visible beams and supports."
+        },
+        {
+          "time_sec": 216.021,
+          "text": "A person is seated in a dimly lit environment, surrounded by an intricate network of cables and wires. They are focused on an object in their hands, which appears to be a small, glowing device."
+        },
+        {
+          "time_sec": 222.021,
+          "text": "A person is standing on a red surface, their legs and feet visible as they appear to be in motion, possibly walking or shifting weight. The background is dark and indistinct, with faint, curved lines suggesting a structured environment."
+        },
+        {
+          "time_sec": 228.021,
+          "text": "A person is holding a flashlight and shining it on a metal grate, illuminating a greenish surface beneath. The background shows hanging cables and a dimly lit environment."
+        },
+        {
+          "time_sec": 234.021,
+          "text": "Two figures are positioned in a dimly lit space with vertical structures surrounding them. The figure in the foreground is leaning forward, while the other stands behind, both appearing to be observing something ahead."
+        }
+      ]
+    },
+    "hemo_magnificent": {
+      "frames": [
+        {
+          "time_sec": 180.023,
+          "text": "A small animal with a long snout is looking up at a large, pink, winged creature that is extending a hand toward it. The setting appears to be outdoors with trees in the background."
+        },
+        {
+          "time_sec": 186.023,
+          "text": "A bird with a dark head and a bright orange chest is standing in tall grass, facing forward with its beak slightly open."
+        },
+        {
+          "time_sec": 192.023,
+          "text": "A group of people are gathered around a person lying on a platform. One individual is raising their arm, appearing to perform a ritualistic act, while others hold the person down or assist with the procedure. A vessel is held near the person\u2019s body, and a stream of liquid is depicted falling from the raised arm."
+        },
+        {
+          "time_sec": 198.023,
+          "text": "A person is seated at a table, holding a loaf of bread, with a golden chalice placed prominently in front of them. Another individual is partially visible, reclining nearby."
+        },
+        {
+          "time_sec": 204.023,
+          "text": "A small white building with columns stands in a wooded area, with a tall flagpole bearing an American flag beside it. Several people are visible near the base of the flagpole."
+        },
+        {
+          "time_sec": 210.023,
+          "text": "NONE"
+        },
+        {
+          "time_sec": 216.023,
+          "text": "In a forest clearing, a group of small animals, including a fox, a deer, and a frog, are gathered and looking up at a large, glowing humanoid figure standing before them. The figure appears to be emitting light and has its arms raised."
+        },
+        {
+          "time_sec": 222.023,
+          "text": "Two men are standing in a laboratory. The man on the right is gesturing with his right hand while speaking, and the man on the left is looking forward with a surprised expression. Behind them, scientific equipment and a large poster are visible."
+        },
+        {
+          "time_sec": 228.023,
+          "text": "Two men are in a room with multiple monitors displaying images. The man in the foreground is pointing toward something off-screen while looking intently in that direction, and the other man stands beside him, also looking in the same direction."
+        },
+        {
+          "time_sec": 234.023,
+          "text": "A man in a light-colored shirt and tie stands in what appears to be a laboratory or office, looking upward with a startled or concerned expression. Behind him, framed images or equipment are visible on the walls."
+        }
+      ]
+    },
+    "his_girl_friday": {
+      "frames": [
+        {
+          "time_sec": 180.054,
+          "text": "In an office setting, a woman in a hat and suit stands near a desk, while a man in a trench coat leans over it, appearing to examine or handle documents. Another man, seated and wearing a fedora, looks toward them. The desk is cluttered with papers, a typewriter, and other office supplies."
+        },
+        {
+          "time_sec": 186.054,
+          "text": "In an office setting, a man in a suit is interacting with a woman in a striped jacket and hat while another man in a vest observes. A fourth man in a hat stands nearby, and the room contains desks, papers, and a typewriter."
+        },
+        {
+          "time_sec": 192.054,
+          "text": "In an office setting, four individuals are gathered around a desk cluttered with papers and a telephone. A woman in a hat stands with her arms crossed, while a man in a vest looks toward a man in a suit who is facing away from the camera. Another man in a suit stands near the desk, observing the interaction."
+        },
+        {
+          "time_sec": 198.054,
+          "text": "Two men are engaged in a conversation in an office setting. One man, wearing glasses and a vest, is seated and appears to be speaking, while the other, dressed in a suit, stands facing him. Behind them are shelves with various items and a framed picture on the wall."
+        },
+        {
+          "time_sec": 204.054,
+          "text": "Two men are engaged in a conversation in an office setting. The man on the left, wearing glasses and a vest, appears to be speaking earnestly to the other man, who is dressed in a suit and facing him. A telephone and framed artwork are visible in the background."
+        },
+        {
+          "time_sec": 210.054,
+          "text": "Two men are standing in an office-like setting. The man on the left, wearing glasses and a vest, looks down with a serious expression. The man on the right, dressed in a suit, leans forward slightly, also appearing focused or concerned."
+        },
+        {
+          "time_sec": 216.054,
+          "text": "Two men are engaged in a conversation in an office setting. The man on the right, dressed in a suit, gestures with his hands as he speaks, while the other man, wearing a vest and glasses, listens attentively. Behind them, a door with a framed picture is visible, and a desk with papers sits between them."
+        },
+        {
+          "time_sec": 222.054,
+          "text": "Two men are engaged in a conversation in an office setting. One man, wearing glasses and a vest, appears to be speaking earnestly to the other, who is dressed in a suit and facing him. Behind them, shelves with files or boxes are visible."
+        },
+        {
+          "time_sec": 228.054,
+          "text": "In an office setting, a woman in a suit and hat stands with her hands on her hips, while two men in suits stand nearby. A man in a vest is moving quickly in the background, and the foreground features a cluttered desk with papers, a telephone, and other office equipment."
+        },
+        {
+          "time_sec": 234.054,
+          "text": "In an office setting, a woman in a suit and hat stands near a desk, smiling as she looks toward a man in a suit who stands nearby with his hands in his pockets. The room contains office furniture, including a filing cabinet, chairs, and various desk items."
+        }
+      ]
+    },
+    "inspector_general": {
+      "frames": [
+        {
+          "time_sec": 180.023,
+          "text": "A group of men are gathered around a table in what appears to be an indoor setting. One man is seated at the table, gesturing with his hands as if speaking, while the others stand around him, observing or listening. A bottle and some papers are on the table."
+        },
+        {
+          "time_sec": 186.023,
+          "text": "A man in a dark robe with a fur collar sits at a table, holding a glass and looking upward with an expressive face. Another person stands nearby, holding a bottle, suggesting a social gathering or event."
+        },
+        {
+          "time_sec": 192.023,
+          "text": "A group of men are gathered around a table in what appears to be an indoor setting. One man is seated at the table, while others stand around him, seemingly engaged in a serious discussion or confrontation. A bottle is visible on the table, and papers are spread out before the seated man."
+        },
+        {
+          "time_sec": 198.023,
+          "text": "A man in a blue uniform with orange trim is standing with his back to the viewer, facing a doorway. He appears to be interacting with another person who is partially visible beside him. The setting is an interior space with a stone wall and a candlestick on a surface to the right."
+        },
+        {
+          "time_sec": 204.023,
+          "text": "Inside a dimly lit room, a man in a dark robe and hat is gesturing emphatically toward another man wearing a decorated uniform with a red collar. A third person stands nearby, partially obscured. The setting appears to be an interior space with wooden elements and hanging items in the background."
+        },
+        {
+          "time_sec": 210.023,
+          "text": "Three men are standing in a dimly lit, stone-walled interior space. One man in a dark cloak and hat faces another man in a red coat, appearing to converse. A third man stands nearby, observing them."
+        },
+        {
+          "time_sec": 216.023,
+          "text": "Two men are engaged in a conversation inside a dimly lit, rustic interior. One man, wearing a dark hat and cloak, gestures with his hand while speaking to the other, who is dressed in a red coat and faces him with his back partially turned."
+        },
+        {
+          "time_sec": 222.023,
+          "text": "Two individuals stand at the entrance of a dimly lit establishment, one in a red coat and the other in a dark cloak and hat. They appear to be entering or exiting, with the person in the cloak moving forward toward the doorway. A sign with partially visible lettering is mounted above the door."
+        },
+        {
+          "time_sec": 228.023,
+          "text": "A man in a red coat stands with his back to the camera, facing a group of men. One man in a blue uniform with medals stands out, looking sternly at the man in red. Other men in dark coats stand nearby, observing the interaction."
+        },
+        {
+          "time_sec": 234.023,
+          "text": "An older man in period attire sits at a desk in a dimly lit room, his hands resting on papers. A bottle and other items are on the desk in front of him."
+        }
+      ]
+    },
+    "jack_beanstalk": {
+      "frames": [
+        {
+          "time_sec": 180.031,
+          "text": "In a hallway with patterned wallpaper, a man in a suit stands beside a young boy, both looking toward a woman in a blouse and skirt. The woman is smiling and appears to be speaking to them. A wall-mounted clock and a door with arched windows are visible in the background."
+        },
+        {
+          "time_sec": 186.031,
+          "text": "In a hallway with patterned wallpaper, a man in a suit stands beside a young boy, his hand on the boy\u2019s shoulder. A woman in a blouse and skirt stands nearby, looking at the boy. A wall-mounted clock and a light fixture are visible in the background."
+        },
+        {
+          "time_sec": 192.031,
+          "text": "In a hallway with floral wallpaper, a man in a suit, a woman in a blouse and skirt, and a young boy in a plaid jacket stand together. The woman and boy are looking toward the man, who appears to be speaking to them. A wall-mounted clock and a door with arched windows are visible in the background."
+        },
+        {
+          "time_sec": 198.031,
+          "text": "In a hallway with floral wallpaper, a woman in a white blouse and dark skirt gestures toward a young boy in a plaid robe while a man in a suit stands nearby, all appearing to be engaged in a conversation. A wall-mounted clock and a door are visible in the background."
+        },
+        {
+          "time_sec": 204.031,
+          "text": "A man in a suit stands in front of a floral-patterned wall, looking slightly to his right with a composed expression. He wears a dark suit, white shirt, and dark tie, with a white pocket square visible."
+        },
+        {
+          "time_sec": 210.031,
+          "text": "A woman with styled hair and a white blouse with a dark bow at the collar stands indoors, looking slightly upward and to her right with a gentle expression. Behind her, floral-patterned wallpaper and a framed picture are visible."
+        },
+        {
+          "time_sec": 216.031,
+          "text": "A man in a suit and tie stands in front of a floral-patterned wall, looking off to the side with a serious expression."
+        },
+        {
+          "time_sec": 222.031,
+          "text": "A woman with styled hair stands indoors, wearing a light-colored blouse with a dark bow at the collar. She looks off to the side with a thoughtful expression, her gaze directed away from the camera. Behind her, floral-patterned wallpaper and a framed picture are visible on the wall."
+        },
+        {
+          "time_sec": 228.031,
+          "text": "A man in a suit stands near a doorway, smiling as he reaches for the doorknob. In the background, a woman with a floral head covering walks away from the door, her back turned. The room has patterned wallpaper and a wooden cabinet."
+        },
+        {
+          "time_sec": 234.031,
+          "text": "A white car is parked on a street at night, with people walking on the sidewalk near storefronts. A person is visible inside the car, and another car is parked behind it."
+        }
+      ]
+    },
+    "jackie_robinson": {
+      "frames": [
+        {
+          "time_sec": 180.006,
+          "text": "A person is putting on a leather glove while seated on a bench with a striped cushion. The glove is being carefully slipped onto their hand."
+        },
+        {
+          "time_sec": 186.006,
+          "text": "A young boy stands outdoors holding a baseball glove, looking upward with a thoughtful expression. Behind him, a row of parked cars is visible on a dirt road."
+        },
+        {
+          "time_sec": 192.006,
+          "text": "A person is running along a sandy path beside a tall wall, with sparse vegetation along the edge of the path."
+        },
+        {
+          "time_sec": 198.006,
+          "text": "A woman is standing at a table in a kitchen, folding or arranging clothes. A young boy stands nearby, looking down at something in his hands."
+        },
+        {
+          "time_sec": 204.006,
+          "text": "A woman in an apron is embracing a young boy in a kitchen. The boy is smiling and looking up at her. A towel hangs on a hook behind the woman, and a door with glass panes is visible to the right."
+        },
+        {
+          "time_sec": 210.006,
+          "text": "A person walks down a rural road, carrying a bundle, with trees and foliage lining the path. A calendar is visible in the upper right corner."
+        },
+        {
+          "time_sec": 216.006,
+          "text": "The frame displays large, bold text indicating dates, including \"APRIL 18\" and \"AUGUST 14,\" with \"1932\" prominently centered, suggesting a historical or commemorative context."
+        },
+        {
+          "time_sec": 222.006,
+          "text": "A man is working on a motorcycle engine, using tools to adjust or repair parts. He is bent over the engine, which is mounted on a stand, and appears focused on his task. The setting looks like a workshop or garage with various tools and equipment visible around him."
+        },
+        {
+          "time_sec": 228.006,
+          "text": "A man is bent over, placing items into the basket of a bicycle parked on a sidewalk next to a calendar."
+        },
+        {
+          "time_sec": 234.006,
+          "text": "A man stands beside a bicycle with a basket, adjusting or securing a large, cylindrical object on the bike's rear rack. The scene takes place outdoors near a tree and a building with visible signage."
+        }
+      ]
+    },
+    "jigsaw_1949": {
+      "frames": [
+        {
+          "time_sec": 180.023,
+          "text": "A person is examining a stack of documents and a tag with handwritten notes, including the word \"Rush!\" and other markings, suggesting urgent or important information."
+        },
+        {
+          "time_sec": 186.023,
+          "text": "A person is reviewing documents and a tag with handwritten notes, including the word \"Rush!\" and other markings, suggesting urgent or prioritized tasks."
+        },
+        {
+          "time_sec": 192.023,
+          "text": "A person is holding and examining a stack of documents and a tag with handwritten notes, including the word \"Rush!\" and other markings, suggesting urgent or prioritized paperwork."
+        },
+        {
+          "time_sec": 198.023,
+          "text": "A man in a suit is seated at a desk, holding and reading a newspaper with visible headlines. A glass bottle sits on the desk beside him."
+        },
+        {
+          "time_sec": 204.023,
+          "text": "A man sits at a desk in a dimly lit room, gesturing with his hand as he speaks to another person seated across from him. Papers and a newspaper are spread out on the desk between them."
+        },
+        {
+          "time_sec": 210.023,
+          "text": "A man in a suit is seated at a desk, holding and reading a newspaper. The newspaper has visible text, including the words \u201cER\u201d and \u201cHOLD.\u201d"
+        },
+        {
+          "time_sec": 216.023,
+          "text": "A man in a suit is seated at a desk, holding up a newspaper and reading aloud from it. He appears to be delivering news or commentary, with a serious expression. A large, ornate lamp is visible on the desk beside him."
+        },
+        {
+          "time_sec": 222.023,
+          "text": "A man in a suit sits at a desk, looking down at papers in front of him. A dark, ornate decanter rests on the desk beside him."
+        },
+        {
+          "time_sec": 228.023,
+          "text": "A man sits at a desk in a dimly lit room, intently reading a newspaper. Another person is seated across from him, partially visible, with their hand resting on the table."
+        },
+        {
+          "time_sec": 234.023,
+          "text": "A man sits at a desk in an office, intently reading a newspaper. Another person is seated across from him, partially visible, with their hand resting near the desk. Through a window behind them, a cityscape with tall buildings is visible."
+        }
+      ]
+    },
+    "pied_piper": {
+      "frames": [
+        {
+          "time_sec": 180.007,
+          "text": "A person is walking through a dense, leafy forest, their legs and feet visible as they move forward among the underbrush and fallen leaves."
+        },
+        {
+          "time_sec": 186.007,
+          "text": "A man in a red shirt stands with his back to the viewer, holding a bundle of sticks, while another person in dark clothing stands partially obscured by foliage nearby."
+        },
+        {
+          "time_sec": 192.007,
+          "text": "A man in a red tunic stands facing a young boy in a wooded area. The boy, holding a stick, looks up at the man with an expression of concern or curiosity."
+        },
+        {
+          "time_sec": 198.007,
+          "text": "A person is carrying a large bundle of sticks or branches on their shoulder while walking through a wooded area."
+        },
+        {
+          "time_sec": 204.007,
+          "text": "A man in a red jacket stands outdoors with trees behind him, smiling as he looks down at something in his hands."
+        },
+        {
+          "time_sec": 210.007,
+          "text": "People dressed in historical clothing are gathered around a cart in an outdoor setting, with some individuals standing and others crouching or sitting on the ground, appearing to be engaged in an activity involving hay or straw."
+        },
+        {
+          "time_sec": 216.007,
+          "text": "People are working in a field, gathering and bundling harvested crops. A wooden cart with a large wheel is visible nearby, and individuals are actively engaged in the agricultural task."
+        },
+        {
+          "time_sec": 222.007,
+          "text": "A group of children are gathered around a wooden structure in an outdoor setting, with one child standing atop it while others look on or interact with the structure."
+        },
+        {
+          "time_sec": 228.007,
+          "text": "A group of people are working together outdoors, handling and arranging hay bales near a wooden structure. One person stands on a raised platform, while others are positioned around, actively engaged in the task."
+        },
+        {
+          "time_sec": 234.007,
+          "text": "A group of children dressed in historical-style clothing are gathered outdoors near a wooden fence and hay bales. One boy stands on a raised platform, looking toward the others, while the children around him appear to be engaged in a shared activity or listening to him."
+        }
+      ]
+    },
+    "pioneer_one": {
+      "frames": [
+        {
+          "time_sec": 180.013,
+          "text": "A man is reclining while a person holds a thermometer near his head, suggesting a medical or health-related check-up. The setting appears to be an indoor space with a striped wall in the background."
+        },
+        {
+          "time_sec": 186.013,
+          "text": "A woman leans over a seated man, holding a pen near his head as she speaks to him. The man looks up at her with a surprised expression."
+        },
+        {
+          "time_sec": 192.013,
+          "text": "A man is seated and holding a pen to his head while a woman leans over him, appearing to speak or interact with him. The setting appears to be an indoor space with striped walls."
+        },
+        {
+          "time_sec": 198.013,
+          "text": "A man in a green shirt is seated at a desk, holding a stack of papers while raising his other hand to scratch his head. A hand extends toward him from the right side of the frame, holding a pen. A computer monitor is visible on the desk behind him."
+        },
+        {
+          "time_sec": 204.013,
+          "text": "A man in a green jacket sits at a desk, holding a pen above his head as he leans back with his eyes closed. Another person\u2019s hand is visible, holding papers near the desk, which also has a computer monitor and keyboard."
+        },
+        {
+          "time_sec": 210.013,
+          "text": "A man in a green jacket is seated at a desk with a computer monitor, holding a pen-like object above his head as if he is about to write or draw. He appears to be in a room with a striped wall behind him."
+        },
+        {
+          "time_sec": 216.013,
+          "text": "A woman is leaning over a man seated at a desk with a computer, holding a pen-like device near his head. The man appears to be looking at the screen with a focused or slightly distressed expression."
+        },
+        {
+          "time_sec": 222.013,
+          "text": "A woman is holding a thermometer to a man's forehead while he sits in a chair. The man has his arm raised, and there is a laptop on a table nearby."
+        },
+        {
+          "time_sec": 228.013,
+          "text": "A woman is holding a pen above a man's head while both are seated, and the woman is smiling as she looks down at him. The man is leaning back with his hand on his head, appearing to react to the pen being held above him."
+        },
+        {
+          "time_sec": 234.013,
+          "text": "A man in a green hoodie is seated, holding a white object to his head while looking down. Beside him, a woman in a patterned shirt is seated at a desk with a computer monitor and keyboard."
+        }
+      ]
+    },
+    "sintel": {
+      "frames": [
+        {
+          "time_sec": 180.021,
+          "text": "A person is perched on the edge of a rooftop in a narrow alleyway between old, weathered buildings. The alley is cluttered with wooden beams and debris, suggesting a dilapidated or abandoned urban environment."
+        },
+        {
+          "time_sec": 186.021,
+          "text": "A young woman with short hair stands in an alleyway between stone and brick walls, looking downward with a focused expression. She wears a tank top and has a dark object strapped to her back."
+        },
+        {
+          "time_sec": 192.021,
+          "text": "A person is kneeling on a stone-paved surface, facing a small, lifeless creature lying against a stone wall. The creature has visible injuries and blood pooling near its body. The person appears to be examining or interacting with the creature."
+        },
+        {
+          "time_sec": 198.021,
+          "text": "A small, winged creature with a reptilian appearance is perched on a stone surface, looking up at a human hand extended toward it. The creature has a wide, open mouth and appears to be in a state of surprise or alarm."
+        },
+        {
+          "time_sec": 204.021,
+          "text": "A young woman with short hair is standing in front of a stone wall, looking directly ahead with a slight smile. She is holding an object in her hand, which is partially visible."
+        },
+        {
+          "time_sec": 210.021,
+          "text": "In a dimly lit, stone-walled chamber, a person with red hair lies on the floor, clutching a small creature that appears to be a dog. The scene is cluttered with debris, broken furniture, and scattered objects, suggesting a place of disarray or aftermath."
+        },
+        {
+          "time_sec": 216.021,
+          "text": "A person with short hair is holding a small, reptilian creature in their arms. The creature is resting calmly, and the person is looking forward with a gentle expression. The setting appears to be indoors, with warm lighting and indistinct background elements."
+        },
+        {
+          "time_sec": 222.021,
+          "text": "A person is lying on a bed, partially covered by a dark blanket, with a small bowl placed nearby. Their hand is visible, resting on the blanket."
+        },
+        {
+          "time_sec": 228.021,
+          "text": "A dimly lit, cluttered room with debris and broken furniture. A person lies motionless on a bed or surface, partially covered by a pinkish cloth or garment. The scene suggests disarray and stillness."
+        },
+        {
+          "time_sec": 234.021,
+          "text": "A person lies asleep in a bed within a dimly lit, cluttered room. The space is filled with various objects and figures, including what appear to be other people or shadows moving around the sleeping individual."
+        }
+      ]
+    },
+    "sprite_fright": {
+      "frames": [
+        {
+          "time_sec": 180.001,
+          "text": "A group of people are gathered in a dense, green forest. One person is holding a notebook and pencil, another is holding a device, and a third is holding a green object. They all appear to be focused on something out of frame."
+        },
+        {
+          "time_sec": 186.001,
+          "text": "A group of people are gathered outdoors in a wooded area. One man is holding a green bottle and appears to be showing it to the others, while a woman with bright hair looks on with interest. Another man in a hat and red sunglasses stands nearby, and a fourth person in a t-shirt with a flag design is also present."
+        },
+        {
+          "time_sec": 192.001,
+          "text": "A young girl with dark hair in a ponytail is standing outdoors, holding a notebook and looking up with a concerned expression. She is surrounded by other figures, one of whom has bright orange hair, while another is partially visible with a blue and white patterned garment. The background consists of dense green foliage."
+        },
+        {
+          "time_sec": 198.001,
+          "text": "A small, mushroom-shaped creature with a red cap and green face peeks out from a hollow in a large tree trunk. It has a white beard and green hands, and it appears to be looking out curiously."
+        },
+        {
+          "time_sec": 204.001,
+          "text": "A group of people are gathered in a dense, green forest, all looking upward with expressions of surprise or concern. One person in the center holds a small, green object, while others stand around them, including a person with a large, colorful hairstyle and another wearing a hat and red-lensed sunglasses."
+        },
+        {
+          "time_sec": 210.001,
+          "text": "A group of people stands in a forest clearing, surrounded by large mushrooms. One person holds a boombox, another holds a green bottle, and a third holds a flute. They appear to be observing something in the distance."
+        },
+        {
+          "time_sec": 216.001,
+          "text": "A young girl with dark hair in a ponytail is holding a sketchbook and pencil, looking intently at something or someone off-screen. She is surrounded by lush green foliage, suggesting an outdoor setting."
+        },
+        {
+          "time_sec": 222.001,
+          "text": "A young girl with dark hair in a ponytail is outdoors, holding a pencil and a small notebook, looking surprised or concerned as she interacts with another person whose back is turned to the camera. The setting appears to be a lush, green outdoor area with foliage."
+        },
+        {
+          "time_sec": 228.001,
+          "text": "A group of people is gathered in a forest clearing. One person is kneeling while others stand around, some holding objects. A small, mushroom-like creature is nearby."
+        },
+        {
+          "time_sec": 234.001,
+          "text": "A group of mushroom-like creatures stands in a grassy area. The central creature, with a large red cap, is smiling and gesturing with its hands. Two other similar creatures are visible in the background, standing still."
+        }
+      ]
+    },
+    "suddenly_1954": {
+      "frames": [
+        {
+          "time_sec": 180.013,
+          "text": "A young boy stands on a street holding a box, looking upward with a thoughtful expression. Cars are parked along the street behind him, and a building with large windows is visible in the background."
+        },
+        {
+          "time_sec": 186.013,
+          "text": "A young boy stands on a street holding a box, smiling as he looks toward the camera. Behind him, vintage cars are parked along the curb in front of a storefront."
+        },
+        {
+          "time_sec": 192.013,
+          "text": "A young boy stands on a street holding a box, with vintage cars parked along the curb and storefronts visible in the background."
+        },
+        {
+          "time_sec": 198.013,
+          "text": "A man in a police uniform stands outdoors, looking off to the side with a serious expression. Behind him is a sign for a business, partially visible, with trees in the background."
+        },
+        {
+          "time_sec": 204.013,
+          "text": "A young boy stands on a street holding a box while a police officer in uniform speaks to him. Behind them, storefronts including \"HUBBARD'S DRY GOODS\" and parked cars are visible."
+        },
+        {
+          "time_sec": 210.013,
+          "text": "A police officer stands on a street with a young boy beside him. Behind them are storefronts, including one labeled \"HUBBARD'S DRY GOODS,\" and parked cars."
+        },
+        {
+          "time_sec": 216.013,
+          "text": "A young boy stands on a street holding a box, looking upward with an expression of surprise or wonder. Cars are parked along the street behind him, and a building with large windows is visible in the background."
+        },
+        {
+          "time_sec": 222.013,
+          "text": "The frame shows a street view with a large sign for \"HUBBARD'S DRY GOODS\" in the foreground. Behind it, another sign reads \"M & N PARKING,\" and there are trees and buildings in the background. A car is partially visible on the right side of the frame."
+        },
+        {
+          "time_sec": 228.013,
+          "text": "A woman is shopping in a grocery store, holding a bag and examining an item in her hands. Shelves stocked with canned goods and other products line the aisles around her."
+        },
+        {
+          "time_sec": 234.013,
+          "text": "A woman is shopping in a well-stocked grocery store, selecting items from shelves. In the background, a man in a uniform stands near the checkout area."
+        }
+      ]
+    },
+    "tears_of_steel": {
+      "frames": [
+        {
+          "time_sec": 180.021,
+          "text": "Two individuals stand in a cluttered room filled with books and various objects. The person on the left, dressed in a utilitarian outfit, looks toward the right, while the older person beside them gazes forward with a serious expression."
+        },
+        {
+          "time_sec": 186.021,
+          "text": "A man stands in the center of a dimly lit, overgrown courtyard surrounded by a dilapidated building with exposed brick and vegetation. He is positioned near a wooden desk and chair, with a lamp casting light on the area, while the surrounding space is filled with dense foliage and broken structures."
+        },
+        {
+          "time_sec": 192.021,
+          "text": "A group of people are gathered in a dimly lit, urban courtyard, looking toward a large, mechanical structure in the center. The setting appears to be an old, possibly industrial or abandoned area with buildings and debris surrounding them."
+        },
+        {
+          "time_sec": 198.021,
+          "text": "Three individuals are in a room with wooden walls and framed pictures. One man holds a device to his ear, another man stands in the center with a chain around his neck, and a woman stands beside him, also with a chain around her neck. They appear to be in a tense situation."
+        },
+        {
+          "time_sec": 204.021,
+          "text": "In a cluttered, dimly lit room, a man with a mechanical eye and a red bandana around his neck sits at a desk, appearing to be in conversation or reacting to something. Beside him, a woman in a military-style jacket sits with a serious expression, looking forward. The room contains various objects, including lamps, a megaphone, and what appears to be a cluttered workbench."
+        },
+        {
+          "time_sec": 210.021,
+          "text": "The frame shows an overhead view of a complex network of orange beams forming a grid-like structure, with various lighting fixtures suspended from it. Below, dark, indistinct machinery or equipment is visible, suggesting an industrial or construction setting."
+        },
+        {
+          "time_sec": 216.021,
+          "text": "A silhouetted figure stands with arms raised within a bright, glowing, circular field. The field is filled with numerous small, illuminated dots and faint, web-like lines extending outward."
+        },
+        {
+          "time_sec": 222.021,
+          "text": "Two people are walking down a street toward a large, intricate mechanical structure. The street is lined with buildings and trees, and the scene appears to be set in a city."
+        },
+        {
+          "time_sec": 228.021,
+          "text": "In a cluttered, dimly lit room, a man with a mechanical eye and blood-stained clothing points a weapon while shouting. To his left stands an older man with a stern expression, and to his right, a woman looks on with a neutral expression. The room contains various objects, including furniture and framed pictures on the walls."
+        },
+        {
+          "time_sec": 234.021,
+          "text": "Three individuals are gathered in a cluttered room. A man with a prosthetic eye is pointing forward with his right hand while placing his left arm around another man\u2019s shoulder. A woman stands to the side, looking forward with a serious expression."
+        }
+      ]
+    },
+    "unchained_goddess": {
+      "frames": [
+        {
+          "time_sec": 180.011,
+          "text": "A man in a light-colored shirt and tie stands in what appears to be an office or study, looking upward with a concerned or surprised expression. Behind him, framed portraits hang on the wall, and a television set is visible in the background."
+        },
+        {
+          "time_sec": 186.011,
+          "text": "A woman with wings is standing with her arms raised, wearing a black dress and a necklace. She is positioned between two tall, slender structures against a dark background, with other figures partially visible at the edges of the frame."
+        },
+        {
+          "time_sec": 192.011,
+          "text": "A character with a long neck and a crown is floating in the air, holding a patterned cloth. Below them, a cloud is visible."
+        },
+        {
+          "time_sec": 198.011,
+          "text": "A stylized, abstract shape resembling a flower or sunburst is depicted against a dark background, with swirling lines extending outward from its center."
+        },
+        {
+          "time_sec": 204.011,
+          "text": "Two robotic figures stand side by side against a dark background. The one on the left raises its hand in a waving gesture, while the one on the right holds a circular object. A vertical structure with intricate patterns is visible to the left."
+        },
+        {
+          "time_sec": 210.011,
+          "text": "Two men are standing in an office-like room with framed pictures on the wall behind them. The man on the left, wearing a suit and glasses, looks toward the other man, who is dressed in a light-colored shirt and tie and appears to be speaking or listening intently."
+        },
+        {
+          "time_sec": 216.011,
+          "text": "Two men are standing indoors, looking upward with expressions of surprise or concern. The room has framed pictures on the wall and a television set in the background."
+        },
+        {
+          "time_sec": 222.011,
+          "text": "A woman in a black dress sits atop a curved, ornate structure, looking down at a small, floating robot. Below her, a translucent, ghost-like figure drifts, while another small robot hovers near a cloud."
+        },
+        {
+          "time_sec": 228.011,
+          "text": "A woman with styled hair and bold makeup is posing with one hand raised near her face, wearing a dark dress and a necklace with a pendant."
+        },
+        {
+          "time_sec": 234.011,
+          "text": "Two men are standing in an office-like room with framed portraits on the wall behind them. The older man, wearing glasses and a suit, appears to be speaking while the younger man, in a light shirt and tie, listens attentively."
+        }
+      ]
+    }
+  }
+}

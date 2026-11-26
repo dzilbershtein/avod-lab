@@ -1,0 +1,90 @@
+{
+  "saved": "2026-11-26",
+  "source": "config/ad_library.json (embedding_text)",
+  "products": {
+    "ad_x2_climbing": {
+      "brand": "CRAGWELL",
+      "product_type": "outdoor and climbing gear",
+      "category": "thrill_seeker",
+      "description": "outdoor and climbing gear: ropes, boots and tents for climbing, hiking and camping in the wild"
+    },
+    "ad_x2_sailing": {
+      "brand": "CAPSTAN VOYAGES",
+      "product_type": "tall-ship sailing trips",
+      "category": "thrill_seeker",
+      "description": "sailing trips on a traditional tall ship along wild coasts, going ashore at hidden coves and sea caves"
+    },
+    "ad_x2_sports": {
+      "brand": "KESTRA SPORTS",
+      "product_type": "sports equipment",
+      "category": "thrill_seeker",
+      "description": "sports equipment for children and adults, from baseball gloves and bats to bikes and training gear"
+    },
+    "ad_x2_motorbike": {
+      "brand": "TORVANO",
+      "product_type": "motorbikes",
+      "category": "thrill_seeker",
+      "description": "motorbikes for fast rides on open roads and through city streets"
+    },
+    "ad_x2_vr": {
+      "brand": "ORBYX VR",
+      "product_type": "VR headset",
+      "category": "intellectual_explorer",
+      "description": "a virtual reality headset that lets you step into fantasy and science-fiction worlds"
+    },
+    "ad_x2_console": {
+      "brand": "KORVEX",
+      "product_type": "games console",
+      "category": "intellectual_explorer",
+      "description": "a games console for science-fiction adventures: build machines, pilot giant robots and play as a team"
+    },
+    "ad_x2_animation": {
+      "brand": "FRAMEFOLK",
+      "product_type": "3D animation software",
+      "category": "intellectual_explorer",
+      "description": "3D animation software for making your own animated films, from characters and creatures to whole fantasy worlds"
+    },
+    "ad_x2_planetarium": {
+      "brand": "SKYVAULT PLANETARIUM",
+      "product_type": "planetarium tickets",
+      "category": "intellectual_explorer",
+      "description": "planetarium shows about space, the planets and the science of the weather"
+    },
+    "ad_x2_resort": {
+      "brand": "BRIGHTSANDS",
+      "product_type": "family holiday resort",
+      "category": "content_chameleon",
+      "description": "a family holiday resort by the sea, with pools, games and a kids' club"
+    },
+    "ad_x2_toys": {
+      "brand": "TUMBLEBUN",
+      "product_type": "children's toys",
+      "category": "content_chameleon",
+      "description": "toys, cuddly animals and games for children and the whole family"
+    },
+    "ad_x2_theatre": {
+      "brand": "FOOTLIGHT ROW",
+      "product_type": "theatre and comedy tickets",
+      "category": "content_chameleon",
+      "description": "tickets for stage comedies, musicals and plays"
+    },
+    "ad_x2_podcast": {
+      "brand": "NIGHT MILES",
+      "product_type": "true-crime podcast",
+      "category": "investigative_viewer",
+      "description": "a true-crime podcast for long drives and late nights: real stories of strangers, chance meetings and deception"
+    },
+    "ad_x2_classic_car": {
+      "brand": "CHROMELINE CLASSICS",
+      "product_type": "classic car hire",
+      "category": "investigative_viewer",
+      "description": "classic car hire: vintage cars for road trips and city drives"
+    },
+    "ad_x2_newspaper": {
+      "brand": "THE INKWRIGHT",
+      "product_type": "newspaper subscription",
+      "category": "investigative_viewer",
+      "description": "a newspaper subscription with investigative journalism that follows the money and exposes wrongdoing"
+    }
+  }
+}

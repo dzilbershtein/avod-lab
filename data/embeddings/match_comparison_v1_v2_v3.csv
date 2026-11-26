@@ -1,0 +1,20 @@
+clip_id,row,top_v1,prob_v1,top_v2b,prob_v2b,top_v3,prob_v3
+big_buck_bunny,Comedy & Family,toys,0.85,toys,0.92,toys,0.891
+blood_on_sun,Action & Thrills,sports,0.552,sports,0.447,sports,0.466
+captain_kidd,Action & Thrills,climbing,0.625,climbing,0.698,climbing,0.635
+detour_1945,Crime & Drama,newspaper,0.468,newspaper,0.402,newspaper,0.436
+doa_1950,Crime & Drama,newspaper,0.602,newspaper,0.541,newspaper,0.587
+elephant_dream,Sci-Fi & Fantasy,vr,0.472,vr,0.474,vr,0.52
+hemo_magnificent,Sci-Fi & Fantasy,planetarium,0.406,planetarium,0.443,planetarium,0.441
+his_girl_friday,Comedy & Family,theatre,0.874,theatre,0.912,theatre,0.864
+inspector_general,Comedy & Family,theatre,0.782,theatre,0.828,theatre,0.797
+jack_beanstalk,Comedy & Family,resort,0.389,resort,0.617,resort,0.585
+jackie_robinson,Action & Thrills,motorbike,0.473,motorbike,0.566,motorbike,0.632
+jigsaw_1949,Crime & Drama,newspaper,0.915,newspaper,0.966,newspaper,0.906
+pied_piper,Comedy & Family,resort,0.565,resort,0.567,resort,0.599
+pioneer_one,Sci-Fi & Fantasy,vr,0.367,vr,0.356,vr,0.361
+sintel,Sci-Fi & Fantasy,animation,0.645,animation,0.78,animation,0.753
+sprite_fright,Action & Thrills,climbing,0.798,climbing,0.778,climbing,0.843
+suddenly_1954,Crime & Drama,classic_car,0.964,classic_car,0.86,classic_car,0.845
+tears_of_steel,Sci-Fi & Fantasy,vr,0.457,vr,0.496,vr,0.506
+unchained_goddess,Sci-Fi & Fantasy,planetarium,0.553,planetarium,0.449,planetarium,0.551
