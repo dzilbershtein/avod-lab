@@ -179,7 +179,14 @@ Run `?cond=exp2&test=1` several times with orientation answers that put sessions
 
 ### 9. Explanation layout
 
-`exp2.explanation_layout` is `"button"` (a *Why this ad?* button on the ad opens a popover; `banner_click` and `banner_closed` with `open_ms` are logged) or `"panel"` (a panel beside the player for the whole ad). Check both: the explanation appears only during the ad, and in the data download the row has `explanation_text`, `style_shown`, `why_clicks` and `why_open_ms`. The Experiment 2 columns appear only when the download contains Experiment 2 sessions, so an Experiment 1 download keeps its columns.
+Four layouts (README, *Switching experiments and explanation layouts*); try each with `&layout=`, e.g. `/?cond=B1m&test=1&layout=after`:
+
+- `banner`: the explanation sits over the lower part of the ad for the whole ad and disappears with it.
+- `button`: a *Why this ad?* button on the ad opens a popover; `banner_click` and `banner_closed` with `open_ms` are logged.
+- `panel`: a panel beside the player for the whole ad.
+- `after`: nothing during the ad; when it ends, a card with the explanation and “Your video resumes in 5 s”. The video stays paused under it and resumes by itself after `exp2.after_card_seconds`, or at once on **Resume now**; `banner_closed` logs `open_ms` and `reason` (`timer` or `resume_now`).
+
+In every layout B0 shows nothing. In the data download the row has `explanation_layout`, `explanation_layout_source` (`config` or `override`), `explanation_text`, `style_shown`, `why_clicks` and `why_open_ms`. The admin drop-down (Experiment 2 → *Settings*) changes the default for new sessions. The Experiment 2 columns appear only when the download contains Experiment 2 sessions, so an Experiment 1 download keeps its columns.
 
 ### 10. Experiment 1 is unaffected
 

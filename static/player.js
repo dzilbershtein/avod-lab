@@ -30,14 +30,21 @@
   const backBtn = $("back-to-browse");
   const nowWatching = $("now-watching");
   const timingChoice = $("timing-choice"); // A3 viewer-chosen timing gate
-  // Exp 2 explanation: "button" layout (button + popover on the ad) or
-  // "panel" layout (panel beside the player for the whole ad).
+  // Exp 2 explanation layouts: "banner" (on the ad for the whole ad),
+  // "button" (button + popover on the ad), "panel" (beside the player for the
+  // whole ad) or "after" (a card once the ad ends, before the video resumes).
   const whyBtn = $("why-ad-btn");
   const whyPopover = $("why-ad-popover");
   const whyPopoverText = $("why-ad-text");
   const whyClose = $("why-ad-close");
   const whyPanel = $("why-ad-panel");
   const whyPanelText = $("why-ad-panel-text");
+  const whyBanner = $("why-ad-banner");
+  const whyBannerText = $("why-ad-banner-text");
+  const whyAfter = $("why-ad-after");
+  const whyAfterText = $("why-ad-after-text");
+  const whyAfterCount = $("why-ad-after-count");
+  const whyAfterResume = $("why-ad-after-resume");
 
   // Drawn icons: the ▶ / ▮▮ characters render as emoji or at odd sizes on some systems.
   const ICON_PLAY = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
@@ -225,6 +232,7 @@
           reason: reason || "manual",
         });
       }
+      if (cancelAfterCard) cancelAfterCard();
       hardStopAd();
       content.pause();
       content.removeAttribute("src");
@@ -514,7 +522,11 @@
     fetch("/api/exp2/ad", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ session_id: Session.id, title_id: title.id }),
+      // ?layout= on the study URL tries one explanation layout without changing the config.
+      body: JSON.stringify({
+        session_id: Session.id, title_id: title.id,
+        layout: new URLSearchParams(window.location.search).get("layout") || undefined,
+      }),
     })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((data) => {
@@ -557,9 +569,13 @@
     if (!ex || !ex.text) return;
     const { Session } = window.experiment;
     const info = { ad_id: ad.id, title_id: titleId(), layout: ex.layout, type: ex.type, style: ex.style, text: ex.text };
+    if (ex.layout === "after") return; // shown by finishAd once the ad ends
     if (ex.layout === "panel") {
       renderExplanation(whyPanelText, ex.text);
       whyPanel.classList.remove("hidden");
+    } else if (ex.layout === "banner") {
+      renderExplanation(whyBannerText, ex.text);
+      whyBanner.classList.remove("hidden");
     } else {
       renderExplanation(whyPopoverText, ex.text);
       whyBtn.classList.remove("hidden");
@@ -591,6 +607,42 @@
     whyBtn.classList.add("hidden");
     whyBtn.onclick = null;
     whyPanel.classList.add("hidden");
+    whyBanner.classList.add("hidden");
+  }
+
+  // "after" layout: the card stays for ex.after_seconds (or until Resume now),
+  // then `next` resumes the video. Logged like the other layouts: banner_shown,
+  // then banner_closed with how long it was open and why it closed.
+  let cancelAfterCard = null; // set while the after card is open; teardown closes it without resuming
+  function showAfterCard(ad, next) {
+    const ex = ad.explanation;
+    const { Session } = window.experiment;
+    const info = { ad_id: ad.id, title_id: titleId(), layout: "after", type: ex.type, style: ex.style, text: ex.text };
+    renderExplanation(whyAfterText, ex.text);
+    whyAfter.classList.remove("hidden");
+    playerControls.classList.add("hidden");
+    const shownAt = performance.now();
+    const total = Number(ex.after_seconds) > 0 ? Number(ex.after_seconds) : 5;
+    let left = total;
+    const render = () => { whyAfterCount.textContent = `Your video resumes in ${left} s`; };
+    render();
+    Session.log("banner_shown", info);
+    let done = false;
+    const close = (reason) => {
+      if (done) return;
+      done = true;
+      clearInterval(timer);
+      whyAfter.classList.add("hidden");
+      whyAfterResume.onclick = null;
+      playerControls.classList.remove("hidden");
+      cancelAfterCard = null;
+      Session.log("banner_closed", { title_id: titleId(), layout: "after", open_ms: Math.round(performance.now() - shownAt), reason });
+      if (reason !== "teardown") next();
+    };
+    cancelAfterCard = () => close("teardown");
+    const timer = setInterval(() => { left -= 1; if (left <= 0) close("timer"); else render(); }, 1000);
+    whyAfterResume.onclick = () => close("resume_now");
+    whyAfterResume.focus({ preventScroll: true });
   }
 
   document.addEventListener("keydown", (e) => {
@@ -736,14 +788,19 @@
     });
     const placement = ad.placement;
     hardStopAd();
-    if (placement === "preroll" || placement === "midroll") {
-      content.classList.remove("hidden");
-      playContent();
-    } else if (placement === "postroll") {
-      // A0: content already ended; ad finished — tear down and show done.
-      Player.teardown("postroll_complete");
-      window.experiment.show("done");
-    }
+    const next = () => {
+      if (placement === "preroll" || placement === "midroll") {
+        content.classList.remove("hidden");
+        playContent();
+      } else if (placement === "postroll") {
+        // A0: content already ended; ad finished — tear down and show done.
+        Player.teardown("postroll_complete");
+        window.experiment.show("done");
+      }
+    };
+    const ex = ad.explanation;
+    if (ex && ex.text && ex.layout === "after" && reason !== "source_error") showAfterCard(ad, next);
+    else next();
   }
 
   function hardStopAd() {

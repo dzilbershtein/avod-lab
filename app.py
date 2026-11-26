@@ -22,6 +22,7 @@ import json
 import math
 import os
 import random
+import re
 import secrets
 import sqlite3
 import time
@@ -34,8 +35,10 @@ from flask import (
     abort,
     g,
     jsonify,
+    redirect,
     render_template,
     request,
+    url_for,
 )
 
 # --------------------------------------------------------------------------- #
@@ -539,8 +542,22 @@ def _exp2_cell_info(cfg: dict, code: str) -> dict:
         "code": code,
         "explanation_type": cell.get("explanation_type"),
         "explanation_style": cell.get("explanation_style"),
-        "explanation_layout": (cfg.get("exp2") or {}).get("explanation_layout", "button"),
+        "explanation_layout": _exp2_layout(cfg.get("exp2") or {}),
     }
+
+
+# Experiment 2 explanation layouts (see README, "Explanation layouts").
+EXP2_LAYOUTS = {
+    "banner": "Banner on the ad, for the whole 15 seconds",
+    "button": "'Why this ad?' button on the ad, opens on click",
+    "panel": "Panel beside the player, for the whole ad",
+    "after": "Card after the ad, before the video resumes",
+}
+
+
+def _exp2_layout(exp2: dict) -> str:
+    layout = exp2.get("explanation_layout", "button")
+    return layout if layout in EXP2_LAYOUTS else "button"
 
 
 def _is_exp2_session(cfg: dict, row) -> bool:
@@ -616,7 +633,8 @@ def _exp2_assign(db: sqlite3.Connection, sid: str, now: datetime,
         "explanation_type": cell.get("explanation_type"),
         "cell_style": cell.get("explanation_style"),
         "style_shown": _exp2_style(cell.get("explanation_style"), state),
-        "explanation_layout": exp2.get("explanation_layout", "button"),
+        "explanation_layout": _exp2_layout(exp2),
+        "explanation_layout_source": "config",
         "orientation_placeholder": bool(exp2.get("orientation", {}).get("placeholder")),
     })
     db.execute("UPDATE sessions SET exp2_state = ?, exp2_group = ? WHERE id = ?",
@@ -790,6 +808,8 @@ def exp2_ad():
     now = datetime.now(timezone.utc)
     state = _exp2_assign(db, sid, now)  # assigns the cell if the browser's call never arrived
     exp2 = cfg.get("exp2", {})
+    if data.get("layout") in EXP2_LAYOUTS:  # ?layout= on the study URL, for testing
+        state.update(explanation_layout=data["layout"], explanation_layout_source="override")
     category = title.get("relevant_ad_category")
     product, selection = _exp2_pick_product(exp2, title_id, category)
     key = f"{state.get('age_band')}_{state.get('day_type')}_{state.get('daypart')}"
@@ -828,6 +848,7 @@ def exp2_ad():
             "type": state["explanation_type"],
             "style": state["style_shown"],
             "layout": state["explanation_layout"],
+            "after_seconds": exp2.get("after_card_seconds", 5),
             "text": state["explanation_text"],
         },
     })
@@ -848,6 +869,24 @@ ADMIN_EXPERIMENTS = {
     "exp1": "Experiment 1 — ad timing × relevance",
     "exp2": "Experiment 2 — ad explanations",
 }
+
+
+@app.post("/admin/exp2_layout")
+def admin_set_exp2_layout():
+    """Set the default Exp 2 explanation layout (exp2.explanation_layout in
+    config/experiment.json). Applies to sessions assigned from now on."""
+    _require_admin()
+    layout = request.form.get("layout")
+    if layout not in EXP2_LAYOUTS:
+        abort(400, "unknown layout")
+    text = CONFIG_PATH.read_text()
+    new, n = re.subn(r'("explanation_layout"\s*:\s*)"[^"]*"', lambda m: f'{m.group(1)}"{layout}"', text, count=1)
+    if n != 1:
+        abort(500, "exp2.explanation_layout not found in config/experiment.json")
+    json.loads(new)  # never write a broken config
+    CONFIG_PATH.write_text(new)
+    return redirect(url_for("admin", token=request.args.get("token"), exp="exp2",
+                            data=request.args.get("data") or "real"))
 
 
 @app.get("/admin")
@@ -975,7 +1014,9 @@ def _admin_exp2(db: sqlite3.Connection, cfg: dict, is_test: int) -> dict:
         "exp2_by_group": by_group,
         "exp2_pending": n_pending,
         "exp2_target": exp2.get("target_per_cell"),
-        "exp2_layout": exp2.get("explanation_layout", "button"),
+        "exp2_layout": _exp2_layout(exp2),
+        "exp2_layouts": EXP2_LAYOUTS,
+        "exp2_after_seconds": exp2.get("after_card_seconds", 5),
         "exp2_clips": dict(sorted(clips.items(), key=lambda kv: (kv[1]["row"], kv[1]["title"]))),
         "exp2_products": dict(sorted(products.items())),
         "exp2_fallback": n_fallback,
@@ -1041,7 +1082,7 @@ def admin_export_participants_csv():
         "cell", "age_band", "day_type", "daypart", "profile_key",
         "nfc_mean", "skep_mean", "susc_mean", "elaboration_z", "persuasion_z",
         "elaboration_group", "persuasion_group", "orientation_group",
-        "explanation_type", "cell_style", "style_shown", "explanation_layout",
+        "explanation_type", "cell_style", "style_shown", "explanation_layout", "explanation_layout_source",
         "explanation_text", "product_id", "selection_method", "selection_rule", "selection_score_type",
         "selection_scores", "selection_scores_by_space", "selection_probabilities", "selection_kept",
         "exp2_ad_id", "ad_placeholder", "ad_fallback",

@@ -4,7 +4,7 @@ Browser-based AVOD stimulus platform for two experiments: **Experiment 1**, a 4 
 
 **Contents**
 
-- [Quick start](#quick-start)
+- [Quick start](#quick-start) — [switching experiments and layouts](#switching-experiments-and-explanation-layouts)
 - [Content and ad videos](#content-and-ad-videos) — [catalogue](#content-catalogue) · [content categories](#content-categories) · [how a creative is chosen](#how-a-creative-is-chosen)
 - [Conditions and assignment](#conditions-and-assignment)
 - [Experiment 2 — ad explanations](#experiment-2--ad-explanations)
@@ -31,6 +31,38 @@ Admin panel (session list, cell balance, data download): `http://localhost:8000/
 The drop-downs at the top switch between **Experiment 1** and **Experiment 2** (`&exp=exp1|exp2`; the live one, `active_experiment`, is the default) and between real and test sessions (`&data=test`). Each view has that experiment's balance, URLs, sessions and its own CSV download (`/admin/export_participants.csv?exp=exp2`); the Experiment 2 view also shows cells by orientation group, the selection settings, and which product each clip showed against what the logged pick probabilities predict.
 
 `requirements.txt` (Flask, gunicorn) is all the study server needs. Building the video assets happens on your own machine and needs `pip install -r requirements-build.txt` (Pillow, yt-dlp) plus `ffmpeg`/`ffprobe` on PATH.
+
+### Switching experiments and explanation layouts
+
+**Which experiment participants get.** The plain study link (`/`) assigns the experiment named by `active_experiment` in `config/experiment.json`:
+
+```json
+"active_experiment": "exp1",     ← "exp2" to run Experiment 2 for everyone
+```
+
+It takes effect for the next session that starts; no restart is needed. Either experiment can also be opened on its own without changing the setting, e.g. for testing:
+
+| URL | Opens |
+|---|---|
+| `/?cond=A2&test=1` | Experiment 1, condition A2 (also `A0`, `A1`, `A3`) |
+| `/?cond=exp2&test=1` | Experiment 2, cell assigned as for a participant |
+| `/?cond=B1m&test=1` | Experiment 2, a fixed cell (`B0`, `B1m`, `B1x`, `B1g`, `B2m`, `B2x`, `B2g`) |
+
+The admin panel's **Experiment** drop-down only changes which experiment you are *looking at*, not which one is live; the live one is marked *(live)*.
+
+**How the Experiment 2 explanation is shown.** Four layouts, the same text in each:
+
+| Layout | What the participant sees |
+|---|---|
+| `banner` | A *Why this ad?* banner over the lower part of the ad, for the whole 15 seconds |
+| `button` | A *Why this ad?* button on the ad; the explanation opens only on click (clicks and time open are logged) |
+| `panel` | A panel beside the player for the whole ad; the player shrinks to make room |
+| `after` | A card after the ad ends, before the video resumes: “Your video resumes in 5 s” or **Resume now** (`exp2.after_card_seconds`); lengthens the break |
+
+- **Default for all new sessions:** admin panel → Experiment 2 → *Settings* → *Explanation layout* drop-down. It saves `exp2.explanation_layout` in `config/experiment.json` (or edit that line yourself) and applies to sessions assigned from then on.
+- **One session only:** add `&layout=banner|button|panel|after` to a study URL, e.g. `/?cond=B1m&test=1&layout=after`. The config is not changed.
+
+Every session logs the layout it got (`explanation_layout`) and whether it came from the config or a `&layout=` link (`explanation_layout_source`, in the CSV export). B0 shows no explanation in any layout.
 
 ---
 
@@ -260,7 +292,8 @@ Implemented in [`static/survey.js`](static/survey.js); every item requires an an
 | `catalog.hero` | `random` | Featured title chosen per participant; a title ID fixes it |
 | `prolific_completion_url` | `""` | Prolific completion link shown on the final screen |
 | `active_experiment` | `exp1` | Which experiment the plain study link assigns; `exp2` for Experiment 2 |
-| `exp2.explanation_layout` | `button` | Exp 2 explanation as a *Why this ad?* button with a popover, or `panel` beside the player |
+| `exp2.explanation_layout` | `button` | Exp 2 explanation layout: `banner`, `button`, `panel` or `after` (see [switching](#switching-experiments-and-explanation-layouts)) |
+| `exp2.after_card_seconds` | `5` | How long the `after` card stays before the video resumes by itself |
 
 Each condition's ad slot has `ad_relevance`: `balanced` (the server assigns the arm; used by A0–A3), `relevant` or `irrelevant`. To add a creative, add it to `config/ad_library.json` with one of the four category IDs and generate its MP4 into `static/ads/`.
 

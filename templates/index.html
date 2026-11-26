@@ -79,6 +79,25 @@
         <div id="why-ad-text" class="why-ad-body"></div>
       </div>
 
+      <!-- Experiment 2, "banner" layout: on the ad, for the whole ad -->
+      <div id="why-ad-banner" class="hidden" aria-live="polite">
+        <strong class="why-ad-banner-label">Why this ad?</strong>
+        <div id="why-ad-banner-text" class="why-ad-body"></div>
+      </div>
+
+      <!-- Experiment 2, "after" layout: a card once the ad ends, before the video resumes -->
+      <div id="why-ad-after" class="hidden" role="dialog" aria-labelledby="why-ad-after-title">
+        <div class="why-ad-after-card">
+          <p class="why-ad-after-eyebrow">About the ad you just saw</p>
+          <h3 id="why-ad-after-title">Why this ad?</h3>
+          <div id="why-ad-after-text" class="why-ad-body"></div>
+          <div class="why-ad-after-foot">
+            <span id="why-ad-after-count"></span>
+            <button id="why-ad-after-resume" type="button">Resume now</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Content controls overlay -->
       <div id="player-controls">
         <button id="play-pause" type="button" aria-label="Play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>

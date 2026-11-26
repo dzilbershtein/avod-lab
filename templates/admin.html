@@ -229,7 +229,22 @@
       <div class="admin-card">
         <h2>Settings</h2>
         <dl class="kv">
-          <dt>Explanation layout</dt><dd><code>{{ exp2_layout }}</code></dd>
+          <dt>Explanation layout</dt>
+          <dd>
+            <form class="switcher" method="post" action="{{ url_for('admin_set_exp2_layout', token=token, data=data) }}" style="display:inline-flex;margin:0;">
+              <select name="layout" aria-label="Explanation layout" onchange="this.form.submit()">
+                {% for code, name in exp2_layouts.items() %}
+                  <option value="{{ code }}" {{ 'selected' if code == exp2_layout }}>{{ code }} — {{ name }}</option>
+                {% endfor %}
+              </select>
+              <noscript><button type="submit">Set</button></noscript>
+            </form>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+              Saved to <code>exp2.explanation_layout</code>; applies to sessions assigned from now on.
+              {% if exp2_layout == 'after' %}The card stays {{ exp2_after_seconds }} s (<code>after_card_seconds</code>) unless “Resume now” is clicked.{% endif %}
+              To try one layout without changing it, add <code>&amp;layout=banner|button|panel|after</code> to a study URL.
+            </div>
+          </dd>
           <dt>Selection</dt>
           <dd>
             {% set sp = exp2_selection.get('spaces') or {'image': 1} %}

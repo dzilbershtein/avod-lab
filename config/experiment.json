@@ -518,7 +518,8 @@
       "B2g"
     ],
     "explanation_layout": "button",
-    "_explanation_layout_options": "button: a 'Why this ad?' button on the ad opens a popover. panel: a panel beside the player for the whole ad.",
+    "_explanation_layout_options": "banner: a banner on the ad for the whole 15 s. button: a 'Why this ad?' button on the ad opens a popover. panel: a panel beside the player for the whole ad. after: a card after the ad, before the video resumes (after_card_seconds, or Resume now). Switch in /admin (Experiment 2 view) or per session with &layout=.",
+    "after_card_seconds": 5,
     "target_per_cell": 32,
     "_target_per_cell_note": "placeholder, not final",
     "products": {

@@ -322,6 +322,61 @@ button:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2p
   color: var(--text);
 }
 #why-ad-panel h3 { margin: 0 0 10px; font-size: 17px; }
+/* Banner layout: over the lower part of the ad for the whole ad. */
+#why-ad-banner {
+  position: absolute;
+  left: 50%;
+  bottom: 56px;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: min(760px, calc(100% - 48px));
+  max-height: 45%;
+  overflow-y: auto;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: rgba(10, 10, 12, 0.82);
+  color: var(--text);
+  text-align: left;
+}
+#why-ad-banner .why-ad-banner-label { display: block; margin-bottom: 4px; font-size: 15px; }
+#why-ad-banner .why-ad-body { font-size: 15px; line-height: 1.45; }
+#why-ad-banner .why-ad-body p:last-child, #why-ad-banner .why-ad-body ul:last-child { margin-bottom: 0; }
+/* After layout: a card over the player once the ad ends. */
+#why-ad-after {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.72);
+}
+.why-ad-after-card {
+  width: min(560px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 22px 26px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+.why-ad-after-eyebrow { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.why-ad-after-card h3 { margin: 0 0 10px; font-size: 19px; }
+.why-ad-after-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; color: var(--muted); font-size: 14px; }
+#why-ad-after-resume {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent, #e50914);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+#why-ad-after-resume:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
 
 
 /* A3 — timing-choice gate: fullscreen overlay shown before playback starts */
