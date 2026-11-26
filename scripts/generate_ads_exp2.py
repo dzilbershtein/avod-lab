@@ -10,9 +10,12 @@ versions, one per profile key:
 
   age     young / older       → call-to-action benefit
   day     weekday / weekend   → headline (short vs. leisurely)
-  daypart day / night         → the whole scene drawn by day or by night
+  daypart day / night         → one line on the end card (e.g. matinee vs. evening shows)
 
-No version names age, days or time. The price never varies.
+Only text differs between the 8 versions: the scene, product, art, music,
+timing and price are the same, and the scene is always drawn by day, so the
+explanation is the only thing a cell changes and the art carries no profile
+cue. No version names age, days or time.
 
 Each 15-second spot is laid out like a real video ad: an illustrated scene
 with slow camera motion (the scene alone for the first second), then the
@@ -57,6 +60,27 @@ DAYPARTS = ("day", "night")
 
 # Seconds of scene alone before the product and headline come in.
 INTRO_SEC = 1.0
+
+# Every version is drawn in daylight; daypart changes only the end-card line below.
+SCENE_DAYPART = "day"
+
+# Daypart line on the end card, (daytime, evening) per product (DRAFT).
+WHEN = {
+    "climbing": ("Trails that start at sunrise", "Camp under the stars"),
+    "sailing": ("Morning departures", "Sunset departures"),
+    "sports": ("Afternoon training sessions", "Evening training sessions"),
+    "motorbike": ("Daytime test rides", "Evening test rides"),
+    "vr": ("Worlds for a free afternoon", "Worlds for a late night"),
+    "console": ("Quick play in the afternoon", "Late-night co-op"),
+    "animation": ("Free daytime tutorials", "Late-night live tutorials"),
+    "planetarium": ("Afternoon shows", "Late shows"),
+    "resort": ("Sunny days by the pool", "Evening shows for kids"),
+    "toys": ("Daytime play", "Bedtime stories included"),
+    "theatre": ("Matinee performances", "Evening performances"),
+    "podcast": ("New episodes every morning", "New episodes every night"),
+    "classic_car": ("Daytime hire", "Evening hire"),
+    "newspaper": ("Morning edition", "Evening edition"),
+}
 
 # ─────────────────────────────────────────────────────────────────────────────
 # DRAFT products — wording not approved. One block per product:
@@ -897,7 +921,7 @@ def version_frames(key, age, day, daypart):
     p = PRODUCTS[key]
     acc = p["acc"]
     bw, bh = int(W * 1.12), int(H * 1.12)                       # room for slow camera motion
-    scene = SCENES[p["scene"]](bw, bh, daypart, acc).convert("RGBA")
+    scene = SCENES[p["scene"]](bw, bh, SCENE_DAYPART, acc).convert("RGBA")
     end_bg = scene.resize((W, H)).filter(ImageFilter.GaussianBlur(10))
     dim = Image.new("RGBA", (W, H), (0, 0, 0, 150))
     end_bg.alpha_composite(dim)
@@ -905,6 +929,7 @@ def version_frames(key, age, day, daypart):
     hero_end = product_sprite(p["art"], acc, 340)
     headline = p["headline"][day]
     cta = f"{p['cta'][age]} · {p['price']}"
+    when = WHEN[key][0 if daypart == "day" else 1]
 
     def frame(fi, t):
         # 0–10 s: the scene with a slow push-in; 10–15 s: the end card
@@ -952,6 +977,10 @@ def version_frames(key, age, day, daypart):
         img.alpha_composite(ov)
         pulse = 1.0 + 0.04 * math.sin((t - 10.0) * 5)
         pill(img, int(W * 0.68), int(H * 0.6), cta, font(int(32 * pulse), "bold"), acc, alpha=a)
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(ov).text((int(W * 0.68), int(H * 0.73)), when, font=font(30, "demi"),
+                                 fill=(235, 235, 240, a), anchor="mm")
+        img.alpha_composite(ov)
         return img
 
     return frame

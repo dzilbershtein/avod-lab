@@ -137,7 +137,7 @@ One forced 15-second mid-roll per session, as in Experiment 1's A2. What varies 
 | Comedy & Family | BRIGHTSANDS — family holiday resort · TUMBLEBUN — children's toys · FOOTLIGHT ROW — theatre and comedy tickets |
 | Crime & Drama | NIGHT MILES — true-crime podcast · CHROMELINE CLASSICS — classic car hire · THE INKWRIGHT — newspaper subscription |
 
-Each product comes in 8 versions, one per profile key (`ad_x2_<product>__<age>_<day>_<daypart>`, 112 videos): age (18–34 / 35 or older) changes the call to action, weekday/weekend the headline, daytime/evening the whole scene; none names the answer. They are built by `scripts/generate_ads_exp2.py`, where each product also has the description and four example scenes used for matching.
+Each product comes in 8 versions, one per profile key (`ad_x2_<product>__<age>_<day>_<daypart>`, 112 videos): age (18–34 / 35 or older) changes the call to action, weekday/weekend the headline, daytime/evening one line on the end card (e.g. matinee vs. evening performances); none names the answer. Only this text differs: the scene (always drawn by day), product, music and timing are the same in every version, so a participant's ad does not depend on their cell, and the cell changes only the explanation. They are built by `scripts/generate_ads_exp2.py`, where each product also has the description and four example scenes used for matching.
 
 **Which ad a participant sees** is decided in two steps when they open a clip:
 
