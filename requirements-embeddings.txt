@@ -9,3 +9,4 @@ open_clip_torch      # --backend open_clip (default)
 transformers         # --backend siglip
 sentencepiece        # SigLIP tokenizer
 Flask>=3.0           # exp2_match.py previews the selection with the platform's own code
+# Optional, for exp2_match.py --transcribe: mlx-whisper (Apple silicon) or faster-whisper

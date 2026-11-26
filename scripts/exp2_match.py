@@ -57,6 +57,8 @@ import base64
 import csv
 import json
 import math
+import re
+import subprocess
 import os
 import sys
 import tempfile
@@ -75,12 +77,28 @@ RUNTIME = os.path.join(REPO, "config", "exp2_embeddings.json")
 OLLAMA = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
 
 CAPTION_PROMPT = (
-    "This is one frame from a film. In one or two sentences, describe what is happening: "
-    "the setting, who or what is there, what they are doing, and any notable objects. "
-    "Describe the content only. Do not mention colours, whether the image is black-and-white, "
-    "animated or computer-generated, the camera, or the image quality, and do not guess the "
-    "film's title. If the frame is blank or shows only text or credits, answer exactly: NONE"
+    "This is one frame from a film. In one sentence, describe the main action: who is there, "
+    "what they are doing and where, and name the situation in plain words (for example a police "
+    "interrogation, a baseball practice, a family meal). Leave out background details. Do not "
+    "mention colours, whether the image is black-and-white, animated or computer-generated, the "
+    "camera or the image quality, and do not guess the film's title. If the frame is blank or "
+    "shows only text, a title card, a calendar page or credits, answer exactly: NONE"
 )
+# One description of the whole scene, from the frames in order (and the dialogue, if transcribed).
+# Frame-by-frame captions miss what a scene is about (an office in each frame, an interrogation
+# across them); this prompt asks for the situation and its themes.
+SCENE_PROMPT = (
+    "These {n} frames come from one film, in order, and cover the minute before an advertising "
+    "break.{dialogue} Describe the scene as a whole in two or three sentences: what situation it is, "
+    "what the people or characters are doing, and where. Then write one line starting with "
+    "'Themes:' that lists up to six activities, objects or topics the scene is about, in plain words. "
+    "Describe the content only: do not mention colours, black-and-white, animation, the camera, the "
+    "image quality or the film's title."
+)
+DIALOGUE_PROMPT = ' The dialogue in this minute, transcribed automatically, is: "{}".'
+# Frames the captioner described although they only show text (it does not always answer NONE).
+TEXT_ONLY = re.compile(r"\b(title card|credits|the frame (displays|shows) (large|bold|white)?[ ,]*text|"
+                       r"large, bold text|on-screen text)\b", re.I)
 IMAGE_DESCRIPTION_PROMPT = "a film scene that suits an advertisement for {}"
 IMAGE_SCENE_PROMPT = "a film scene of {}"
 
@@ -128,6 +146,56 @@ def caption(model: str, image_path: str, seed: int) -> str:
         "options": {"temperature": 0, "seed": seed, "num_predict": 160},
     })
     return out["message"]["content"].strip()
+
+
+def is_blank(text: str) -> bool:
+    """True for frames the captioner marked NONE or described as text only."""
+    t = text.strip()
+    return t.upper().rstrip(".") == "NONE" or bool(TEXT_ONLY.search(t))
+
+
+def describe_scene(model: str, image_paths: list[str], seed: int, dialogue: str | None) -> str:
+    """One description of the whole scene from its frames in order (one model call)."""
+    imgs = []
+    for fp in image_paths:
+        with open(fp, "rb") as f:
+            imgs.append(base64.b64encode(f.read()).decode())
+    prompt = SCENE_PROMPT.format(n=len(imgs),
+                                 dialogue=DIALOGUE_PROMPT.format(dialogue) if dialogue else "")
+    # The model sometimes returns an empty reply for a long multi-image request: retry with the
+    # next two seeds, and return "" if it is still empty (the caller then uses the frames only).
+    for s in (seed, seed + 1, seed + 2):
+        out = _ollama("/api/chat", {
+            "model": model, "stream": False, "think": False,
+            "messages": [{"role": "user", "content": prompt, "images": imgs}],
+            "options": {"temperature": 0, "seed": s, "num_predict": 320, "num_ctx": 16384},
+        })
+        text = out["message"]["content"].strip()
+        if text:
+            return text
+        print(f"    empty scene description (seed {s})", flush=True)
+    return ""
+
+
+def transcribe(video: str, start: float, end: float, model_name: str) -> str:
+    """The dialogue between start and end, transcribed locally (faster-whisper or mlx-whisper)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = os.path.join(tmp, "a.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-t", str(end - start),
+                        "-i", video, "-ac", "1", "-ar", "16000", wav], check=True)
+        try:
+            from faster_whisper import WhisperModel
+            segs, _ = WhisperModel(model_name, compute_type="int8").transcribe(wav, language="en")
+            return " ".join(s.text.strip() for s in segs).strip()
+        except ImportError:
+            pass
+        try:
+            import mlx_whisper
+            repo = model_name if "/" in model_name else f"mlx-community/whisper-{model_name}-mlx"
+            return mlx_whisper.transcribe(wav, path_or_hf_repo=repo, language="en")["text"].strip()
+        except ImportError:
+            raise SystemExit("--transcribe needs faster-whisper or mlx-whisper: "
+                             "pip install faster-whisper  (or, on Apple silicon, mlx-whisper)")
 
 
 def embed_texts(model: str, texts: list[str]):
@@ -221,6 +289,7 @@ def run(args) -> None:
     img_frames, img_clip = {}, {}          # clip → (times, vectors), clip → vector
     cap_frames, cap_clip = {}, {}          # clip → [{"time_sec", "text"}], clip → vector
     cap_frame_vecs = {}
+    cap_scene, cap_dialogue = {}, {}       # clip → scene description, clip → transcript
     with tempfile.TemporaryDirectory() as tmp:
         for tid, title in titles.items():
             path = served_clip_path(cfg, title)
@@ -246,12 +315,31 @@ def run(args) -> None:
                     text = reuse.get((tid, t)) or caption(args.caption_model, fp, args.seed)
                     items.append({"time_sec": t, "text": text})
                 cap_frames[tid] = items
-                kept = [i["text"] for i in items if i["text"].strip().upper().rstrip(".") != "NONE"]
-                if kept:
+                keep = [i for i, it in enumerate(items) if not is_blank(it["text"])]
+                kept = [items[i]["text"] for i in keep]
+                dialogue = None
+                if args.transcribe:
+                    dialogue = transcribe(path, times[0], break_sec, args.whisper_model) or None
+                    cap_dialogue[tid] = dialogue or ""
+                parts = []
+                if kept and args.caption_text in ("frames", "both"):
                     vecs = embed_texts(args.text_model, kept)
                     cap_frame_vecs[tid] = vecs
-                    cap_clip[tid] = mean_vector(vecs)
-                print(f"  {tid}: {len(kept)}/{len(items)} frame descriptions, e.g. “{kept[0] if kept else '-'}”")
+                    parts.append(mean_vector(vecs))
+                if keep and args.caption_text in ("scene", "both"):
+                    scene = describe_scene(args.caption_model, [frames[i] for i in keep], args.seed, dialogue)
+                    cap_scene[tid] = scene
+                    if scene:
+                        parts.append(embed_texts(args.text_model, [scene])[0])
+                    else:
+                        print(f"  WARNING {tid}: scene description still empty after 3 tries; "
+                              "using the frame descriptions only", flush=True)
+                if parts:
+                    import numpy as np
+                    cap_clip[tid] = mean_vector(np.stack(parts))
+                print(f"  {tid}: {len(kept)}/{len(items)} frame descriptions"
+                      + (f"; scene: “{cap_scene[tid][:120]}…”" if tid in cap_scene else
+                         f", e.g. “{kept[0] if kept else '-'}”"))
             else:
                 print(f"  {tid}: image frames done")
 
@@ -279,6 +367,9 @@ def run(args) -> None:
         spaces["caption"] = {
             "model": {"captioner": cap_info, "text_embedding": emb_info},
             "caption_prompt": CAPTION_PROMPT,
+            "scene_prompt": SCENE_PROMPT if args.caption_text != "frames" else None,
+            "clip_text": args.caption_text,
+            "dialogue": {"whisper_model": args.whisper_model} if args.transcribe else None,
             "sampling": {"window_sec": args.window, "every_sec": args.caption_every},
             "clips": {c: _r(v) for c, v in cap_clip.items()},
             "products": {p: {"vector": _r(pvec[p]), "calibration": cal[p]} for p in pids},
@@ -299,7 +390,7 @@ def run(args) -> None:
         json.dump(runtime, f, separators=(",", ":"))
 
     _save_run(args, run_dir, now, runtime, raw, clip_meta, file_hash, img_frames, img_clip,
-              cap_frames, cap_frame_vecs, cap_clip, frac)
+              cap_frames, cap_frame_vecs, cap_clip, frac, cap_scene, cap_dialogue)
     rows = preview(runtime, cfg)
     _write_csv(os.path.join(run_dir, "selection_preview.csv"), rows)
     print_preview(rows)
@@ -319,13 +410,18 @@ def _write_csv(path: str, rows: list[dict]) -> None:
 
 
 def _save_run(args, run_dir, now, runtime, raw, clip_meta, file_hash, img_frames, img_clip,
-              cap_frames, cap_frame_vecs, cap_clip, frac) -> None:
+              cap_frames, cap_frame_vecs, cap_clip, frac, cap_scene=None, cap_dialogue=None) -> None:
     import numpy as np
     if cap_frames:
         with open(os.path.join(run_dir, "captions.json"), "w") as f:
             json.dump({"model": runtime["spaces"]["caption"]["model"]["captioner"],
                        "prompt": CAPTION_PROMPT, "seed": args.seed,
-                       "clips": {c: {"frames": fr} for c, fr in cap_frames.items()}}, f, indent=2)
+                       "scene_prompt": SCENE_PROMPT if cap_scene else None,
+                       "clips": {c: {"frames": fr,
+                                     **({"scene": cap_scene[c]} if cap_scene and c in cap_scene else {}),
+                                     **({"scene_failed": True} if cap_scene and c in cap_scene and not cap_scene[c] else {}),
+                                     **({"dialogue": cap_dialogue[c]} if cap_dialogue and c in cap_dialogue else {})}
+                                 for c, fr in cap_frames.items()}}, f, indent=2)
     arrays = {}
     for name, sp in runtime["spaces"].items():
         cids, pids = sorted(sp["clips"]), sorted(sp["products"])
@@ -366,8 +462,10 @@ def _save_run(args, run_dir, now, runtime, raw, clip_meta, file_hash, img_frames
         "spaces": {n: {k: v for k, v in sp.items() if k not in ("clips", "products")}
                    for n, sp in runtime["spaces"].items()},
         "products": runtime["products"],
-        "vectors": "L2-normalised; a clip vector is the normalised mean of its frame vectors, a product "
-                   "vector the normalised mean of its description and scene text vectors",
+        "vectors": "L2-normalised; in the image space a clip vector is the normalised mean of its frame "
+                   "vectors; in the caption space it is the normalised mean of (a) the mean of its frame-"
+                   "description vectors and (b) the vector of its whole-scene description, per clip_text; "
+                   "a product vector is the normalised mean of its description and scene text vectors",
         "calibration": "per space and product: mean and sample sd of the cosine over all clips",
         "midroll_start_at_frac": frac,
         "caption_seed": args.seed,
@@ -400,6 +498,13 @@ def parse_args(argv=None):
     ap.add_argument("--image-every", type=float, default=3.0, help="seconds between image frames")
     ap.add_argument("--caption-every", type=float, default=6.0, help="seconds between described frames")
     ap.add_argument("--seed", type=int, default=7, help="captioning seed (temperature is 0)")
+    ap.add_argument("--caption-text", choices=["frames", "scene", "both"], default="both",
+                    help="caption-space clip text: per-frame descriptions, one whole-scene description, "
+                         "or both averaged (default)")
+    ap.add_argument("--transcribe", action="store_true",
+                    help="transcribe the dialogue of the minute before the break and give it to the scene "
+                         "description (needs faster-whisper or mlx-whisper)")
+    ap.add_argument("--whisper-model", default="small.en", help="Whisper model for --transcribe")
     ap.add_argument("--reuse-captions", metavar="CAPTIONS_JSON", default=None,
                     help="reuse the frame descriptions of an earlier run (same model and prompt)")
     ap.add_argument("--out", default=RUNTIME, help="runtime vectors file the platform reads")

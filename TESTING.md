@@ -197,9 +197,13 @@ After changing clips or a product's `description` or `scenes` (`PRODUCTS` in `sc
 .venv-embeddings/bin/python scripts/exp2_match.py                    # → config/exp2_embeddings.json + data/embeddings/<run>/
 .venv-embeddings/bin/python scripts/exp2_match.py --reuse-captions data/embeddings/<run>/captions.json   # only product texts changed: reuse the frame descriptions
 .venv-embeddings/bin/python scripts/exp2_match.py --preview-only     # table of pick probabilities under the current exp2.selection settings
+.venv-embeddings/bin/python scripts/exp2_match.py --transcribe       # also transcribe the scene's dialogue (Whisper, local) and give it to the scene description
+.venv-embeddings/bin/python scripts/exp2_match.py --run-name test_x --out data/embeddings/test_x/exp2_embeddings.json   # try a variant without touching the live file
 ```
 
-The run folder holds the frame descriptions (`captions.json`), all vectors (`embeddings.npz`), clip × product scores per space (`scores.csv`), the pick probabilities per clip (`selection_preview.csv`) and a manifest (models with Ollama digests, prompts, sampling, git commit, video hashes). After changing `exp2.selection` (weights, `temperature`), `--preview-only` shows the effect without recomputing anything.
+`--caption-text frames|scene|both` (default `both`) sets which descriptions make up the caption vector: the one-sentence frame descriptions, the whole-scene description, or their average. Before making a new run live, compare its `selection_preview.csv` with the current one.
+
+The run folder holds the frame and scene descriptions and any transcript (`captions.json`), all vectors (`embeddings.npz`), clip × product scores per space (`scores.csv`), the pick probabilities per clip (`selection_preview.csv`) and a manifest (models with Ollama digests, prompts, sampling, git commit, video hashes). After changing `exp2.selection` (weights, `temperature`), `--preview-only` shows the effect without recomputing anything.
 
 ### Offline: scene fit
 
