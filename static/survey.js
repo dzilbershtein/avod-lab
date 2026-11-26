@@ -39,11 +39,13 @@
  *
  * Experiment 2 sessions (cfg.experiment === "exp2") additionally get, before
  * the video: vod_days and vod_time on the background page and a cognitive
- * orientation page (nfc, susc, skep: the TORS items, 1–7; with its own
- * attention check, attn_orient); after the video:
- * explanation quality (not B0), ad fit to "people like me", perceived
- * surveillance (PLACEHOLDER) and two manipulation checks. Experiment 1 pages
- * are unchanged.
+ * orientation page (nfc, susc, skep: the TORS items, 1–7) in place of the
+ * persuasion-knowledge page; after the video: perceived transparency (tr_1–3,
+ * all cells), explanation quality (exq_1–5, not B0), ad fit to "people like
+ * me", the Perceived Surveillance Scale (surv_1–4) and two manipulation
+ * checks. Exp 2 sessions do NOT get pk_1–3, ctrl_1–3, track_1–2, sat_1,
+ * ad_att_1–3, plat_att_1–3, skip_1 or manip_prior_ad (EXP2_DROPPED_ITEMS).
+ * Experiment 1 pages are unchanged.
  */
 
 (() => {
@@ -160,15 +162,14 @@
   // are left out: neither affected ad-explanation preferences in that paper.
   // 1–7 agreement here (the paper used 1–5). Keep the ID prefixes: the server
   // scores each subscale by prefix and reverses the items listed in
-  // exp2.orientation.reverse_items. These answers assign the cell, so the page
-  // has its own attention check (attn_orient; the server ignores attn_ ids).
+  // exp2.orientation.reverse_items. No attention check on this page: Exp 2
+  // keeps only attn_pre and attn_post.
   const EXP2_ORIENTATION_ITEMS = [
     L7("nfc_1",  "When something I read confuses me, I just put it down and forget it."),
     L7("nfc_2",  "I have difficulty thinking in new and unfamiliar situations."),
     L7("nfc_3",  "Simply knowing the answer rather than understanding the reasons for the answer to a problem is fine with me."),
     L7("susc_1", "I always follow advice from my general practitioner."),
     L7("susc_2", "If someone from my social network notified me about a good book, I tend to read it."),
-    ATT("attn_orient", 2),
     L7("susc_3", "When I like someone, I am more inclined to believe them."),
     L7("skep_1", "I usually notice inconsistencies in explanations."),
     L7("skep_2", "I like to understand the reason for other people's behavior."),
@@ -176,12 +177,27 @@
   ];
   // ===== END cognitive orientation ===========================================
 
+  // Items Experiment 1 asks but Experiment 2 does not. Pages left empty by
+  // this are dropped (persuasion_knowledge, secondary_attitudes).
+  const EXP2_DROPPED_ITEMS = new Set([
+    "pk_1", "pk_2", "pk_3",
+    "ctrl_1", "ctrl_2", "ctrl_3",
+    "track_1", "track_2",
+    "sat_1", "ad_att_1", "ad_att_2", "ad_att_3",
+    "plat_att_1", "plat_att_2", "plat_att_3",
+    "skip_1", "manip_prior_ad",
+  ]);
+  const dropExp2Items = (pages) => pages
+    .map((p) => ({ ...p, items: p.items.filter((i) => !EXP2_DROPPED_ITEMS.has(i.id)) }))
+    .filter((p) => p.items.length > 0);
+
   function buildPrePages() {
     if (!isExp2()) return PRE_PAGES;
-    const pages = PRE_PAGES.map((p) => ({ ...p, items: [...p.items] }));
+    // The orientation page takes the place of the persuasion-knowledge page.
+    const pk = PRE_PAGES.findIndex((p) => p.id === "persuasion_knowledge");
+    const pages = dropExp2Items(PRE_PAGES);
     pages.find((p) => p.id === "demographics").items.push(...EXP2_BACKGROUND_ITEMS);
-    const pk = pages.findIndex((p) => p.id === "persuasion_knowledge");
-    pages.splice(pk + 1, 0, {
+    pages.splice(pk, 0, {
       id: "cognitive_orientation",
       title: "How you think",
       intro: "Please rate your agreement with each statement.\n(1 = Strongly disagree  ·  7 = Strongly agree)",
@@ -200,10 +216,17 @@
         title: "About the explanation",
         intro: "The ad came with an explanation of why you saw it. Please rate your agreement.\n(1 = Strongly disagree  ·  7 = Strongly agree)",
         items: [
-          // PLACEHOLDER wording
+          // Criteria useful / transparent / trustworthy from Schellingerhout
+          // et al. (2026); explanation aims of Tintarev & Masthoff (2007).
           L7("exq_1", "The explanation of why I saw this ad was useful."),
           L7("exq_2", "The explanation was transparent about why the ad was chosen."),
           L7("exq_3", "I trusted the explanation of why I saw this ad."),
+          // Style manipulation checks (exq_4, exq_5):
+          // persuasiveness aim, Tintarev & Masthoff (2007); wording as in
+          // Chatti et al. (2022, UMAP).
+          L7("exq_4", "The explanation was convincing."),
+          // understandability, as in Lubos et al. (2024, UMAP Adjunct).
+          L7("exq_5", "The explanation was easy to understand."),
         ],
       });
     }
@@ -213,18 +236,46 @@
       intro: "Please rate your agreement.\n(1 = Strongly disagree  ·  7 = Strongly agree)",
       items: [
         L7("fit_me_1", "This ad seemed to be meant for people like me."),
-        // PLACEHOLDER: perceived surveillance / creepiness scale still to be chosen
-        L7("surv_1", "I felt the service was watching me."),
-        L7("surv_2", "The way this ad was chosen felt creepy."),
-        L7("surv_3", "I felt my information was used in ways I did not expect."),
+      ],
+    });
+    // Perceived Surveillance Scale, Segijn, Opree & van Ooijen (2022),
+    // Cyberpsychology 16(3), art. 9, doi 10.5817/CP2022-3-9; stem adapted (the
+    // scale adapts its stem per study), 7-point agree scale as in their Study 3.
+    pages.push({
+      id: "surveillance",
+      title: "The ad and you (continued)",
+      intro: "When this ad was chosen for me, I felt that the streaming service was…\n(1 = Strongly disagree  ·  7 = Strongly agree)",
+      matrix: true,
+      items: [
+        L7("surv_1", "watching my every move"),
+        L7("surv_2", "checking up on me"),
+        L7("surv_3", "looking over my shoulder"),
+        L7("surv_4", "entering my private space"),
       ],
     });
     return pages;
   }
 
+  // Perceived transparency, all Exp 2 cells (B0 included).
+  // Adapted from the transparency instrument of Hellmann, Hernandez-Bocanegra
+  // & Ziegler (2022), Joint Proceedings of the ACM IUI Workshops 2022, CEUR
+  // 3124: Input item 1, Output item 5, Functionality item 7; reworded from
+  // 'items/recommendations' to 'this ad'; 7-point instead of 5-point.
+  const EXP2_TRANSPARENCY_PAGE = {
+    id: "transparency",
+    title: "About the ad (continued)",
+    intro: "Please rate your agreement.\n(1 = Strongly disagree  ·  7 = Strongly agree)",
+    items: [
+      L7("tr_1", "It was clear to me what kind of data the service used to choose this ad."),
+      L7("tr_2", "I understood why the service determined that this ad would suit me."),
+      L7("tr_3", "The service provided information to understand why this ad was shown."),
+    ],
+  };
+
   const EXP2_MANIP_ITEMS = [
     RDO("manip_reason", "What reason, if any, were you given for why you saw this ad?",
-      ["No reason was given", "The video I chose", "My answers to the questions at the start"]),
+      ["No reason was given", "The video I chose", "My answers to the questions at the start",
+       "I don't remember"]),
     L7("manip_answers", "The ad was chosen using my answers to the questions at the start."),
   ];
 
@@ -295,10 +346,14 @@
       },
     ];
     if (!isExp2()) return pages;
-    // Exp 2: its own pages before the last one, and its checks on the last page.
-    pages.splice(pages.length - 1, 0, ...exp2PostPages());
-    pages[pages.length - 1].items.push(...EXP2_MANIP_ITEMS);
-    return pages;
+    // Exp 2: drop the Exp 1-only items, add transparency right after the
+    // irritation page, its own pages before the last one, and its checks on
+    // the last page.
+    const out = dropExp2Items(pages);
+    out.splice(out.findIndex((p) => p.id === "irritation") + 1, 0, EXP2_TRANSPARENCY_PAGE);
+    out.splice(out.length - 1, 0, ...exp2PostPages());
+    out[out.length - 1].items.push(...EXP2_MANIP_ITEMS);
+    return out;
   }
 
   function buildManipItems() {

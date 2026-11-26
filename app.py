@@ -1094,7 +1094,7 @@ def admin_export_participants_csv():
     exp2_cols = [
         "cell", "age_band", "day_type", "daypart", "profile_key",
         "nfc_mean", "skep_mean", "susc_mean", "elaboration_z", "persuasion_z",
-        "elaboration_group", "persuasion_group", "orientation_group", "attn_orient_pass",
+        "elaboration_group", "persuasion_group", "orientation_group",
         "explanation_type", "cell_style", "style_shown", "explanation_layout", "explanation_layout_source",
         "explanation_text", "product_id", "selection_method", "selection_rule", "selection_score_type",
         "selection_scores", "selection_scores_by_space", "selection_probabilities", "selection_kept",
@@ -1180,7 +1180,7 @@ def admin_export_participants_csv():
             row["why_open_ms"] += data.get("open_ms") or 0
         elif kind == "survey_page":
             for k, v in (data.get("responses") or {}).items():
-                if k in ("attn_pre_pass", "attn_post_pass", "attn_orient_pass"):
+                if k in ("attn_pre_pass", "attn_post_pass"):
                     row[k] = v
         elif kind == "survey_complete":
             responses = data.get("all_responses", data.get("responses", {}))

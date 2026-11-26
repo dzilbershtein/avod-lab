@@ -90,6 +90,11 @@
       show("post-survey");
       window.experiment.Survey.openPost(() => {
         $("debrief-session-id").textContent = Session.id || "";
+        // Experiment 2 explains its own ad selection in the debriefing.
+        if ((window.experiment.cfg || {}).experiment === "exp2") {
+          $("debrief-ad-exp1").classList.add("hidden");
+          $("debrief-ad-exp2").classList.remove("hidden");
+        }
         show("done");
         maybeShowProlificLink();
       });
