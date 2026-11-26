@@ -39,8 +39,8 @@
  *
  * Experiment 2 sessions (cfg.experiment === "exp2") additionally get, before
  * the video: vod_days and vod_time on the background page and a cognitive
- * orientation page (nfc, susc, skep: the TORS items, 1–7) in place of the
- * persuasion-knowledge page; after the video: perceived transparency (tr_1–3,
+ * orientation page (nfc, susc, skep: the TORS items, 1–7; with its own
+ * attention check, attn_orient) in place of the persuasion-knowledge page; after the video: perceived transparency (tr_1–3,
  * all cells), explanation quality (exq_1–5, not B0), ad fit to "people like
  * me", the Perceived Surveillance Scale (surv_1–4) and two manipulation
  * checks. Exp 2 sessions do NOT get pk_1–3, ctrl_1–3, track_1–2, sat_1,
@@ -162,14 +162,15 @@
   // are left out: neither affected ad-explanation preferences in that paper.
   // 1–7 agreement here (the paper used 1–5). Keep the ID prefixes: the server
   // scores each subscale by prefix and reverses the items listed in
-  // exp2.orientation.reverse_items. No attention check on this page: Exp 2
-  // keeps only attn_pre and attn_post.
+  // exp2.orientation.reverse_items. These answers assign the cell, so the page
+  // has its own attention check (attn_orient; the server ignores attn_ ids).
   const EXP2_ORIENTATION_ITEMS = [
     L7("nfc_1",  "When something I read confuses me, I just put it down and forget it."),
     L7("nfc_2",  "I have difficulty thinking in new and unfamiliar situations."),
     L7("nfc_3",  "Simply knowing the answer rather than understanding the reasons for the answer to a problem is fine with me."),
     L7("susc_1", "I always follow advice from my general practitioner."),
     L7("susc_2", "If someone from my social network notified me about a good book, I tend to read it."),
+    ATT("attn_orient", 2),
     L7("susc_3", "When I like someone, I am more inclined to believe them."),
     L7("skep_1", "I usually notice inconsistencies in explanations."),
     L7("skep_2", "I like to understand the reason for other people's behavior."),
