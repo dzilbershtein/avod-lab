@@ -39,7 +39,7 @@
  *
  * Experiment 2 sessions (cfg.experiment === "exp2") additionally get, before
  * the video: vod_days and vod_time on the background page and a cognitive
- * orientation page (nfc, skep, susc, 1–7; PLACEHOLDER wording; with its own
+ * orientation page (nfc, susc, skep: the TORS items, 1–7; with its own
  * attention check, attn_orient); after the video:
  * explanation quality (not B0), ad fit to "people like me", perceived
  * surveillance (PLACEHOLDER) and two manipulation checks. Experiment 1 pages
@@ -151,27 +151,30 @@
       ["Daytime (9am–6pm)", "Evening or night (after 6pm or before 9am)"]),
   ];
 
-  // ===== PLACEHOLDER ITEMS — cognitive orientation ==========================
-  // Three subscales from Schellingerhout et al. (TORS): need for cognition
-  // (nfc_), scepticism (skep_), susceptibility to persuasion (susc_), 7-point
-  // agreement like every other Likert item. Replace this block with the final
-  // item list; keep the ID prefixes, which the server uses to score each
-  // subscale. Reverse-scored items go in exp2.orientation.reverse_items in
-  // config/experiment.json. These answers assign the cell, so the page has its
-  // own attention check (attn_orient; not scored, the server ignores attn_ ids).
+  // ===== Cognitive orientation — TORS items ================================
+  // The nine items kept by the confirmatory factor analysis of Schellingerhout
+  // et al. (2026, Table 7; wording from their TORS repository): need for
+  // cognition Q1, Q3, Q4 (Cacioppo & Petty, 1982; all three REVERSE-scored),
+  // susceptibility to persuasion Q13, Q14, Q16 (Kaptein et al., 2009),
+  // scepticism Q19, Q20, Q21 (Hurtt, 2010). Need for closure and AI expertise
+  // are left out: neither affected ad-explanation preferences in that paper.
+  // 1–7 agreement here (the paper used 1–5). Keep the ID prefixes: the server
+  // scores each subscale by prefix and reverses the items listed in
+  // exp2.orientation.reverse_items. These answers assign the cell, so the page
+  // has its own attention check (attn_orient; the server ignores attn_ ids).
   const EXP2_ORIENTATION_ITEMS = [
-    L7("nfc_1",  "I enjoy thinking things through in detail."),
-    L7("nfc_2",  "I prefer complex problems to simple ones."),
-    L7("nfc_3",  "I like tasks that require a lot of thought."),
-    L7("skep_1", "I often doubt what I am told until I have checked it."),
-    L7("skep_2", "I question claims before I accept them."),
+    L7("nfc_1",  "When something I read confuses me, I just put it down and forget it."),
+    L7("nfc_2",  "I have difficulty thinking in new and unfamiliar situations."),
+    L7("nfc_3",  "Simply knowing the answer rather than understanding the reasons for the answer to a problem is fine with me."),
+    L7("susc_1", "I always follow advice from my general practitioner."),
+    L7("susc_2", "If someone from my social network notified me about a good book, I tend to read it."),
     ATT("attn_orient", 2),
-    L7("skep_3", "I like to see evidence before I believe something."),
-    L7("susc_1", "I am easily persuaded by others."),
-    L7("susc_2", "When someone recommends something, I tend to go along with it."),
-    L7("susc_3", "Advertising often changes my mind about products."),
+    L7("susc_3", "When I like someone, I am more inclined to believe them."),
+    L7("skep_1", "I usually notice inconsistencies in explanations."),
+    L7("skep_2", "I like to understand the reason for other people's behavior."),
+    L7("skep_3", "I often reject statements unless I have proof they are true."),
   ];
-  // ===== END PLACEHOLDER ITEMS ===============================================
+  // ===== END cognitive orientation ===========================================
 
   function buildPrePages() {
     if (!isExp2()) return PRE_PAGES;

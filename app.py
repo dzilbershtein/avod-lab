@@ -477,8 +477,8 @@ def _exp2_orientation(exp2: dict, responses: dict) -> dict:
     """Subscale means, z-scores (config constants), and the orientation group.
 
     elaboration = mean(z(nfc), z(skep)); persuasion = z(susc). Each is "high"
-    when at or above its cut-off. The constants are placeholders until the
-    pretest sets them.
+    when at or above its cut-off. The constants are the TORS norms
+    (Schellingerhout et al., 2026) in exp2.orientation, fixed before launch.
     """
     ori = exp2.get("orientation", {})
     points = ori.get("scale_points", 7)
@@ -768,15 +768,27 @@ def _exp2_pick_product(exp2: dict, title_id: str, category: str) -> tuple[str | 
     return choice, log
 
 
-def _exp2_explanation(state: dict, category: str) -> str | None:
-    """The exact explanation text for this session, or None for B0."""
+def _exp2_explanation(state: dict, category: str, n_products: int | None = None) -> str | None:
+    """The exact explanation text for this session, or None for B0.
+
+    Content texts may cite exact values (the 'comprehensive' styles):
+    {genre}, {n_products} in the collection, and {chance}, the logged
+    probability with which this product was selected. Call it after the
+    product is chosen and its selection fields are in `state`.
+    """
     style = state.get("style_shown")
     kind = state.get("explanation_type")
     if not style or kind not in ("content", "user"):
         return None
     texts = _read_json(EXPLANATIONS_PATH)
     if kind == "content":
-        return texts["content"][category][style]["text"]
+        p = (state.get("selection_probabilities") or {}).get(state.get("product_id"))
+        fill = {
+            "genre": texts.get("genre_text", {}).get(category, ""),
+            "n_products": n_products if n_products is not None else "several",
+            "chance": f"{round(p * 100)}%" if isinstance(p, (int, float)) else "a",
+        }
+        return texts["content"][category][style]["text"].format_map(fill)
     if not all(state.get(k) for k in ("age_band", "day_type", "daypart")):
         return None  # cannot cite answers that are missing; the session is flagged ad_fallback
     slots = {
@@ -828,8 +840,9 @@ def exp2_ad():
         "exp2_ad_id": ad["id"] if ad else None,
         "ad_placeholder": bool(ad and ad.get("placeholder")),
         "ad_fallback": fallback,
-        "explanation_text": _exp2_explanation(state, category),
     })
+    state["explanation_text"] = _exp2_explanation(
+        state, category, len((exp2.get("products") or {}).get(category) or []) or None)
     db.execute("UPDATE sessions SET exp2_state = ? WHERE id = ?", (json.dumps(state), sid))
     db.execute(
         "INSERT INTO events (session_id, ts_server, ts_client, kind, payload) VALUES (?, ?, ?, ?, ?)",

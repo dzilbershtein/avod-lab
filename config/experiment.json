@@ -517,7 +517,7 @@
       "B2x",
       "B2g"
     ],
-    "explanation_layout": "button",
+    "explanation_layout": "panel",
     "_explanation_layout_options": "banner: a banner on the ad for the whole 15 s. button: a 'Why this ad?' button on the ad opens a popover. panel: a panel beside the player for the whole ad. after: a card after the ad, before the video resumes (after_card_seconds, or Resume now). Switch in /admin (Experiment 2 view) or per session with &layout=.",
     "after_card_seconds": 5,
     "target_per_cell": 32,
@@ -564,23 +564,22 @@
       }
     },
     "orientation": {
-      "placeholder": true,
-      "_note": "Means, SDs and cut-offs are placeholders until the pretest (now the 1–7 midpoint 4 and SD 1.5). elaboration = mean(z(nfc), z(skep)); persuasion = z(susc). High if score >= cutoff.",
+      "_note": "Items and norms from Schellingerhout et al. (2026) and their TORS repository: the three items per subscale kept by their CFA (need for cognition Q1, Q3, Q4, all reverse-scored; susceptibility Q13, Q14, Q16; scepticism Q19, Q20, Q21). Norms = mean and SD of those 3-item scores in results/cognitive_orientations.csv (n = 273, Prolific; 0-1 from 5-point items: nfc 0.707 (0.201), skep 0.777 (0.144), susc 0.690 (0.168)), converted linearly to 1-7 (mean = 1 + 6m, sd = 6s). Fixed before launch and pre-registered; the conversion is approximate, since the 5- and 7-point versions may not be linear, so report the resulting group sizes. elaboration = mean(z(nfc), z(skep)); persuasion = z(susc); high if score >= cutoff (0 = their sample mean).", "placeholder": true,
       "subscales": {
         "nfc": {
-          "mean": 4.0,
-          "sd": 1.5
+          "mean": 5.24,
+          "sd": 1.21
         },
         "skep": {
-          "mean": 4.0,
-          "sd": 1.5
+          "mean": 5.66,
+          "sd": 0.87
         },
         "susc": {
-          "mean": 4.0,
-          "sd": 1.5
+          "mean": 5.14,
+          "sd": 1.01
         }
       },
-      "reverse_items": [],
+      "reverse_items": ["nfc_1", "nfc_2", "nfc_3"],
       "scale_points": 7,
       "cutoffs": {
         "elaboration": 0.0,

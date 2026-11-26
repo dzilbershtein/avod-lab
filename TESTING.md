@@ -172,11 +172,11 @@ For each cell, vary age, the two viewing-habit questions and the orientation ans
 2. **The explanation cites exactly what chose the ad.** Content-based cells (B1·) say the ad matches the video's scenes and name its genre, and no answers; user-based cells (B2·) name all three answers and never the genre or gender. B0 shows no explanation and skips the explanation-quality page.
 3. **Mismatched flips both dimensions.** With the same orientation answers, B·m and B·x give opposite `style_shown` on both parts (e.g. `elab-high_decision-support` vs `elab-low_persuasive`); B·g always shows `generic`.
 
-With the placeholder constants (mean 4, SD 1.5, cut-off 0 on the 1–7 scale), answering 7 to all `nfc_`/`skep_` items and 1 to all `susc_` items gives `elab-high_pers-low`; the reverse gives `elab-low_pers-high`.
+With the TORS norms converted to 1–7 (means 5.24 / 5.66 / 5.14 for need for cognition / scepticism / susceptibility, cut-off 0 = their sample mean): the three `nfc_` items are **reverse-scored**, so answering **1** to the `nfc_` items, 7 to the `skep_` items and 1 to the `susc_` items gives `elab-high_pers-low`; 7 on `nfc_`, 1 on `skep_` and 7 on `susc_` gives `elab-low_pers-high`. A 5 on susceptibility is *below* their mean, so it counts as low.
 
 ### 8b. Assignment within orientation groups
 
-Run `?cond=exp2&test=1` several times with orientation answers that put sessions in different groups (all 7s on `nfc_`/`skep_` and all 1s on `susc_` → `elab-high_pers-low`, the reverse → `elab-low_pers-high`). Each session gets an `exp2_cell_assigned` event before the catalogue opens, and within each group the seven cells fill evenly (7 sessions in a group → one per cell). With `active_experiment` set to `exp2`, the admin page shows the counts by group × cell for real sessions.
+Run `?cond=exp2&test=1` several times with orientation answers that put sessions in different groups (1s on `nfc_`, 7s on `skep_`, 1s on `susc_` → `elab-high_pers-low`; 7s on `nfc_`, 1s on `skep_`, 7s on `susc_` → `elab-low_pers-high`). Each session gets an `exp2_cell_assigned` event before the catalogue opens, and within each group the seven cells fill evenly (7 sessions in a group → one per cell). With `active_experiment` set to `exp2`, the admin page shows the counts by group × cell for real sessions.
 
 ### 9. Explanation layout
 
