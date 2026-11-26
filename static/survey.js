@@ -351,6 +351,9 @@
     // irritation page, its own pages before the last one, and its checks on
     // the last page.
     const out = dropExp2Items(pages);
+    // Without skip_1 that page holds only ad-content fit and attn_post, so Exp 2
+    // logs it as "ad_content_fit". Exp 1 keeps "skip_intention", as in its data.
+    out.find((p) => p.id === "skip_intention").id = "ad_content_fit";
     out.splice(out.findIndex((p) => p.id === "irritation") + 1, 0, EXP2_TRANSPARENCY_PAGE);
     out.splice(out.length - 1, 0, ...exp2PostPages());
     out[out.length - 1].items.push(...EXP2_MANIP_ITEMS);
