@@ -39,7 +39,8 @@
  *
  * Experiment 2 sessions (cfg.experiment === "exp2") additionally get, before
  * the video: vod_days and vod_time on the background page and a cognitive
- * orientation page (nfc, skep, susc; PLACEHOLDER wording); after the video:
+ * orientation page (nfc, skep, susc, 1–7; PLACEHOLDER wording; with its own
+ * attention check, attn_orient); after the video:
  * explanation quality (not B0), ad fit to "people like me", perceived
  * surveillance (PLACEHOLDER) and two manipulation checks. Experiment 1 pages
  * are unchanged.
@@ -62,9 +63,6 @@
                    "Neither agree nor disagree",
                    "Somewhat agree","Agree","Strongly agree"];
   const LABELS5 = ["Not at all","Slightly","Moderately","Quite a bit","Completely"];
-  const LABELS5_AGREE = ["Strongly disagree","Disagree","Neither agree nor disagree",
-                         "Agree","Strongly agree"];
-  const L5A = (id, label) => ({ id, type: "likert5", label, labels: LABELS5_AGREE });
 
   const isExp2 = () => (window.experiment.cfg || {}).experiment === "exp2";
   const exp2Cell = () => (window.experiment.cfg || {}).exp2_cell || {};
@@ -155,20 +153,23 @@
 
   // ===== PLACEHOLDER ITEMS — cognitive orientation ==========================
   // Three subscales from Schellingerhout et al. (TORS): need for cognition
-  // (nfc_), scepticism (skep_), susceptibility to persuasion (susc_), 5-point
-  // agreement. Replace this block with the final item list; keep the ID
-  // prefixes, which the server uses to score each subscale. Reverse-scored
-  // items go in exp2.orientation.reverse_items in config/experiment.json.
+  // (nfc_), scepticism (skep_), susceptibility to persuasion (susc_), 7-point
+  // agreement like every other Likert item. Replace this block with the final
+  // item list; keep the ID prefixes, which the server uses to score each
+  // subscale. Reverse-scored items go in exp2.orientation.reverse_items in
+  // config/experiment.json. These answers assign the cell, so the page has its
+  // own attention check (attn_orient; not scored, the server ignores attn_ ids).
   const EXP2_ORIENTATION_ITEMS = [
-    L5A("nfc_1",  "I enjoy thinking things through in detail."),
-    L5A("nfc_2",  "I prefer complex problems to simple ones."),
-    L5A("nfc_3",  "I like tasks that require a lot of thought."),
-    L5A("skep_1", "I often doubt what I am told until I have checked it."),
-    L5A("skep_2", "I question claims before I accept them."),
-    L5A("skep_3", "I like to see evidence before I believe something."),
-    L5A("susc_1", "I am easily persuaded by others."),
-    L5A("susc_2", "When someone recommends something, I tend to go along with it."),
-    L5A("susc_3", "Advertising often changes my mind about products."),
+    L7("nfc_1",  "I enjoy thinking things through in detail."),
+    L7("nfc_2",  "I prefer complex problems to simple ones."),
+    L7("nfc_3",  "I like tasks that require a lot of thought."),
+    L7("skep_1", "I often doubt what I am told until I have checked it."),
+    L7("skep_2", "I question claims before I accept them."),
+    ATT("attn_orient", 2),
+    L7("skep_3", "I like to see evidence before I believe something."),
+    L7("susc_1", "I am easily persuaded by others."),
+    L7("susc_2", "When someone recommends something, I tend to go along with it."),
+    L7("susc_3", "Advertising often changes my mind about products."),
   ];
   // ===== END PLACEHOLDER ITEMS ===============================================
 
@@ -180,7 +181,7 @@
     pages.splice(pk + 1, 0, {
       id: "cognitive_orientation",
       title: "How you think",
-      intro: "Please rate your agreement with each statement.\n(1 = Strongly disagree  ·  5 = Strongly agree)",
+      intro: "Please rate your agreement with each statement.\n(1 = Strongly disagree  ·  7 = Strongly agree)",
       items: EXP2_ORIENTATION_ITEMS,
     });
     return pages;

@@ -565,23 +565,23 @@
     },
     "orientation": {
       "placeholder": true,
-      "_note": "Means, SDs and cut-offs are placeholders until the pretest. elaboration = mean(z(nfc), z(skep)); persuasion = z(susc). High if score >= cutoff.",
+      "_note": "Means, SDs and cut-offs are placeholders until the pretest (now the 1–7 midpoint 4 and SD 1.5). elaboration = mean(z(nfc), z(skep)); persuasion = z(susc). High if score >= cutoff.",
       "subscales": {
         "nfc": {
-          "mean": 3.0,
-          "sd": 1.0
+          "mean": 4.0,
+          "sd": 1.5
         },
         "skep": {
-          "mean": 3.0,
-          "sd": 1.0
+          "mean": 4.0,
+          "sd": 1.5
         },
         "susc": {
-          "mean": 3.0,
-          "sd": 1.0
+          "mean": 4.0,
+          "sd": 1.5
         }
       },
       "reverse_items": [],
-      "scale_points": 5,
+      "scale_points": 7,
       "cutoffs": {
         "elaboration": 0.0,
         "persuasion": 0.0

@@ -67,8 +67,9 @@ http://localhost:8000/?cond=A3&test=1
 After completing a survey with **wrong** answers on the attention-check items, open the admin and drill into the session. In the `survey_page` events, verify:
 
 ```json
-{ "attn_pre_pass": false }   // if wrong answer given on pre-survey
-{ "attn_post_pass": false }  // if wrong answer given on post-survey
+{ "attn_pre_pass": false }     // if wrong answer given on pre-survey (privacy page, "Agree" = 6)
+{ "attn_orient_pass": false }  // Exp 2 only: cognitive-orientation page ("Disagree" = 2)
+{ "attn_post_pass": false }    // if wrong answer given on post-survey (ad-fit page, "Somewhat agree" = 5)
 ```
 
 Participants who fail both checks should be flagged for exclusion per the pre-registered criteria.
@@ -100,7 +101,7 @@ http://localhost:8000/admin/export_participants.csv?token=dev-admin-token&includ
 The admin page's **Downloads** card has one file, *All data*, as *real sessions* or *including test*. It is one row per session, ready for analysis without joins:
 
 - **Assignment:** `condition`, `condition_source` (`override` marks a `?cond=` link), `ad_relevance_arm`, `is_test`, `created_at`, `video_opened_at`, `post_survey_complete` (1/0) and `completed_at`.
-- **Behaviour, derived from the event log:** `hero_title` (the randomly featured title at the top of the catalogue), `title_watched`, `watch_duration_sec`, `ad_id_shown`, `ad_category`, `ad_effective_relevance`, `ad_placement`, `ad_start_t_content` (where in the clip the ad began), `ad_view_duration_sec`, `ad_end_reason`, `ad_timing_chosen` (A3), `ad_skipped`, `attn_pre_pass`, `attn_post_pass`, `n_back_blocked`, `n_load_errors` and `debrief_comment` (the optional comment on the final screen).
+- **Behaviour, derived from the event log:** `hero_title` (the randomly featured title at the top of the catalogue), `title_watched`, `watch_duration_sec`, `ad_id_shown`, `ad_category`, `ad_effective_relevance`, `ad_placement`, `ad_start_t_content` (where in the clip the ad began), `ad_view_duration_sec`, `ad_end_reason`, `ad_timing_chosen` (A3), `ad_skipped`, `attn_pre_pass`, `attn_post_pass` (Exp 2 also `attn_orient_pass`), `n_back_blocked`, `n_load_errors` and `debrief_comment` (the optional comment on the final screen).
 - **Every survey answer** as its own column.
 - **`events_json`:** the session's complete event log (timestamps, kind and payload of every event), for any check not covered above.
 
@@ -171,11 +172,11 @@ For each cell, vary age, the two viewing-habit questions and the orientation ans
 2. **The explanation cites exactly what chose the ad.** Content-based cells (B1·) say the ad matches the video's scenes and name its genre, and no answers; user-based cells (B2·) name all three answers and never the genre or gender. B0 shows no explanation and skips the explanation-quality page.
 3. **Mismatched flips both dimensions.** With the same orientation answers, B·m and B·x give opposite `style_shown` on both parts (e.g. `elab-high_decision-support` vs `elab-low_persuasive`); B·g always shows `generic`.
 
-With the placeholder constants (mean 3, SD 1, cut-off 0 on a 5-point scale), answering 5 to all `nfc_`/`skep_` items and 1 to all `susc_` items gives `elab-high_pers-low`; the reverse gives `elab-low_pers-high`.
+With the placeholder constants (mean 4, SD 1.5, cut-off 0 on the 1–7 scale), answering 7 to all `nfc_`/`skep_` items and 1 to all `susc_` items gives `elab-high_pers-low`; the reverse gives `elab-low_pers-high`.
 
 ### 8b. Assignment within orientation groups
 
-Run `?cond=exp2&test=1` several times with orientation answers that put sessions in different groups (all 5s on `nfc_`/`skep_` and all 1s on `susc_` → `elab-high_pers-low`, the reverse → `elab-low_pers-high`). Each session gets an `exp2_cell_assigned` event before the catalogue opens, and within each group the seven cells fill evenly (7 sessions in a group → one per cell). With `active_experiment` set to `exp2`, the admin page shows the counts by group × cell for real sessions.
+Run `?cond=exp2&test=1` several times with orientation answers that put sessions in different groups (all 7s on `nfc_`/`skep_` and all 1s on `susc_` → `elab-high_pers-low`, the reverse → `elab-low_pers-high`). Each session gets an `exp2_cell_assigned` event before the catalogue opens, and within each group the seven cells fill evenly (7 sessions in a group → one per cell). With `active_experiment` set to `exp2`, the admin page shows the counts by group × cell for real sessions.
 
 ### 9. Explanation layout
 
