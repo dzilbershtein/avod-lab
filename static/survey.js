@@ -42,9 +42,10 @@
  * orientation page (nfc, susc, skep: the TORS items, 1–7; with its own
  * attention check, attn_orient) in place of the persuasion-knowledge page; after the video: perceived transparency (tr_1–3,
  * all cells), explanation quality (exq_1–5, not B0), ad fit to "people like
- * me", the Perceived Surveillance Scale (surv_1–4) and two manipulation
- * checks. Exp 2 sessions do NOT get pk_1–3, ctrl_1–3, track_1–2, sat_1,
- * ad_att_1–3, plat_att_1–3, skip_1 or manip_prior_ad (EXP2_DROPPED_ITEMS).
+ * me" with perceived privacy threat (pthr_1–3, pthr_2 reverse-scored) and
+ * two manipulation checks. Exp 2 sessions do NOT get pk_1–3, ctrl_1–3, track_1–2, sat_1,
+ * ad_att_1–3, plat_att_1–3, skip_1, manip_prior_ad or irr_1–5
+ * (EXP2_DROPPED_ITEMS).
  * Experiment 1 pages are unchanged.
  */
 
@@ -169,17 +170,20 @@
     L7("nfc_2",  "I have difficulty thinking in new and unfamiliar situations."),
     L7("nfc_3",  "Simply knowing the answer rather than understanding the reasons for the answer to a problem is fine with me."),
     L7("susc_1", "I always follow advice from my general practitioner."),
-    L7("susc_2", "If someone from my social network notified me about a good book, I tend to read it."),
+    L7("susc_2", "If someone from my social network notifies me about a good book, I tend to read it."),
     ATT("attn_orient", 2),
     L7("susc_3", "When I like someone, I am more inclined to believe them."),
     L7("skep_1", "I usually notice inconsistencies in explanations."),
     L7("skep_2", "I like to understand the reason for other people's behavior."),
-    L7("skep_3", "I often reject statements unless I have proof they are true."),
+    L7("skep_3", "I often reject statements unless I have proof that they are true."),
   ];
   // ===== END cognitive orientation ===========================================
 
   // Items Experiment 1 asks but Experiment 2 does not. Pages left empty by
-  // this are dropped (persuasion_knowledge, secondary_attitudes).
+  // this are dropped (persuasion_knowledge, irritation, secondary_attitudes).
+  // Irritation (irr_1–5) is dropped because it correlated r = .85 with
+  // intrusiveness in Exp 1 and has no published source; Exp 2's primary
+  // outcome is the Li, Edwards & Lee (2002) intrusiveness scale alone.
   const EXP2_DROPPED_ITEMS = new Set([
     "pk_1", "pk_2", "pk_3",
     "ctrl_1", "ctrl_2", "ctrl_3",
@@ -187,6 +191,7 @@
     "sat_1", "ad_att_1", "ad_att_2", "ad_att_3",
     "plat_att_1", "plat_att_2", "plat_att_3",
     "skip_1", "manip_prior_ad",
+    "irr_1", "irr_2", "irr_3", "irr_4", "irr_5",
   ]);
   const dropExp2Items = (pages) => pages
     .map((p) => ({ ...p, items: p.items.filter((i) => !EXP2_DROPPED_ITEMS.has(i.id)) }))
@@ -237,21 +242,15 @@
       intro: "Please rate your agreement.\n(1 = Strongly disagree  ·  7 = Strongly agree)",
       items: [
         L7("fit_me_1", "This ad seemed to be meant for people like me."),
-      ],
-    });
-    // Perceived Surveillance Scale, Segijn, Opree & van Ooijen (2022),
-    // Cyberpsychology 16(3), art. 9, doi 10.5817/CP2022-3-9; stem adapted (the
-    // scale adapts its stem per study), 7-point agree scale as in their Study 3.
-    pages.push({
-      id: "surveillance",
-      title: "The ad and you (continued)",
-      intro: "When this ad was chosen for me, I felt that the streaming service was…\n(1 = Strongly disagree  ·  7 = Strongly agree)",
-      matrix: true,
-      items: [
-        L7("surv_1", "watching my every move"),
-        L7("surv_2", "checking up on me"),
-        L7("surv_3", "looking over my shoulder"),
-        L7("surv_4", "entering my private space"),
+        // Perceived privacy threat (RQ5 route), all cells. pthr_1 and pthr_2:
+        // Knijnenburg & Kobsa (2013, ACM TiiS 3(3)), "perceived privacy threats",
+        // "the system" -> "the streaming service"; pthr_2 is REVERSE-scored.
+        // pthr_3: Najafian et al. (2021, UMAP) item P4, adapted from "this group
+        // explanation" to "this ad". Replaces the Perceived Surveillance Scale,
+        // whose wording was too strong for ads chosen from three profile answers.
+        L7("pthr_1", "The streaming service has too much information about me."),
+        L7("pthr_2", "The streaming service does not know anything I would be uncomfortable sharing with it."),
+        L7("pthr_3", "This ad used more information about me than I am comfortable with."),
       ],
     });
     return pages;
@@ -348,13 +347,13 @@
     ];
     if (!isExp2()) return pages;
     // Exp 2: drop the Exp 1-only items, add transparency right after the
-    // irritation page, its own pages before the last one, and its checks on
+    // intrusiveness page, its own pages before the last one, and its checks on
     // the last page.
     const out = dropExp2Items(pages);
     // Without skip_1 that page holds only ad-content fit and attn_post, so Exp 2
     // logs it as "ad_content_fit". Exp 1 keeps "skip_intention", as in its data.
     out.find((p) => p.id === "skip_intention").id = "ad_content_fit";
-    out.splice(out.findIndex((p) => p.id === "irritation") + 1, 0, EXP2_TRANSPARENCY_PAGE);
+    out.splice(out.findIndex((p) => p.id === "intrusiveness") + 1, 0, EXP2_TRANSPARENCY_PAGE);
     out.splice(out.length - 1, 0, ...exp2PostPages());
     out[out.length - 1].items.push(...EXP2_MANIP_ITEMS);
     return out;
