@@ -158,7 +158,7 @@ If you only want to drop the tagged QA runs and keep real data (i.e. you are tes
 
 Experiment 2 has seven cells (B0, B1m, B1x, B1g, B2m, B2x, B2g), each with one forced mid-roll. In every cell the ad version is chosen from the clip's genre **and** three answers (`age`, `vod_days`, `vod_time`); only the explanation differs. Set `"active_experiment": "exp2"` in `config/experiment.json` to run it. A session is marked as Exp 2 at start but is assigned its cell only when the questionnaire before the video is complete (before the catalogue shows), balanced over the seven cells **within the participant's orientation group**, so every group gets matched, mismatched and generic in equal shares; ties go to the cell with the fewest sessions overall. Sessions abandoned before that get no cell. For testing: `?cond=exp2&test=1` runs that assignment, and `?cond=<cell>&test=1` forces a cell.
 
-Still placeholders (marked in the files): the orientation items (`static/survey.js`), the orientation constants and cut-offs (`exp2.orientation`), all explanation texts (`config/explanations.json`, `"draft": true`), the products and their wording, including the scenes used for matching (`PRODUCTS` in `scripts/generate_ads_exp2.py`), and the selection settings (`exp2.selection`).
+Still placeholders (marked in the files): all explanation texts (`config/explanations.json`, `"draft": true`), the products and their wording, including the scenes used for matching (`PRODUCTS` in `scripts/generate_ads_exp2.py`), and the selection settings (`exp2.selection`).
 
 ### 8. Run each cell with different answers
 
