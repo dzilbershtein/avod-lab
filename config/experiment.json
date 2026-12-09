@@ -564,7 +564,7 @@
       }
     },
     "orientation": {
-      "_note": "Items and norms from Schellingerhout et al. (2026) and their TORS repository: the three items per subscale kept by their CFA (need for cognition Q1, Q3, Q4, all reverse-scored; susceptibility Q13, Q14, Q16; scepticism Q19, Q20, Q21). Norms = mean and SD of those 3-item scores in results/cognitive_orientations.csv (n = 273, Prolific; 0-1 from 5-point items: nfc 0.707 (0.201), skep 0.777 (0.144), susc 0.690 (0.168)), converted linearly to 1-7 (mean = 1 + 6m, sd = 6s). Fixed before launch and pre-registered; the conversion is approximate, since the 5- and 7-point versions may not be linear, so report the resulting group sizes. elaboration = mean(z(nfc), z(skep)); persuasion = z(susc); high if score >= cutoff (0 = their sample mean).", "placeholder": true,
+      "_note": "Items and norms from Schellingerhout et al. (2026) and their TORS repository: the three items per subscale kept by their CFA (need for cognition Q1, Q3, Q4, all reverse-scored; susceptibility Q13, Q14, Q16; scepticism Q19, Q20, Q21). Norms = mean and SD of those 3-item scores in results/cognitive_orientations.csv (n = 273, Prolific; 0-1 from 5-point items: nfc 0.707 (0.201), skep 0.777 (0.144), susc 0.690 (0.168)), converted linearly to 1-7 (mean = 1 + 6m, sd = 6s). Fixed before launch and pre-registered (cut-offs = their sample mean; no pre-test asks the items); the conversion is approximate, since the 5- and 7-point versions may not be linear, so report the resulting group sizes. elaboration = mean(z(nfc), z(skep)); persuasion = z(susc); high if score >= cutoff (0 = their sample mean).", "placeholder": true,
       "subscales": {
         "nfc": {
           "mean": 5.24,

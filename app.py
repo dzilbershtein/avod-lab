@@ -781,6 +781,13 @@ def _exp2_explanation(state: dict, category: str, n_products: int | None = None)
     if not style or kind not in ("content", "user"):
         return None
     texts = _read_json(EXPLANATIONS_PATH)
+    # {brand} and {product_type} come from the ad's library title, "BRAND — product type (...)".
+    ad = next((a for a in _load_ad_library().get("ads", []) if a.get("id") == state.get("exp2_ad_id")), {})
+    brand, _, ptype = (ad.get("title") or "").split(" (")[0].partition(" — ")
+    # Titles write brands in capitals; running text uses title case, keeping
+    # short acronyms such as "VR" as they are.
+    brand = " ".join(w if len(w) <= 2 else w.capitalize() for w in brand.split())
+    names = {"brand": brand or "this product", "product_type": ptype.strip()}
     if kind == "content":
         p = (state.get("selection_probabilities") or {}).get(state.get("product_id"))
         fill = {
@@ -788,6 +795,7 @@ def _exp2_explanation(state: dict, category: str, n_products: int | None = None)
             "n_products": n_products if n_products is not None else "several",
             "chance": f"{round(p * 100)}%" if isinstance(p, (int, float)) else "a",
         }
+        fill.update(names)
         return texts["content"][category][style]["text"].format_map(fill)
     if not all(state.get(k) for k in ("age_band", "day_type", "daypart")):
         return None  # cannot cite answers that are missing; the session is flagged ad_fallback
@@ -797,6 +805,7 @@ def _exp2_explanation(state: dict, category: str, n_products: int | None = None)
         "daypart_text": state.get("daypart"), "daypart_short": state.get("daypart"),
     }
     fill = {k: texts["profile_text"][k].get(v, "") for k, v in slots.items()}
+    fill.update(names)
     return texts["user"][style]["text"].format_map(fill)
 
 
