@@ -771,9 +771,9 @@ def _exp2_pick_product(exp2: dict, title_id: str, category: str) -> tuple[str | 
 def _exp2_explanation(state: dict, category: str, n_products: int | None = None) -> str | None:
     """The exact explanation text for this session, or None for B0.
 
-    Content texts may cite exact values (the 'comprehensive' styles):
-    {genre}, {n_products} in the collection, and {chance}, the logged
-    probability with which this product was selected. Call it after the
+    Content texts fill {genre}, {n_products} in the collection, and
+    {chance}, the logged probability with which this product was selected.
+    All texts fill {brand} and {product_type}. Call it after the
     product is chosen and its selection fields are in `state`.
     """
     style = state.get("style_shown")

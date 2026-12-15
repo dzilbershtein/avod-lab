@@ -1,30 +1,30 @@
 {
-  "_note": "Explanation texts for Experiment 2, every text a DRAFT (draft: true). The four personalised styles follow the five design dimensions of Schellingerhout et al. (2026, 'It's Not Just What You Say, It's How You Say It'), Section 3.3, and their ad-domain findings (Table 6): need for cognition and scepticism go with more detail, formal and running text (scepticism also with length) -> elaboration high = long, running, formal, comprehensive; low = short, bulleted, informal, aggregated. Susceptibility to persuasion goes with persuasive text -> persuasion high = persuasive (convinces the reader the match is right), low = decision-support (sets out the reason AND one limitation of it, without a verdict, as the paper's decision-support texts give arguments for and against). 'Comprehensive' means exact values, as in the paper: content texts fill {n_products} (products in the collection) and {chance} (this product's logged selection probability) at runtime; user texts state the three profile values and the eight versions. Every claim is true: no invented social proof, and no text says the other reason was not used. Content texts cite only the video; user texts cite only the three profile values (worded as information in your profile, as platform notices do) and say they chose the version. Lines starting with '• ' render as bullets; the player adds the heading 'Why this ad?'. Slots: {genre}, {n_products}, {chance}; {age_text} etc. from profile_text. 2026-12-09: wording modelled on the ad explanations of Schellingerhout et al. (ads_explanations.xlsx): names the product and the factors with their values; persuasive ends with an 'Overall, ...' verdict, decision-support with a counterpoint. Slots {brand} and {product_type} come from the ad's library title (app.py _exp2_explanation). 2026-12-10: user texts name the three profile details (age group, viewing days, viewing time) and what each set, but NOT their values (as in Schellingerhout et al.'s ad texts: 'your age group'); profile_text slots are no longer used in the templates.",
+  "_note": "Explanation texts for Experiment 2, every text a DRAFT (draft: true). The four personalised styles follow the five design dimensions of Schellingerhout et al. (2026, 'It's Not Just What You Say, It's How You Say It'), Section 3.3, and their ad-domain findings (Table 6): need for cognition and scepticism go with more detail, formal and running text (scepticism also with length) -> elaboration high = long, running, formal, comprehensive; low = short, bulleted, informal, aggregated. Susceptibility to persuasion goes with persuasive text -> persuasion high = persuasive (convinces the reader the match is right), low = decision-support (sets out the reason AND one limitation of it, without a verdict, as the paper's decision-support texts give arguments for and against). 'Comprehensive' means the long texts spell out each step of the choice; content texts also fill {n_products} (products in the collection) and {chance} (this product's logged selection probability) at runtime. Every claim is true: no invented social proof, and no text says the other reason was not used. Content texts cite only the video; user texts cite only the three profile details, named but not their values (worded as information in your profile, as platform notices do) and say they chose the version. Lines starting with '• ' render as bullets; the player adds the heading 'Why this ad?'. Slots: {genre}, {n_products}, {chance}; {age_text} etc. from profile_text. 2026-12-09: wording modelled on the ad explanations of Schellingerhout et al. (ads_explanations.xlsx): names the product and the factors with their values; persuasive ends with an 'Overall, ...' verdict, decision-support with a counterpoint. Slots {brand} and {product_type} come from the ad's library title (app.py _exp2_explanation). 2026-12-10: user texts name the three profile details (age group, viewing days, viewing time) and what each set, but NOT their values (as in Schellingerhout et al.'s ad texts: 'your age group'); profile_text slots are no longer used in the templates.",
   "styles": {
     "elab-high_persuasive": {
       "elaboration": "high",
       "persuasion": "persuasive",
-      "description": "long (~60-75 words), running, formal, comprehensive (exact values); persuasive: ends by asserting the fit and urging a look"
+      "description": "long (~60-75 words), running, formal, comprehensive; persuasive: ends by asserting the fit and urging a look"
     },
     "elab-high_decision-support": {
       "elaboration": "high",
       "persuasion": "decision-support",
-      "description": "long (~60-75 words), running, formal, comprehensive (exact values); decision-support: ends with one limitation of the reason, no verdict"
+      "description": "long (~60-75 words), running, formal, comprehensive; decision-support: ends with one limitation of the reason, no verdict"
     },
     "elab-low_persuasive": {
       "elaboration": "low",
       "persuasion": "persuasive",
-      "description": "short (3 bullets, ~30 words), bulleted, informal, aggregated (no numbers); persuasive: last bullet urges a look"
+      "description": "short (3 bullets, ~30 words), bulleted, informal, aggregated; persuasive: last bullet urges a look"
     },
     "elab-low_decision-support": {
       "elaboration": "low",
       "persuasion": "decision-support",
-      "description": "short (3 bullets, ~30 words), bulleted, informal, aggregated (no numbers); decision-support: last bullet gives one limitation of the reason"
+      "description": "short (3 bullets, ~30 words), bulleted, informal, aggregated; decision-support: last bullet gives one limitation of the reason"
     },
     "generic": {
       "elaboration": "middle",
       "persuasion": "neutral",
-      "description": "about 40 words, running, plain, no numbers, neither persuasive nor decision-support"
+      "description": "about 40 words, running, plain, neither persuasive nor decision-support"
     }
   },
   "genre_text": {
