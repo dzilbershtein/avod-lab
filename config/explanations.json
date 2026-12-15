@@ -1,5 +1,5 @@
 {
-  "_note": "Explanation texts for Experiment 2, every text a DRAFT (draft: true). The four personalised styles follow the five design dimensions of Schellingerhout et al. (2026, 'It's Not Just What You Say, It's How You Say It'), Section 3.3, and their ad-domain findings (Table 6): need for cognition and scepticism go with more detail, formal and running text (scepticism also with length) -> elaboration high = long, running, formal, comprehensive; low = short, bulleted, informal, aggregated. Susceptibility to persuasion goes with persuasive text -> persuasion high = persuasive (convinces the reader the match is right), low = decision-support (sets out the reason AND one limitation of it, without a verdict, as the paper's decision-support texts give arguments for and against). 'Comprehensive' means exact values, as in the paper: content texts fill {n_products} (products in the collection) and {chance} (this product's logged selection probability) at runtime; user texts state the three profile values and the eight versions. Every claim is true: no invented social proof, and no text says the other reason was not used. Content texts cite only the video; user texts cite only the three profile values (worded as information in your profile, as platform notices do) and say they chose the version. Lines starting with '• ' render as bullets; the player adds the heading 'Why this ad?'. Slots: {genre}, {n_products}, {chance}; {age_text} etc. from profile_text. 2026-12-09: wording modelled on the ad explanations of Schellingerhout et al. (ads_explanations.xlsx): names the product and the factors with their values; persuasive ends with an 'Overall, ...' verdict, decision-support with a counterpoint. Slots {brand} and {product_type} come from the ad's library title (app.py _exp2_explanation).",
+  "_note": "Explanation texts for Experiment 2, every text a DRAFT (draft: true). The four personalised styles follow the five design dimensions of Schellingerhout et al. (2026, 'It's Not Just What You Say, It's How You Say It'), Section 3.3, and their ad-domain findings (Table 6): need for cognition and scepticism go with more detail, formal and running text (scepticism also with length) -> elaboration high = long, running, formal, comprehensive; low = short, bulleted, informal, aggregated. Susceptibility to persuasion goes with persuasive text -> persuasion high = persuasive (convinces the reader the match is right), low = decision-support (sets out the reason AND one limitation of it, without a verdict, as the paper's decision-support texts give arguments for and against). 'Comprehensive' means exact values, as in the paper: content texts fill {n_products} (products in the collection) and {chance} (this product's logged selection probability) at runtime; user texts state the three profile values and the eight versions. Every claim is true: no invented social proof, and no text says the other reason was not used. Content texts cite only the video; user texts cite only the three profile values (worded as information in your profile, as platform notices do) and say they chose the version. Lines starting with '• ' render as bullets; the player adds the heading 'Why this ad?'. Slots: {genre}, {n_products}, {chance}; {age_text} etc. from profile_text. 2026-12-09: wording modelled on the ad explanations of Schellingerhout et al. (ads_explanations.xlsx): names the product and the factors with their values; persuasive ends with an 'Overall, ...' verdict, decision-support with a counterpoint. Slots {brand} and {product_type} come from the ad's library title (app.py _exp2_explanation). 2026-12-10: user texts name the three profile details (age group, viewing days, viewing time) and what each set, but NOT their values (as in Schellingerhout et al.'s ad texts: 'your age group'); profile_text slots are no longer used in the templates.",
   "styles": {
     "elab-high_persuasive": {
       "elaboration": "high",
@@ -151,23 +151,23 @@
   },
   "user": {
     "elab-high_persuasive": {
-      "text": "This version of the advertisement for {brand} was selected using three details in your profile. Because you {age_text}, it has the call to action for your age group; because you {days_text}, the headline for those days; and because you {daypart_text}, the closing line for that time of day. Overall, this version is tailored to how and when you watch, making it well worth your attention.",
+      "text": "This version of the advertisement for {brand} was selected using three details in your profile. Your age group set its call to action, the days on which you usually watch set its headline, and the time of day at which you usually watch set its closing line. Overall, this version is tailored to how and when you watch, making it well worth your attention.",
       "draft": true
     },
     "elab-high_decision-support": {
-      "text": "This version of the advertisement for {brand} was selected using three details in your profile. Because you {age_text}, it has the call to action for your age group; because you {days_text}, the headline for those days; and because you {daypart_text}, the closing line for that time of day. However, your profile tells us nothing about which products you like.",
+      "text": "This version of the advertisement for {brand} was selected using three details in your profile. Your age group set its call to action, the days on which you usually watch set its headline, and the time of day at which you usually watch set its closing line. However, your profile tells us nothing about which products you like.",
       "draft": true
     },
     "elab-low_persuasive": {
-      "text": "• Your profile: {age_short}, {days_short}, {daypart_short}\n• This version of the ad for {brand} was made for exactly that\n• Tailored to how you watch – take a look!",
+      "text": "• Based on your age group and viewing habits\n• This version of the ad for {brand} was made to match them\n• Tailored to how you watch – take a look!",
       "draft": true
     },
     "elab-low_decision-support": {
-      "text": "• Your profile: {age_short}, {days_short}, {daypart_short}\n• This version of the ad for {brand} was made for exactly that\n• But your profile doesn't tell us what you like",
+      "text": "• Based on your age group and viewing habits\n• This version of the ad for {brand} was made to match them\n• But your profile doesn't tell us what you like",
       "draft": true
     },
     "generic": {
-      "text": "This version of the ad for {brand} was chosen using information in your profile: you {age_text}, you {days_text} and you {daypart_text}. Of the ad's several versions, this one matches that information.",
+      "text": "This version of the ad for {brand} was chosen using information in your profile: your age group and when you usually watch. Of the ad's several versions, this one matches that information.",
       "draft": true
     }
   }

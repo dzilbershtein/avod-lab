@@ -159,8 +159,13 @@
   // et al. (2026, Table 7; wording from their TORS repository): need for
   // cognition Q1, Q3, Q4 (Cacioppo & Petty, 1982; all three REVERSE-scored),
   // susceptibility to persuasion Q13, Q14, Q16 (Kaptein et al., 2009),
-  // scepticism Q19, Q20, Q21 (Hurtt, 2010). Need for closure and AI expertise
-  // are left out: neither affected ad-explanation preferences in that paper.
+  // scepticism Q19, Q20, Q21 (Hurtt, 2010), plus the other two orientations,
+  // measured for exploratory analyses only (they do not assign the cell):
+  // need for closure Q8, Q11 (Webster & Kruglanski, 1994; both express LOW
+  // closure, so reverse-score them in analysis) and AI expertise Q22-Q25.
+  // Neither affected ad-explanation preferences in that paper. The server
+  // scores only the subscales in exp2.orientation.subscales, so clos_ and
+  // aiexp_ answers are stored but not used for assignment.
   // 1–7 agreement here (the paper used 1–5). Keep the ID prefixes: the server
   // scores each subscale by prefix and reverses the items listed in
   // exp2.orientation.reverse_items. These answers assign the cell, so the page
@@ -176,6 +181,12 @@
     L7("skep_1", "I usually notice inconsistencies in explanations."),
     L7("skep_2", "I like to understand the reason for other people's behavior."),
     L7("skep_3", "I often reject statements unless I have proof that they are true."),
+    L7("clos_1", "Even after I've made up my mind about something, I am always eager to consider a different opinion."),
+    L7("clos_2", "When thinking about a problem, I consider as many different opinions on the issue as possible."),
+    L7("aiexp_1", "I understand what artificial intelligence is."),
+    L7("aiexp_2", "I know how AI differs from traditional algorithms."),
+    L7("aiexp_3", "I know what types of tasks AI performs well on and what types it performs poorly on."),
+    L7("aiexp_4", "AI can perform most tasks better than humans can."),
   ];
   // ===== END cognitive orientation ===========================================
 
