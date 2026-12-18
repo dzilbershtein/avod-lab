@@ -150,26 +150,26 @@
           "drama"
         ]
       },
-      "pioneer_one": {
-        "id": "pioneer_one",
-        "title": "Pioneer One",
-        "tagline": "A spacecraft descends over Montana. Federal agents investigate — and find evidence of a Soviet space programme no one has ever heard of.",
-        "genre": "Sci-Fi Drama",
-        "year": 2010,
+      "things_to_come": {
+        "id": "things_to_come",
+        "title": "Things to Come",
+        "tagline": "H. G. Wells's vision of the next hundred years: a war that ruins civilisation, a gleaming city that rises from the ruins, and a giant space gun aimed at the moon.",
+        "genre": "Sci-Fi",
+        "year": 1936,
         "duration_sec": 480,
-        "color": "#0a1a2e",
+        "color": "#1a1a2e",
         "relevant_ad_category": "intellectual_explorer",
-        "poster": "/static/posters/pioneer_one.jpg",
-        "video_url": "/static/content/pioneer_one.mp4",
+        "poster": "/static/posters/things_to_come.jpg",
+        "video_url": "/static/content/things_to_come.mp4",
         "fallback_urls": [],
-        "source_url": "https://archive.org/download/PioneerOneS01E01720pHD/Pioneer.One.S01E01.REFIX.720p.x264-VODO.mp4",
-        "license": "CC BY-NC-SA 3.0",
-        "source": "archive_org_cc",
+        "source_url": "https://archive.org/download/ClaCinOnl_ThingsToCome/ClaCinOnl_ThingsToCome.mp4",
+        "license": "public_domain",
+        "source": "archive_org_pd",
         "context_tags": [
           "sci-fi",
-          "drama",
-          "investigation",
-          "technology"
+          "technology",
+          "future",
+          "space"
         ]
       },
       "captain_kidd": {
@@ -343,26 +343,26 @@
           "investigation"
         ]
       },
-      "blood_on_sun": {
-        "id": "blood_on_sun",
-        "title": "Blood on the Sun",
-        "tagline": "An American journalist in 1920s Tokyo stumbles onto Japan's secret plan for world domination — and must expose it before it's too late.",
-        "genre": "Action · Thriller",
-        "year": 1945,
+      "most_dangerous_game": {
+        "id": "most_dangerous_game",
+        "title": "The Most Dangerous Game",
+        "tagline": "A big-game hunter survives a shipwreck and swims to a remote island, where a Russian count hunts the most dangerous game of all.",
+        "genre": "Action · Adventure",
+        "year": 1932,
         "duration_sec": 480,
-        "color": "#2a1a1a",
+        "color": "#1a2a2a",
         "relevant_ad_category": "thrill_seeker",
-        "poster": "/static/posters/blood_on_sun.jpg",
-        "video_url": "/static/content/blood_on_sun.mp4",
+        "poster": "/static/posters/most_dangerous_game.jpg",
+        "video_url": "/static/content/most_dangerous_game.mp4",
         "fallback_urls": [],
-        "source_url": "https://archive.org/download/BloodOnTheSun1945JAMESCAGNEY/Blood%20On%20The%20Sun%20(1945)%20JAMES%20CAGNEY.mp4",
+        "source_url": "https://archive.org/download/TheMostDangerousGame/TheMostDangerousGame.mp4",
         "license": "public_domain",
         "source": "archive_org_pd",
         "context_tags": [
           "action",
-          "thriller",
-          "investigation",
-          "drama"
+          "adventure",
+          "survival",
+          "thriller"
         ]
       },
       "inspector_general": {
@@ -435,7 +435,7 @@
       {
         "name": "Featured",
         "title_ids": [
-          "pioneer_one",
+          "things_to_come",
           "sintel",
           "big_buck_bunny",
           "captain_kidd",
@@ -449,7 +449,7 @@
         "name": "Action & Thrills",
         "title_ids": [
           "captain_kidd",
-          "blood_on_sun",
+          "most_dangerous_game",
           "jackie_robinson",
           "sprite_fright"
         ]
@@ -457,7 +457,7 @@
       {
         "name": "Sci-Fi & Fantasy",
         "title_ids": [
-          "pioneer_one",
+          "things_to_come",
           "sintel",
           "elephant_dream",
           "tears_of_steel",
@@ -538,12 +538,14 @@
       "content_chameleon": [
         "ad_x2_resort",
         "ad_x2_toys",
-        "ad_x2_theatre"
+        "ad_x2_theatre",
+        "ad_x2_storybooks"
       ],
       "investigative_viewer": [
         "ad_x2_podcast",
         "ad_x2_classic_car",
-        "ad_x2_newspaper"
+        "ad_x2_newspaper",
+        "ad_x2_vintage_clothing"
       ]
     },
     "profile": {

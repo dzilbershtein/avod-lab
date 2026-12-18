@@ -85,6 +85,18 @@
       "product_type": "newspaper subscription",
       "category": "investigative_viewer",
       "description": "a newspaper subscription with investigative journalism that follows the money and exposes wrongdoing"
+    },
+    "ad_x2_storybooks": {
+      "brand": "TALEWHISTLE",
+      "product_type": "children's storybooks",
+      "category": "content_chameleon",
+      "description": "illustrated storybooks for children: fairy tales, folk stories and animal adventures to read together"
+    },
+    "ad_x2_vintage_clothing": {
+      "brand": "MARLOWE & STONE",
+      "product_type": "vintage-style clothing",
+      "category": "investigative_viewer",
+      "description": "vintage-style clothing from the 1940s and 1950s: sharp suits, hats and trench coats for city offices, late-night diners and rainy streets"
     }
   }
 }

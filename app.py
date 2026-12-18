@@ -771,9 +771,10 @@ def _exp2_pick_product(exp2: dict, title_id: str, category: str) -> tuple[str | 
 def _exp2_explanation(state: dict, category: str, n_products: int | None = None) -> str | None:
     """The exact explanation text for this session, or None for B0.
 
-    Content texts fill {genre}, {n_products} in the collection, and
-    {chance}, the logged probability with which this product was selected.
-    All texts fill {brand} and {product_type}. Call it after the
+    Content texts fill {genre}, {n_products} in the collection, {scene}
+    (config scene_text, per clip), and {chance}, the logged probability
+    with which this product was selected.
+    All texts fill {brand}, {brand_poss} and {product_type}. Call it after the
     product is chosen and its selection fields are in `state`.
     """
     style = state.get("style_shown")
@@ -788,12 +789,16 @@ def _exp2_explanation(state: dict, category: str, n_products: int | None = None)
     # short acronyms such as "VR" as they are.
     brand = " ".join(w if len(w) <= 2 else w.capitalize() for w in brand.split())
     names = {"brand": brand or "this product", "product_type": ptype.strip()}
+    # {brand_poss}: "Cragwell's", but "Capstan Voyages'" for names ending in s.
+    names["brand_poss"] = names["brand"] + ("'" if names["brand"].endswith("s") else "'s")
     if kind == "content":
         p = (state.get("selection_probabilities") or {}).get(state.get("product_id"))
         fill = {
             "genre": texts.get("genre_text", {}).get(category, ""),
             "n_products": n_products if n_products is not None else "several",
             "chance": f"{round(p * 100)}%" if isinstance(p, (int, float)) else "a",
+            # {scene}: a short hand-written phrase for the clip's pre-break scene.
+            "scene": texts.get("scene_text", {}).get(state.get("title_id"), "what happened on screen"),
         }
         fill.update(names)
         return texts["content"][category][style]["text"].format_map(fill)

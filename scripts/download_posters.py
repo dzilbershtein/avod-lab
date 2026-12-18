@@ -45,6 +45,8 @@ FRAME_POSTERS: dict[str, int] = {
     "pied_piper": 360,
     "sprite_fright": 220,
     "captain_kidd": 160,
+    "most_dangerous_game": 395,
+    "things_to_come": 330,
 }
 
 POSTERS: dict[str, str] = {

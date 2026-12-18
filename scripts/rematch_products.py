@@ -7,10 +7,12 @@ Use it when only the products' description or scenes changed: the clip side
 (frame and scene descriptions, transcripts, frame embeddings) is reused as is,
 so the vision model is not run again.
 
-The live file config/exp2_embeddings.json is run exp2_match_v4, made with:
+Run exp2_match_v4 (the live file until December 2026) was made with:
 
     .venv-embeddings/bin/python scripts/rematch_products.py \\
         data/embeddings/exp2_match_v3/exp2_embeddings.json exp2_match_v4
+
+The live file is now run exp2_match_v8, a full exp2_match.py run (see TESTING.md).
 
 Writes data/embeddings/<run>/exp2_embeddings.json (copy it to
 config/exp2_embeddings.json to make it live), selection_preview.csv and

@@ -1,5 +1,5 @@
 {
-  "_note": "Explanation texts for Experiment 2, every text a DRAFT (draft: true). The four personalised styles follow the five design dimensions of Schellingerhout et al. (2026, 'It's Not Just What You Say, It's How You Say It'), Section 3.3, and their ad-domain findings (Table 6): need for cognition and scepticism go with more detail, formal and running text (scepticism also with length) -> elaboration high = long, running, formal, comprehensive; low = short, bulleted, informal, aggregated. Susceptibility to persuasion goes with persuasive text -> persuasion high = persuasive (convinces the reader the match is right), low = decision-support (sets out the reason AND one limitation of it, without a verdict, as the paper's decision-support texts give arguments for and against). 'Comprehensive' means the long texts spell out each step of the choice; content texts also fill {n_products} (products in the collection) and {chance} (this product's logged selection probability) at runtime. Every claim is true: no invented social proof, and no text says the other reason was not used. Content texts cite only the video; user texts cite only the three profile details, named but not their values (worded as information in your profile, as platform notices do) and say they chose the version. Lines starting with '• ' render as bullets; the player adds the heading 'Why this ad?'. Slots: {genre}, {n_products}, {chance}; {age_text} etc. from profile_text. 2026-12-09: wording modelled on the ad explanations of Schellingerhout et al. (ads_explanations.xlsx): names the product and the factors with their values; persuasive ends with an 'Overall, ...' verdict, decision-support with a counterpoint. Slots {brand} and {product_type} come from the ad's library title (app.py _exp2_explanation). 2026-12-10: user texts name the three profile details (age group, viewing days, viewing time) and what each set, but NOT their values (as in Schellingerhout et al.'s ad texts: 'your age group'); profile_text slots are no longer used in the templates.",
+  "_note": "Explanation texts for Experiment 2, every text a DRAFT (draft: true). The four personalised styles follow the five design dimensions of Schellingerhout et al. (2026, 'It's Not Just What You Say, It's How You Say It'), Section 3.3, and their ad-domain findings (Table 6): need for cognition and scepticism go with more detail, formal and running text (scepticism also with length) -> elaboration high = long, running, formal, comprehensive; low = short, bulleted, informal, aggregated. Susceptibility to persuasion goes with persuasive text -> persuasion high = persuasive (convinces the reader the match is right), low = decision-support (sets out the reason AND one limitation of it, without a verdict, as the paper's decision-support texts give arguments for and against). 'Comprehensive' means the long texts spell out each step of the choice; content texts also fill {n_products} (products in the collection) and {chance} (this product's logged selection probability) at runtime. Every claim is true: no invented social proof, and no text says the other reason was not used. Content texts cite only the video; user texts cite only the three profile details, named but not their values (worded as information in your profile, as platform notices do) and say they chose the version. Lines starting with '• ' render as bullets; the player adds the heading 'Why this ad?'. Slots: {genre}, {n_products}, {chance}; {age_text} etc. from profile_text. 2026-12-09: wording modelled on the ad explanations of Schellingerhout et al. (ads_explanations.xlsx): names the product and the factors with their values; persuasive ends with an 'Overall, ...' verdict, decision-support with a counterpoint. Slots {brand} and {product_type} come from the ad's library title (app.py _exp2_explanation). 2026-12-10: user texts name the three profile details (age group, viewing days, viewing time) and what each set, but NOT their values (as in Schellingerhout et al.'s ad texts: 'your age group'); profile_text slots are no longer used in the templates. Content and user texts in each style are written in parallel and matched in length (mean difference at most 2.5 words over all clips and brands).",
   "styles": {
     "elab-high_persuasive": {
       "elaboration": "high",
@@ -24,7 +24,7 @@
     "generic": {
       "elaboration": "middle",
       "persuasion": "neutral",
-      "description": "about 40 words, running, plain, neither persuasive nor decision-support"
+      "description": "about 35 words, running, plain, neither persuasive nor decision-support"
     }
   },
   "genre_text": {
@@ -32,6 +32,30 @@
     "intellectual_explorer": "sci-fi and fantasy",
     "content_chameleon": "comedy and family",
     "investigative_viewer": "crime and drama"
+  },
+  "scene_text": {
+    "_note": "One short phrase per clip for {scene} in content texts: what happens in the minute before the break, written by hand from the scene descriptions in the live run (data/embeddings/exp2_match_v8/captions.json; the same as v3 for the clips v3 had). pioneer_one and blood_on_sun are no longer in the catalogue. Added 2026-12-16 so the content reason names a concrete scene, as the user reason names three details.",
+    "big_buck_bunny": "a rabbit and squirrels in a meadow",
+    "blood_on_sun": "an argument over a newspaper in an office",
+    "captain_kidd": "men digging for a chest in a cave",
+    "detour_1945": "a conversation at a diner counter",
+    "doa_1950": "a tense meeting in an office",
+    "elephant_dream": "two men in a chamber full of machines",
+    "hemo_magnificent": "a heated discussion in a laboratory",
+    "his_girl_friday": "reporters arguing in a busy newsroom",
+    "inspector_general": "a farewell in a tavern",
+    "jack_beanstalk": "a family arguing about a babysitter",
+    "jackie_robinson": "a boy getting a baseball glove",
+    "jigsaw_1949": "two men examining leaflets in an office",
+    "most_dangerous_game": "a captain and passengers talking in a ship's lounge",
+    "pied_piper": "children playing a game with straw",
+    "pioneer_one": "advice on writing a CV in an office",
+    "sintel": "a girl caring for a small injured creature",
+    "sprite_fright": "a group exploring a forest",
+    "suddenly_1954": "a boy and a police officer on a street corner",
+    "tears_of_steel": "a team starting a giant machine",
+    "things_to_come": "a busy city street at Christmas with war-scare signs",
+    "unchained_goddess": "a weather goddess and her attendants"
   },
   "profile_text": {
     "age_text": {
@@ -62,100 +86,100 @@
   "content": {
     "thrill_seeker": {
       "elab-high_persuasive": {
-        "text": "This advertisement for {brand} ({product_type}) was selected because of the film you are watching. The film belongs to our {genre} collection, which narrowed the choice to {n_products} products. The scenes from the minute before this break then decided between them: {brand}'s fit with those scenes gave it a {chance} chance of being shown. Overall, its close match with what you have just watched makes it well worth your attention.",
+        "text": "This advertisement for {brand} ({product_type}) was selected using the film you are watching. Its {genre} collection narrowed the choice to {n_products} products, and the scenes before this break, {scene}, decided between them: {brand_poss} fit with those scenes gave it a {chance} chance of being shown. Overall, this close match with what you just watched makes it well worth your attention.",
         "draft": true
       },
       "elab-high_decision-support": {
-        "text": "This advertisement for {brand} ({product_type}) was selected because of the film you are watching. The film belongs to our {genre} collection, which narrowed the choice to {n_products} products. The scenes from the minute before this break then decided between them: {brand}'s fit with those scenes gave it a {chance} chance of being shown. However, the scenes tell us nothing about which products you like.",
+        "text": "This advertisement for {brand} ({product_type}) was selected using the film you are watching. Its {genre} collection narrowed the choice to {n_products} products, and the scenes before this break, {scene}, decided between them: {brand_poss} fit with those scenes gave it a {chance} chance of being shown. However, the scenes tell us nothing about which products you like.",
         "draft": true
       },
       "elab-low_persuasive": {
-        "text": "• You're watching a film from our {genre} collection\n• {brand} goes with the scenes just before the break\n• A great fit for what you're watching – take a look!",
+        "text": "• Based on the film you're watching\n• {brand} suits the scenes before the break: {scene}\n• A great fit for your film – take a look!",
         "draft": true
       },
       "elab-low_decision-support": {
-        "text": "• You're watching a film from our {genre} collection\n• {brand} goes with the scenes just before the break\n• But the scenes don't tell us what you like",
+        "text": "• Based on the film you're watching\n• {brand} suits the scenes before the break: {scene}\n• But the scenes don't tell us what you like",
         "draft": true
       },
       "generic": {
-        "text": "This ad for {brand} was chosen because of the film you are watching. It is one of the ads in our {genre} collection and was selected to suit the scenes before the break.",
+        "text": "This ad for {brand} was chosen using the film you are watching. Of the ads for this kind of film, this one suits the scenes before the break: {scene}.",
         "draft": true
       }
     },
     "intellectual_explorer": {
       "elab-high_persuasive": {
-        "text": "This advertisement for {brand} ({product_type}) was selected because of the film you are watching. The film belongs to our {genre} collection, which narrowed the choice to {n_products} products. The scenes from the minute before this break then decided between them: {brand}'s fit with those scenes gave it a {chance} chance of being shown. Overall, its close match with what you have just watched makes it well worth your attention.",
+        "text": "This advertisement for {brand} ({product_type}) was selected using the film you are watching. Its {genre} collection narrowed the choice to {n_products} products, and the scenes before this break, {scene}, decided between them: {brand_poss} fit with those scenes gave it a {chance} chance of being shown. Overall, this close match with what you just watched makes it well worth your attention.",
         "draft": true
       },
       "elab-high_decision-support": {
-        "text": "This advertisement for {brand} ({product_type}) was selected because of the film you are watching. The film belongs to our {genre} collection, which narrowed the choice to {n_products} products. The scenes from the minute before this break then decided between them: {brand}'s fit with those scenes gave it a {chance} chance of being shown. However, the scenes tell us nothing about which products you like.",
+        "text": "This advertisement for {brand} ({product_type}) was selected using the film you are watching. Its {genre} collection narrowed the choice to {n_products} products, and the scenes before this break, {scene}, decided between them: {brand_poss} fit with those scenes gave it a {chance} chance of being shown. However, the scenes tell us nothing about which products you like.",
         "draft": true
       },
       "elab-low_persuasive": {
-        "text": "• You're watching a film from our {genre} collection\n• {brand} goes with the scenes just before the break\n• A great fit for what you're watching – take a look!",
+        "text": "• Based on the film you're watching\n• {brand} suits the scenes before the break: {scene}\n• A great fit for your film – take a look!",
         "draft": true
       },
       "elab-low_decision-support": {
-        "text": "• You're watching a film from our {genre} collection\n• {brand} goes with the scenes just before the break\n• But the scenes don't tell us what you like",
+        "text": "• Based on the film you're watching\n• {brand} suits the scenes before the break: {scene}\n• But the scenes don't tell us what you like",
         "draft": true
       },
       "generic": {
-        "text": "This ad for {brand} was chosen because of the film you are watching. It is one of the ads in our {genre} collection and was selected to suit the scenes before the break.",
+        "text": "This ad for {brand} was chosen using the film you are watching. Of the ads for this kind of film, this one suits the scenes before the break: {scene}.",
         "draft": true
       }
     },
     "content_chameleon": {
       "elab-high_persuasive": {
-        "text": "This advertisement for {brand} ({product_type}) was selected because of the film you are watching. The film belongs to our {genre} collection, which narrowed the choice to {n_products} products. The scenes from the minute before this break then decided between them: {brand}'s fit with those scenes gave it a {chance} chance of being shown. Overall, its close match with what you have just watched makes it well worth your attention.",
+        "text": "This advertisement for {brand} ({product_type}) was selected using the film you are watching. Its {genre} collection narrowed the choice to {n_products} products, and the scenes before this break, {scene}, decided between them: {brand_poss} fit with those scenes gave it a {chance} chance of being shown. Overall, this close match with what you just watched makes it well worth your attention.",
         "draft": true
       },
       "elab-high_decision-support": {
-        "text": "This advertisement for {brand} ({product_type}) was selected because of the film you are watching. The film belongs to our {genre} collection, which narrowed the choice to {n_products} products. The scenes from the minute before this break then decided between them: {brand}'s fit with those scenes gave it a {chance} chance of being shown. However, the scenes tell us nothing about which products you like.",
+        "text": "This advertisement for {brand} ({product_type}) was selected using the film you are watching. Its {genre} collection narrowed the choice to {n_products} products, and the scenes before this break, {scene}, decided between them: {brand_poss} fit with those scenes gave it a {chance} chance of being shown. However, the scenes tell us nothing about which products you like.",
         "draft": true
       },
       "elab-low_persuasive": {
-        "text": "• You're watching a film from our {genre} collection\n• {brand} goes with the scenes just before the break\n• A great fit for what you're watching – take a look!",
+        "text": "• Based on the film you're watching\n• {brand} suits the scenes before the break: {scene}\n• A great fit for your film – take a look!",
         "draft": true
       },
       "elab-low_decision-support": {
-        "text": "• You're watching a film from our {genre} collection\n• {brand} goes with the scenes just before the break\n• But the scenes don't tell us what you like",
+        "text": "• Based on the film you're watching\n• {brand} suits the scenes before the break: {scene}\n• But the scenes don't tell us what you like",
         "draft": true
       },
       "generic": {
-        "text": "This ad for {brand} was chosen because of the film you are watching. It is one of the ads in our {genre} collection and was selected to suit the scenes before the break.",
+        "text": "This ad for {brand} was chosen using the film you are watching. Of the ads for this kind of film, this one suits the scenes before the break: {scene}.",
         "draft": true
       }
     },
     "investigative_viewer": {
       "elab-high_persuasive": {
-        "text": "This advertisement for {brand} ({product_type}) was selected because of the film you are watching. The film belongs to our {genre} collection, which narrowed the choice to {n_products} products. The scenes from the minute before this break then decided between them: {brand}'s fit with those scenes gave it a {chance} chance of being shown. Overall, its close match with what you have just watched makes it well worth your attention.",
+        "text": "This advertisement for {brand} ({product_type}) was selected using the film you are watching. Its {genre} collection narrowed the choice to {n_products} products, and the scenes before this break, {scene}, decided between them: {brand_poss} fit with those scenes gave it a {chance} chance of being shown. Overall, this close match with what you just watched makes it well worth your attention.",
         "draft": true
       },
       "elab-high_decision-support": {
-        "text": "This advertisement for {brand} ({product_type}) was selected because of the film you are watching. The film belongs to our {genre} collection, which narrowed the choice to {n_products} products. The scenes from the minute before this break then decided between them: {brand}'s fit with those scenes gave it a {chance} chance of being shown. However, the scenes tell us nothing about which products you like.",
+        "text": "This advertisement for {brand} ({product_type}) was selected using the film you are watching. Its {genre} collection narrowed the choice to {n_products} products, and the scenes before this break, {scene}, decided between them: {brand_poss} fit with those scenes gave it a {chance} chance of being shown. However, the scenes tell us nothing about which products you like.",
         "draft": true
       },
       "elab-low_persuasive": {
-        "text": "• You're watching a film from our {genre} collection\n• {brand} goes with the scenes just before the break\n• A great fit for what you're watching – take a look!",
+        "text": "• Based on the film you're watching\n• {brand} suits the scenes before the break: {scene}\n• A great fit for your film – take a look!",
         "draft": true
       },
       "elab-low_decision-support": {
-        "text": "• You're watching a film from our {genre} collection\n• {brand} goes with the scenes just before the break\n• But the scenes don't tell us what you like",
+        "text": "• Based on the film you're watching\n• {brand} suits the scenes before the break: {scene}\n• But the scenes don't tell us what you like",
         "draft": true
       },
       "generic": {
-        "text": "This ad for {brand} was chosen because of the film you are watching. It is one of the ads in our {genre} collection and was selected to suit the scenes before the break.",
+        "text": "This ad for {brand} was chosen using the film you are watching. Of the ads for this kind of film, this one suits the scenes before the break: {scene}.",
         "draft": true
       }
     }
   },
   "user": {
     "elab-high_persuasive": {
-      "text": "This version of the advertisement for {brand} was selected using three details in your profile. Your age group set its call to action, the days on which you usually watch set its headline, and the time of day at which you usually watch set its closing line. Overall, this version is tailored to how and when you watch, making it well worth your attention.",
+      "text": "This version of the advertisement for {brand} ({product_type}), one of eight, was selected using three details in your profile. Your age group set its call to action, the days on which you usually watch set its headline, and the time of day at which you usually watch set its closing line. Overall, this close match with how and when you watch makes it well worth your attention.",
       "draft": true
     },
     "elab-high_decision-support": {
-      "text": "This version of the advertisement for {brand} was selected using three details in your profile. Your age group set its call to action, the days on which you usually watch set its headline, and the time of day at which you usually watch set its closing line. However, your profile tells us nothing about which products you like.",
+      "text": "This version of the advertisement for {brand} ({product_type}), one of eight, was selected using three details in your profile. Your age group set its call to action, the days on which you usually watch set its headline, and the time of day at which you usually watch set its closing line. However, your profile tells us nothing about which products you like.",
       "draft": true
     },
     "elab-low_persuasive": {
@@ -167,7 +191,7 @@
       "draft": true
     },
     "generic": {
-      "text": "This version of the ad for {brand} was chosen using information in your profile: your age group and when you usually watch. Of the ad's several versions, this one matches that information.",
+      "text": "This version of the ad for {brand} was chosen using information in your profile: your age group and the days and times you usually watch. Of the ad's several versions, this one matches that information.",
       "draft": true
     }
   }

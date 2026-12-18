@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-generate_ads_exp2.py — The Experiment 2 ads: 14 products × 8 profile versions.
+generate_ads_exp2.py — The Experiment 2 ads: 16 products × 8 profile versions.
 
 Experiment 2 has its own ads (not the Experiment 1 set). Each catalogue row has
-2–4 products; when a clip is opened, the platform picks a product in the
+4 products; when a clip is opened, the platform picks a product in the
 clip's row by how well its description and scenes match the clip's scene
 (see scripts/exp2_match.py). Every product comes in 8
 versions, one per profile key:
@@ -28,7 +28,7 @@ All wording below is a DRAFT, not approved.
 Run (needs Pillow and ffmpeg):
     python scripts/generate_ads_exp2.py --list
     python scripts/generate_ads_exp2.py --only ad_x2_sailing__young_weekend_night --stills /tmp/previews
-    python scripts/generate_ads_exp2.py                       # all 112 → static/ads/
+    python scripts/generate_ads_exp2.py                       # all 128 → static/ads/
     python scripts/generate_ads_exp2.py --update-library      # switch the library to the rendered videos
 """
 
@@ -80,6 +80,8 @@ WHEN = {
     "podcast": ("New episodes every morning", "New episodes every night"),
     "classic_car": ("Daytime hire", "Evening hire"),
     "newspaper": ("Morning edition", "Evening edition"),
+    "storybooks": ("Read-along mornings", "Bedtime stories"),
+    "vintage_clothing": ("Daytime fittings", "Late-night shopping"),
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -158,6 +160,12 @@ PRODUCTS = {
         headline=dict(weekday="One hour of non-stop laughs.", weekend="A whole night of comedy."),
         cta=dict(young="Group seats", older="Best seats in the house"),
         acc=(220, 40, 60), scene="stage", art="tickets"),
+    "storybooks": dict(brand="TALEWHISTLE", what="children's storybooks", row="content_chameleon", price="from €9",
+        description="illustrated storybooks for children: fairy tales, folk stories and animal adventures to read together",
+        scenes=["a parent reading a fairy tale to a child at bedtime", "a giant beanstalk growing up into the clouds", "a piper leading a line of children through a village", "rabbits and woodland animals playing in a sunny meadow"],
+        headline=dict(weekday="A story before bedtime.", weekend="A whole weekend of fairy tales."),
+        cta=dict(young="Read it together", older="Classic tales, beautifully bound"),
+        acc=(120, 170, 60), scene="storybook", art="book"),
     # Crime & Drama
     "podcast": dict(brand="NIGHT MILES", what="true-crime podcast", row="investigative_viewer", price="€4.99 a month",
         description="a true-crime podcast for long drives and late nights: real stories of strangers, chance meetings and deception",
@@ -177,6 +185,12 @@ PRODUCTS = {
         headline=dict(weekday="The day's stories in ten minutes.", weekend="Long reads for slow mornings."),
         cta=dict(young="Join the readers' club", older="Print and digital"),
         acc=(180, 160, 120), scene="skyline", art="newspaper"),
+    "vintage_clothing": dict(brand="MARLOWE & STONE", what="vintage-style clothing", row="investigative_viewer", price="from €59",
+        description="vintage-style clothing from the 1940s and 1950s: sharp suits, hats and trench coats for city offices, late-night diners and rainy streets",
+        scenes=["men in suits and hats talking tensely in an office", "a man in a hat and coat sitting at a diner counter", "a man in a trench coat on a city street corner", "well-dressed people in a black-and-white 1940s city"],
+        headline=dict(weekday="Sharp from nine to five.", weekend="Dressed for a night out."),
+        cta=dict(young="Style it with friends", older="Tailored to fit"),
+        acc=(150, 110, 70), scene="rain_street", art="fedora"),
 }
 
 
@@ -664,6 +678,34 @@ def scene_diner(w, h, dp, acc):
     return img
 
 
+def scene_storybook(w, h, dp, acc):
+    """Green hills with a cottage and a giant beanstalk climbing to a castle in the clouds."""
+    img = sky(w, h, dp); d = ImageDraw.Draw(img, "RGBA")
+    # clouds with a small castle on top
+    for cx, cy, r in ((0.38, 0.16, 90), (0.48, 0.14, 110), (0.58, 0.17, 80)):
+        d.ellipse([(int(w * cx) - r, int(h * cy) - r // 2), (int(w * cx) + r, int(h * cy) + r // 2)], fill=(255, 255, 255, 235))
+    kx = int(w * 0.48)
+    d.rectangle([(kx - 50, int(h * 0.04)), (kx + 50, int(h * 0.12))], fill=lit((180, 170, 200), dp))
+    for dx in (-50, -10, 30):
+        d.rectangle([(kx + dx, int(h * 0.02)), (kx + dx + 20, int(h * 0.05))], fill=lit((180, 170, 200), dp))
+    ridge(d, w, h, h * 0.62, 70, lit((130, 190, 110), dp), 81, 120)
+    ridge(d, w, h, h * 0.76, 40, lit((100, 165, 85), dp), 82, 80)
+    # beanstalk: a winding green stem with leaves, from the ground into the clouds
+    pts = [(int(w * 0.46 + 40 * math.sin(k / 3.0)), int(h * 0.8 - k * h * 0.032)) for k in range(22)]
+    d.line(pts, fill=(60, 140, 60, 255), width=22, joint="curve")
+    for k, (x, y) in enumerate(pts[1:-1]):
+        side = 1 if k % 2 else -1
+        d.ellipse([(x + side * 10 - 28, y - 14), (x + side * 10 + 28, y + 14)], fill=(80, 170, 70, 255))
+    # cottage on the left
+    cx, base = int(w * 0.2), int(h * 0.78)
+    d.rectangle([(cx - 80, base - 90), (cx + 80, base)], fill=lit((240, 225, 190), dp))
+    d.polygon([(cx - 100, base - 90), (cx, base - 170), (cx + 100, base - 90)], fill=lit((170, 80, 60), dp))
+    d.rectangle([(cx - 15, base - 50), (cx + 15, base)], fill=lit((110, 70, 40), dp))
+    d.rectangle([(cx + 35, base - 70), (cx + 65, base - 40)], fill=(140, 190, 230, 255))
+    d.rectangle([(0, int(h * 0.82)), (w, h)], fill=lit((95, 155, 80), dp))
+    return img
+
+
 SCENES = {name[6:]: fn for name, fn in globals().items() if name.startswith("scene_")}
 
 
@@ -861,6 +903,42 @@ def art_newspaper(acc):
         pd.line([(30, y), (250, y)], fill=(120, 120, 120, 255), width=6)
     p = p.rotate(-6, expand=True, resample=Image.BICUBIC)
     img.alpha_composite(p, (170, 110))
+    return img
+
+
+def art_book(acc):
+    img = _canvas(); d = ImageDraw.Draw(img)
+    d.polygon([(130, 300), (450, 340), (450, 760), (130, 700)], fill=(*shade(acc, 0.7), 255))   # cover, left
+    d.polygon([(770, 300), (450, 340), (450, 760), (770, 700)], fill=(*shade(acc, 0.7), 255))   # cover, right
+    d.polygon([(150, 270), (450, 320), (450, 730), (150, 670)], fill=(252, 248, 236, 255))      # left page
+    d.polygon([(750, 270), (450, 320), (450, 730), (750, 670)], fill=(248, 242, 226, 255))      # right page
+    d.line([(450, 320), (450, 730)], fill=(190, 180, 160, 255), width=6)
+    d.ellipse([(200, 330), (400, 500)], fill=(*acc, 255))                                         # picture: a hill
+    d.ellipse([(300, 350), (350, 400)], fill=(255, 210, 80, 255))                                 # sun
+    for y in range(540, 650, 28):
+        d.line([(200, y), (410, y + 6)], fill=(150, 140, 120, 255), width=6)
+    for y in range(360, 650, 28):
+        d.line([(490, y + 6), (710, y)], fill=(150, 140, 120, 255), width=6)
+    for k in range(5):  # sparkles above the book
+        x, y = 300 + k * 80, 180 - (k % 2) * 50
+        d.polygon([(x, y - 22), (x + 7, y), (x, y + 22), (x - 7, y)], fill=(255, 220, 90, 255))
+    return img
+
+
+def art_fedora(acc):
+    img = _canvas(); d = ImageDraw.Draw(img)
+    # a jacket on a hanger with a tie, a fedora resting on top
+    d.line([(450, 330), (450, 300)], fill=(120, 120, 125, 255), width=10)
+    d.polygon([(250, 400), (450, 340), (650, 400), (690, 820), (210, 820)], fill=(*shade(acc, 0.55), 255))
+    d.polygon([(400, 360), (450, 520), (500, 360)], fill=(245, 242, 235, 255))                   # shirt
+    d.polygon([(435, 380), (465, 380), (480, 560), (450, 600), (420, 560)], fill=(*acc, 255))    # tie
+    d.polygon([(380, 352), (450, 600), (360, 820), (250, 400)], fill=(*shade(acc, 0.45), 255))   # lapel left
+    d.polygon([(520, 352), (450, 600), (540, 820), (650, 400)], fill=(*shade(acc, 0.45), 255))   # lapel right
+    for y in (650, 720):
+        d.ellipse([(442, y), (458, y + 16)], fill=(40, 40, 40, 255))
+    d.ellipse([(250, 250), (650, 330)], fill=(40, 36, 34, 255))                                  # brim
+    d.rounded_rectangle([(330, 130), (570, 300)], 60, fill=(55, 50, 46, 255))                    # crown
+    d.rectangle([(330, 250), (570, 285)], fill=(*shade(acc, 0.8), 255))                          # band
     return img
 
 

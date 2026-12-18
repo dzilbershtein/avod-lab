@@ -195,7 +195,7 @@ Run A0–A3 as in steps 2–3: pages, events and download columns are the same a
 
 ### Rendering the Exp 2 ads
 
-`scripts/generate_ads_exp2.py` renders the 112 versions (14 products × 8; all by default, or `--only <id> …`; `--list` prints the IDs; `--stills DIR` writes preview frames instead of videos). After rendering, `--update-library` points each version whose video now exists in `static/ads/` at it and clears its `placeholder` flag; versions not rendered yet play an Exp 1 ad from the same row.
+`scripts/generate_ads_exp2.py` renders the 128 versions (16 products × 8; all by default, or `--only <id> …`; `--list` prints the IDs; `--stills DIR` writes preview frames instead of videos). After rendering, `--update-library` points each version whose video now exists in `static/ads/` at it and clears its `placeholder` flag; versions not rendered yet play an Exp 1 ad from the same row.
 
 ### Updating the selection vectors
 
@@ -210,7 +210,7 @@ After changing clips or a product's `description` or `scenes` (`PRODUCTS` in `sc
 .venv-embeddings/bin/python scripts/exp2_match.py --run-name test_x --out data/embeddings/test_x/exp2_embeddings.json   # try a variant without touching the live file
 ```
 
-**The live file** is run `exp2_match_v4`: `rematch_products.py` on the clip vectors of `exp2_match_v3` (frame and scene descriptions with dialogue). Both runs' descriptions, vectors, previews and manifests are in `data/embeddings/`; rerunning that command reproduces `config/exp2_embeddings.json` exactly.
+**The live file** is run `exp2_match_v8`: `exp2_match.py --transcribe --reuse-captions data/embeddings/exp2_match_v3/captions.json --run-name exp2_match_v8 --out data/embeddings/exp2_match_v8/exp2_embeddings.json`, which reuses v3's descriptions for the clips it had and describes the two newer clips afresh. Its descriptions, vectors, previews and manifest are in `data/embeddings/exp2_match_v8/`. The new clips' descriptions come from the vision model, so to rebuild the live file exactly, reuse v8's `captions.json` rather than describing them again.
 
 `--caption-text frames|scene|both` (default `both`) sets which descriptions make up the caption vector: the one-sentence frame descriptions, the whole-scene description, or their average. Before making a new run live, compare its `selection_preview.csv` with the current one.
 
