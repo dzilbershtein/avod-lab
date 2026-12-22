@@ -8,7 +8,6 @@
   --accent-soft: #f25b62;
   --tile-w: 220px;
   --tile-h: 124px;
-  --banner: rgba(0, 0, 0, 0.7);
 }
 
 * { box-sizing: border-box; }
@@ -258,33 +257,6 @@ button:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2p
   background: #000;
 }
 
-/* Exp-2 B3–B5 — user-initiated prompt. Unobtrusive: top-left corner,
-   muted background, only visible while content is playing. */
-#ad-prompt {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
-  padding: 8px 14px;
-  font-size: 13px;
-  font-weight: 600;
-  border-radius: 6px;
-  z-index: 3;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  transition: background 0.18s ease, transform 0.18s ease;
-}
-#ad-prompt:hover {
-  background: rgba(229, 9, 20, 0.85);
-  transform: translateY(-1px);
-}
-#ad-prompt::before {
-  content: "+ ";
-  font-size: 13px;
-  margin-right: 2px;
-}
-
 /* A3 — timing-choice gate: fullscreen overlay shown before playback starts */
 #timing-choice {
   position: absolute;
@@ -341,21 +313,6 @@ button:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2p
   padding: 4px 10px;
   border-radius: 4px;
   font-size: 13px;
-}
-
-#banner {
-  position: absolute;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  background: var(--banner);
-  color: #fff;
-  padding: 10px 16px;
-  border-radius: 6px;
-  font-size: 14px;
-  max-width: 80%;
-  text-align: center;
-  z-index: 3;
 }
 
 #player-status {

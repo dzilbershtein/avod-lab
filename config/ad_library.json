@@ -37,7 +37,6 @@
       "video_url": "/static/ads/ad_thrill_gravecrest.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch action and adventure, we picked this for you.",
       "context_tags": [
         "action",
         "adventure",
@@ -55,7 +54,6 @@
       "video_url": "/static/ads/ad_thrill_ranger.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch adventure, we picked this for you.",
       "context_tags": [
         "action",
         "adventure",
@@ -73,7 +71,6 @@
       "video_url": "/static/ads/ad_thrill_adrenaline.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch action, we picked this for you.",
       "context_tags": [
         "action",
         "extreme",
@@ -91,7 +88,6 @@
       "video_url": "/static/ads/ad_thrill_apex.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch sport, we picked this for you.",
       "context_tags": [
         "sports",
         "action"
@@ -107,7 +103,6 @@
       "video_url": "/static/ads/ad_intel_curiosity.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch science, we picked this for you.",
       "context_tags": [
         "education",
         "nature",
@@ -125,7 +120,6 @@
       "video_url": "/static/ads/ad_intel_horizon.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch science fiction and fantasy, we picked this for you.",
       "context_tags": [
         "fantasy",
         "sci-fi",
@@ -143,7 +137,6 @@
       "video_url": "/static/ads/ad_intel_renderlab.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch animation and science fiction, we picked this for you.",
       "context_tags": [
         "animation",
         "education",
@@ -161,7 +154,6 @@
       "video_url": "/static/ads/ad_intel_synapse.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch science and technology, we picked this for you.",
       "context_tags": [
         "education",
         "sci-fi",
@@ -179,7 +171,6 @@
       "video_url": "/static/ads/ad_chame_toonbox.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch animation and comedy, we picked this for you.",
       "context_tags": [
         "animation",
         "comedy",
@@ -197,7 +188,6 @@
       "video_url": "/static/ads/ad_chame_stagecraft.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch comedy and musicals, we picked this for you.",
       "context_tags": [
         "comedy",
         "drama",
@@ -215,7 +205,6 @@
       "video_url": "/static/ads/ad_chame_chuckle.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch family comedy, we picked this for you.",
       "context_tags": [
         "comedy",
         "family",
@@ -233,7 +222,6 @@
       "video_url": "/static/ads/ad_chame_storybook.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch musicals, we picked this for you.",
       "context_tags": [
         "comedy",
         "entertainment",
@@ -251,7 +239,6 @@
       "video_url": "/static/ads/ad_invest_whodunit.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch detective mysteries, we picked this for you.",
       "context_tags": [
         "crime",
         "detective",
@@ -269,7 +256,6 @@
       "video_url": "/static/ads/ad_invest_deadlines.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch crime, we picked this for you.",
       "context_tags": [
         "crime",
         "security",
@@ -287,7 +273,6 @@
       "video_url": "/static/ads/ad_invest_caseroom.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch crime and mystery, we picked this for you.",
       "context_tags": [
         "crime",
         "drama",
@@ -305,7 +290,6 @@
       "video_url": "/static/ads/ad_invest_tribunal.mp4",
       "fallback_urls": [],
       "click_url": "",
-      "default_banner": "Because you watch crime and courtroom drama, we picked this for you.",
       "context_tags": [
         "crime",
         "drama",

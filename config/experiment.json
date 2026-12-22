@@ -496,7 +496,7 @@
       }
     ]
   },
-  "_conditions_notes": "Each session is assigned one of four ad conditions (A0–A3) per the pre-registered protocol. `condition_assignment_mode` controls how conditions are picked: 'fixed' uses `active_condition` for every session (use for development); 'random' picks uniformly from `random_pool` on session start. The query parameter ?cond=A2 overrides for testing and is logged so the experimenter can spot accidental overrides. The chosen condition's `ads` array is exposed to the client at cfg.ads, and the player schedules each placement (preroll, midroll, postroll, overlay, user_initiated, user_choice) declaratively. Mid-roll/overlay start times can use `start_at_frac` (fraction of content duration, 0.0–1.0) and `start_at_cap_sec` (absolute cap so very long clips still get a mid-roll relatively early); the smaller resolved value wins. `duration_target_sec` hard-caps an ad's playback length so the 15-second spec is enforced regardless of the underlying asset length. The `user_choice` placement (A3) presents a three-button gate before playback; the chosen timing is re-dispatched to the existing preroll/midroll/postroll scheduling. `midroll_start_at_frac` sets where the midroll fires if midroll is chosen.",
+  "_conditions_notes": "Each session is assigned one of four ad conditions (A0–A3) per the pre-registered protocol. `condition_assignment_mode` controls how conditions are picked: 'fixed' uses `active_condition` for every session (use for development); 'random' picks uniformly from `random_pool` on session start. The query parameter ?cond=A2 overrides for testing and is logged so the experimenter can spot accidental overrides. The chosen condition's `ads` array is exposed to the client at cfg.ads, and the player schedules each placement (preroll, midroll, postroll, user_choice) declaratively. Mid-roll/overlay start times can use `start_at_frac` (fraction of content duration, 0.0–1.0) and `start_at_cap_sec` (absolute cap so very long clips still get a mid-roll relatively early); the smaller resolved value wins. `duration_target_sec` hard-caps an ad's playback length so the 15-second spec is enforced regardless of the underlying asset length. The `user_choice` placement (A3) presents a three-button gate before playback; the chosen timing is re-dispatched to the existing preroll/midroll/postroll scheduling. `midroll_start_at_frac` sets where the midroll fires if midroll is chosen.",
   "condition_assignment_mode": "balanced",
   "active_condition": "A0",
   "random_pool": [
@@ -504,14 +504,6 @@
     "A1",
     "A2",
     "A3"
-  ],
-  "random_pool_exp2": [
-    "B0",
-    "B1",
-    "B2",
-    "B3",
-    "B4",
-    "B5"
   ],
   "conditions": {
     "A0": {
@@ -562,115 +554,6 @@
           "midroll_start_at_frac": 0.5,
           "ad_relevance": "balanced",
           "duration_target_sec": 15
-        }
-      ]
-    },
-    "_exp2_notes": "Experiment 2 — 3×2 between-subjects (Explanation type E0/E1/E2 × Placement P1/P2). P1=forced mid-roll (high intrusiveness); P2=user-initiated (low intrusiveness). Ad relevance is fixed to relevant, so creatives come from the same library and selection rule as Exp 1. The explanation banners are switched off (show: false) until Exp 2 runs. The 'banner' field carries the explanation text rendered as 'Why this ad?' below the ad during playback.",
-    "B0": {
-      "label": "Exp2: No explanation, Mid-roll",
-      "description": "Forced mid-roll, no ad explanation (E0×P1). Control cell for Experiment 2.",
-      "ads": [
-        {
-          "placement": "midroll",
-          "start_at_frac": 0.5,
-          "ad_relevance": "relevant",
-          "duration_target_sec": 15,
-          "banner": {
-            "show": false
-          }
-        }
-      ]
-    },
-    "B1": {
-      "label": "Exp2: Content-based explanation, Mid-roll",
-      "description": "Forced mid-roll with content-based explanation (E1×P1). Banner reads 'Why this ad? This ad was selected based on what you watch on this platform.'",
-      "ads": [
-        {
-          "placement": "midroll",
-          "start_at_frac": 0.5,
-          "ad_relevance": "relevant",
-          "duration_target_sec": 15,
-          "banner": {
-            "show": false,
-            "text": "Why this ad? This ad was selected based on what you watch on this platform.",
-            "show_at_ad_sec": 0,
-            "hide_at_ad_sec": 15
-          }
-        }
-      ]
-    },
-    "B2": {
-      "label": "Exp2: Data-based explanation, Mid-roll",
-      "description": "Forced mid-roll with data-based explanation (E2×P1). Banner reads 'Why this ad? This ad was selected based on your browsing history and demographic profile.'",
-      "ads": [
-        {
-          "placement": "midroll",
-          "start_at_frac": 0.5,
-          "ad_relevance": "relevant",
-          "duration_target_sec": 15,
-          "banner": {
-            "show": false,
-            "text": "Why this ad? This ad was selected based on your browsing history and demographic profile.",
-            "show_at_ad_sec": 0,
-            "hide_at_ad_sec": 15
-          }
-        }
-      ]
-    },
-    "B3": {
-      "label": "Exp2: No explanation, User-initiated",
-      "description": "User-initiated placement, no ad explanation (E0×P2). Prompt appears at midpoint.",
-      "ads": [
-        {
-          "placement": "user_initiated",
-          "prompt_text": "Watch a 15s ad to unlock a bonus clip",
-          "reward_text": "Bonus clip unlocked after this ad.",
-          "prompt_start_at_frac": 0.5,
-          "ad_relevance": "relevant",
-          "duration_target_sec": 15,
-          "banner": {
-            "show": false
-          }
-        }
-      ]
-    },
-    "B4": {
-      "label": "Exp2: Content-based explanation, User-initiated",
-      "description": "User-initiated placement with content-based explanation (E1×P2). Explanation banner shown during the ad if viewer clicks.",
-      "ads": [
-        {
-          "placement": "user_initiated",
-          "prompt_text": "Watch a 15s ad to unlock a bonus clip",
-          "reward_text": "Bonus clip unlocked after this ad.",
-          "prompt_start_at_frac": 0.5,
-          "ad_relevance": "relevant",
-          "duration_target_sec": 15,
-          "banner": {
-            "show": false,
-            "text": "Why this ad? This ad was selected based on what you watch on this platform.",
-            "show_at_ad_sec": 0,
-            "hide_at_ad_sec": 15
-          }
-        }
-      ]
-    },
-    "B5": {
-      "label": "Exp2: Data-based explanation, User-initiated",
-      "description": "User-initiated placement with data-based explanation (E2×P2). Explanation banner shown during the ad if viewer clicks.",
-      "ads": [
-        {
-          "placement": "user_initiated",
-          "prompt_text": "Watch a 15s ad to unlock a bonus clip",
-          "reward_text": "Bonus clip unlocked after this ad.",
-          "prompt_start_at_frac": 0.5,
-          "ad_relevance": "relevant",
-          "duration_target_sec": 15,
-          "banner": {
-            "show": false,
-            "text": "Why this ad? This ad was selected based on your browsing history and demographic profile.",
-            "show_at_ad_sec": 0,
-            "hide_at_ad_sec": 15
-          }
         }
       ]
     }

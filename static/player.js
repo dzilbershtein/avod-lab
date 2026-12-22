@@ -1,5 +1,5 @@
 /*
- * player.js — playback + ad scheduling + banner.
+ * player.js — playback + ad scheduling.
  * Exposes window.experiment.Player.openTitle(titleId) and teardown(reason).
  *
  * Robustness notes:
@@ -22,14 +22,12 @@
   const adVideo = $("ad-video");
   const adControls = $("ad-controls");
   const adCountdown = $("ad-countdown");
-  const banner = $("banner");
   const playerControls = $("player-controls");
   const playPauseBtn = $("play-pause");
   const seekBar = $("seek-bar");
   const timeReadout = $("time-readout");
   const backBtn = $("back-to-browse");
   const nowWatching = $("now-watching");
-  const adPrompt = $("ad-prompt");       // Exp-2 B-series user-initiated CTA
   const timingChoice = $("timing-choice"); // A3 viewer-chosen timing gate
 
   // Drawn icons: the ▶ / ▮▮ characters render as emoji or at odd sizes on some systems.
@@ -90,15 +88,10 @@
   let queue = [];          // midrolls; start_at_sec resolved on loadedmetadata
   let preroll = null;
   let postroll = null;     // A0 control: plays after content ends, before "done" view
-  let userInitiated = null; // Exp-2 B-series: clickable prompt
-  let userInitiatedFired = false;
   let userChoice = null;   // A3: gate resolved into a concrete placement on choice
   let adStartedInTitle = false; // reset per title; true once any ad begins playing
-  let userInitiatedPromptShown = false;   // true once prompt is actually visible
-  let userInitiatedPromptStartSec = null; // resolved from prompt_start_at_frac
   let currentAd = null;
   let adDurationCap = null; // duration_target_sec for the currently playing ad
-  let bannerTimers = [];
   let adCountdownInterval = null;
   let listenersAttached = false;
   let activeTitle = null;
@@ -166,17 +159,7 @@
       ad_relevance: slot.ad_relevance,
       effective_relevance: relevance,  // logged in ad_start payload
     };
-    // Slot-level fields (placement, timing, banner, duration_target_sec, etc.) override.
-    // If the slot has no banner, store the library default_banner text but keep show: false
-    // so banners only appear when the slot config explicitly enables them (e.g. Exp 2 B conditions).
-    if (!slot.banner && entry.default_banner) {
-      resolved.banner = {
-        show: false,
-        text: entry.default_banner,
-        show_at_ad_sec: 0,
-        hide_at_ad_sec: entry.duration_sec || 12,
-      };
-    }
+    // Slot-level fields (placement, timing, duration_target_sec, etc.) override.
     return Object.assign(resolved, { placement: slot.placement },
       Object.fromEntries(
         Object.entries(slot).filter(([k]) => k !== "ad_relevance")
@@ -221,18 +204,7 @@
           reason: reason || "manual",
         });
       }
-      // A3/B-series: if the prompt was shown but the viewer never clicked, log a decline.
-      // This flags participants for the exclusion criteria in the pre-registered protocol.
-      if (userInitiated && userInitiatedPromptShown && !userInitiatedFired) {
-        Session.log("ad_prompt_declined", {
-          ad_id: userInitiated.id || null,
-          title_id: activeTitle ? activeTitle.id : null,
-          t_content: content.currentTime,
-          reason: reason || "manual",
-        });
-      }
       hardStopAd();
-      hideUserInitiatedPrompt();
       content.pause();
       content.removeAttribute("src");
       content.load();
@@ -240,10 +212,6 @@
       queue = [];
       preroll = null;
       postroll = null;
-      userInitiated = null;
-      userInitiatedFired = false;
-      userInitiatedPromptShown = false;
-      userInitiatedPromptStartSec = null;
       userChoice = null;
       adStartedInTitle = false;
       activeTitle = null;
@@ -276,14 +244,11 @@
     const resolveSlot = (slot) => slot ? resolveAdByRelevance(slot, title) : null;
     preroll = resolveSlot(ads.find((a) => a.placement === "preroll") || null);
     postroll = resolveSlot(ads.find((a) => a.placement === "postroll") || null);
-    userInitiated = resolveSlot(ads.find((a) => a.placement === "user_initiated") || null);
-    userInitiatedFired = false;
     userChoice = resolveSlot(ads.find((a) => a.placement === "user_choice") || null);
     queue = ads
       .filter((a) => a.placement === "midroll")
       .map((a) => ({ ...resolveSlot(a), fired: false }));
     resolveQueueTimings(); // best-effort before metadata — re-runs after.
-    setupUserInitiatedPrompt(userInitiated);
 
     if (listenersAttached) return;
     listenersAttached = true;
@@ -346,7 +311,6 @@
       updateReadout();
       setStatus(null);
       resolveQueueTimings();
-      resolveUserInitiatedTiming(userInitiated);
     });
     content.addEventListener("loadstart", () =>
       setStatus(`Loading ${shortUrl(content.currentSrc || content.src)}…`, "info")
@@ -430,18 +394,6 @@
         break;
       }
     }
-    // Show the user-initiated prompt at the configured start time.
-    if (userInitiated && !userInitiatedFired && !userInitiatedPromptShown &&
-        userInitiatedPromptStartSec != null && t >= userInitiatedPromptStartSec) {
-      userInitiatedPromptShown = true;
-      if (adPrompt) adPrompt.classList.remove("hidden");
-      window.experiment.Session.log("ad_prompt_shown", {
-        ad_id: userInitiated.id || null,
-        prompt_text: adPrompt ? adPrompt.textContent : null,
-        title_id: titleId(),
-        t_content: t,
-      });
-    }
   }
 
   // Resolve start_at_frac + start_at_cap_sec into an absolute start_at_sec
@@ -524,70 +476,6 @@
     });
   }
 
-  // ------------------------------------------------------ user-initiated (Exp-2 B-series)
-  function setupUserInitiatedPrompt(ad) {
-    if (!adPrompt) return;
-    if (!ad) {
-      hideUserInitiatedPrompt();
-      return;
-    }
-    adPrompt.textContent = ad.prompt_text || "Watch an ad";
-    adPrompt.classList.add("hidden");
-    adPrompt.onclick = () => {
-      if (userInitiatedFired || currentAd) return;
-      userInitiatedFired = true;
-      hideUserInitiatedPrompt();
-      window.experiment.Session.log("ad_prompt_clicked", {
-        ad_id: ad.id || null,
-        title_id: titleId(),
-        t_content: content.currentTime,
-      });
-      playAd({ ...ad, placement: "midroll" });
-    };
-    resolveUserInitiatedTiming(ad);
-    // If timing resolved to immediate (no prompt_start_at_frac configured),
-    // show the button right away rather than waiting for the first timeupdate.
-    if (userInitiatedPromptStartSec === 0) {
-      userInitiatedPromptShown = true;
-      adPrompt.classList.remove("hidden");
-      window.experiment.Session.log("ad_prompt_shown", {
-        ad_id: ad.id || null,
-        prompt_text: adPrompt.textContent,
-        title_id: titleId(),
-        t_content: 0,
-      });
-    }
-  }
-
-  // Resolve when the user-initiated prompt should first appear.
-  // Priority: explicit prompt_start_at_sec > prompt_start_at_frac × duration > 0 (immediate).
-  // If the fraction is set but duration is not yet known, leaves userInitiatedPromptStartSec
-  // as null so loadedmetadata can retry.
-  function resolveUserInitiatedTiming(ad) {
-    if (!ad) return;
-    if (typeof ad.prompt_start_at_sec === "number") {
-      userInitiatedPromptStartSec = ad.prompt_start_at_sec;
-      return;
-    }
-    const frac = ad.prompt_start_at_frac;
-    const dur = content.duration;
-    if (typeof frac === "number") {
-      if (isFinite(dur) && dur > 0) {
-        userInitiatedPromptStartSec = frac * dur;
-      }
-      // else: duration unknown yet — stay null, resolved again on loadedmetadata
-    } else {
-      // No timing configured — show immediately (legacy / default behaviour).
-      userInitiatedPromptStartSec = 0;
-    }
-  }
-
-  function hideUserInitiatedPrompt() {
-    if (!adPrompt) return;
-    adPrompt.classList.add("hidden");
-    adPrompt.onclick = null;
-  }
-
   // ---------------------------------------------------------------- ads
   function playAd(ad) {
     const { Session } = window.experiment;
@@ -628,8 +516,6 @@
       adVideo.removeEventListener("playing", unmuteOnFirstFrame);
     };
     adVideo.addEventListener("playing", unmuteOnFirstFrame);
-
-    showBannerIfConfigured(ad);
 
     startAdCountdown(ad);
 
@@ -741,7 +627,6 @@
       clearInterval(adCountdownInterval);
       adCountdownInterval = null;
     }
-    clearBanner();
     adControls.classList.add("hidden");
     adVideo.pause();
     adVideo.removeAttribute("src");
@@ -751,42 +636,4 @@
     adDurationCap = null;
   }
 
-  // ---------------------------------------------------------------- banner
-  function showBannerIfConfigured(ad) {
-    if (!ad.banner || !ad.banner.show) return;
-    const { Session } = window.experiment;
-    const showAt = ad.banner.show_at_ad_sec ?? 0;
-    const hideAt = ad.banner.hide_at_ad_sec ?? ad.duration_sec ?? 10;
-
-    bannerTimers.push(
-      setTimeout(() => {
-        banner.textContent = ad.banner.text || "";
-        banner.classList.remove("hidden");
-        Session.log("banner_shown", {
-          ad_id: ad.id,
-          title_id: titleId(),
-          text: ad.banner.text,
-        });
-      }, showAt * 1000)
-    );
-    bannerTimers.push(
-      setTimeout(() => {
-        banner.classList.add("hidden");
-        Session.log("banner_hidden", { ad_id: ad.id, title_id: titleId() });
-      }, hideAt * 1000)
-    );
-    banner.onclick = () =>
-      Session.log("banner_click", {
-        ad_id: ad.id,
-        title_id: titleId(),
-        text: ad.banner.text,
-      });
-  }
-
-  function clearBanner() {
-    bannerTimers.forEach((id) => clearTimeout(id));
-    bannerTimers = [];
-    banner.classList.add("hidden");
-    banner.textContent = "";
-  }
 })();

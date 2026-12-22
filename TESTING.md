@@ -130,9 +130,7 @@ Events logged per session:
 | `ad_start` / `ad_end` | Ad playback — payload includes `ad_id`, `category`, `effective_relevance` |
 | `timing_gate_shown` | A3: timing-choice gate displayed (start of deliberation window) |
 | `ad_timing_chosen` | A3: participant picked a timing (payload: `choice` = preroll / midroll / postroll); latency = this ts − `timing_gate_shown` ts |
-| `ad_prompt_shown` / `ad_prompt_clicked` / `ad_prompt_declined` | Exp-2 B-series user-initiated CTA events |
 | `ad_schedule_resolved` | Mid-roll timing computed |
-| `banner_shown` / `banner_hidden` / `banner_click` | Explanation/sponsor banner |
 | `page_unload` | Browser tab closed / navigated away |
 
 ### 7. Clear test data before going live

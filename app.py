@@ -571,8 +571,6 @@ def admin_export_participants_csv():
             row["debrief_comment"] = data.get("text", "")
         elif kind == "ad_timing_chosen":
             row["ad_timing_chosen"] = data.get("choice", "")
-        elif kind == "ad_prompt_declined":
-            row["ad_skipped"] = True
         elif kind == "back_blocked":
             row["n_back_blocked"] += 1
         elif kind in ("video_source_error", "ad_source_error"):
